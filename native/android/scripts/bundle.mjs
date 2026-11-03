@@ -4,16 +4,18 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { inflateRawSync } from 'node:zlib';
+import {migrationOrigins,migrationModuleFiles} from './migration-config.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const permissions = ['INTERNET', 'ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'POST_NOTIFICATIONS'].map((name) => `android.permission.${name}`);
 
 export function parseOptions(args, env = process.env) {
-  const options = { bundletool: env.BUNDLETOOL_JAR ?? '', aapt2: env.BUNDLE_AAPT2 ?? '', origin: env.MILOROUTE_APP_ORIGIN ?? '', host: env.MILOROUTE_APP_HOST ?? '', versionCode: '1', versionName: '0.1.0' };
+  const options = { bundletool: env.BUNDLETOOL_JAR ?? '', aapt2: env.BUNDLE_AAPT2 ?? '', origin: env.MILOROUTE_APP_ORIGIN ?? '', host: env.MILOROUTE_APP_HOST ?? '', versionCode: '1', versionName: '0.1.0', migrationOrigins: [] };
   const seen = new Set();
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
+    if(arg==='--migration-origin'){const value=args[++index];if(!value||value.startsWith('--'))throw new Error('Missing migration origin');options.migrationOrigins.push(value);continue;}
     if (!['--bundletool', '--aapt2', '--origin', '--host', '--version-code', '--version-name'].includes(arg) || seen.has(arg)) throw new Error(`Unknown or duplicate bundle argument: ${arg}`);
     seen.add(arg);
     const value = args[++index];
@@ -24,14 +26,14 @@ export function parseOptions(args, env = process.env) {
   if (!/^[0-9][A-Za-z0-9._+-]{0,63}$/.test(options.versionName)) throw new Error('Version name must contain 1 to 64 release-label characters and start with a digit');
   if (!isAbsolute(options.bundletool) || !options.bundletool.endsWith('.jar')) throw new Error('Choose an installed bundletool with an absolute --bundletool .jar path or BUNDLETOOL_JAR');
   if (!isAbsolute(options.aapt2)) throw new Error('Choose an installed converter with an absolute --aapt2 path or BUNDLE_AAPT2');
-  if (!options.origin && !options.host) return options;
+  if (!options.origin && !options.host){migrationOrigins(options.migrationOrigins,'');return options;}
   let url;
   try { url = new URL(options.origin); } catch { throw new Error('Both an exact HTTPS origin and host are required'); }
   if (!options.host || options.origin.length > 2048 || /[\x00-\x20\x7f\\?#@]/.test(options.origin)
       || url.protocol !== 'https:' || url.username || url.password || !['', '/'].includes(url.pathname)
       || url.hostname.toLowerCase() !== options.host.toLowerCase() || options.host.toLowerCase() === 'localhost'
       || !/^https:\/\/[^/]+\/?$/.test(options.origin)) throw new Error('Both an exact HTTPS origin and host are required');
-  return { ...options, origin: url.origin, host: url.hostname };
+  return { ...options, origin: url.origin, host: url.hostname, migrationOrigins:migrationOrigins(options.migrationOrigins,url.origin) };
 }
 
 function crc32(bytes) {
@@ -81,10 +83,13 @@ export function readArchive(bytes) {
   return entries;
 }
 
-export function validateEntries(entries, kind) {
+export function validateEntries(entries, kind, recoveryFiles = []) {
+  if(recoveryFiles.some(file=>!/^assets\/recovery\/(?:index\.html|modules\/(?:public|shared)\/[A-Za-z0-9_./-]+\.(?:mjs|js))$/.test(file)||file.split('/').includes('..')))throw new Error('Unexpected recovery asset declaration');
   const prefix = kind === 'bundle' ? 'base/' : '';
   const required = kind === 'apk' ? ['AndroidManifest.xml', 'resources.arsc', 'classes.dex', 'assets/bridge.js']
     : [`${prefix}manifest/AndroidManifest.xml`, `${prefix}resources.pb`, `${prefix}dex/classes.dex`, `${prefix}assets/bridge.js`];
+  required.push(...recoveryFiles.map(file=>prefix+file));
+  const recoveryDirectories=new Set(recoveryFiles.flatMap(file=>file.split('/').slice(0,-1).map((_,index)=>prefix+file.split('/').slice(0,index+1).join('/')+'/')));
   if (!['apk', 'module', 'bundle'].includes(kind)) throw new Error('Unknown archive kind');
   for (const name of required) if (!entries.get(name)?.length) throw new Error(`Missing packaged ${name}`);
   for (const name of entries.keys()) {
@@ -94,7 +99,7 @@ export function validateEntries(entries, kind) {
       || (kind === 'bundle' && ['BundleConfig.pb', 'base/assets.pb'].includes(name)) || name === 'META-INF/MANIFEST.MF';
     if (!allowed && !name.endsWith('/')) throw new Error(`Unexpected packaged entry: ${name}`);
     if (name.endsWith('/') && !['META-INF/', `${prefix}res/`, `${prefix}assets/`, `${prefix}dex/`, `${prefix}manifest/`, 'base/'].includes(name)
-        && !(file && /^res\/[A-Za-z0-9_-]+\/$/.test(file))) throw new Error(`Unexpected packaged directory: ${name}`);
+        && !recoveryDirectories.has(name) && !(file && /^res\/[A-Za-z0-9_-]+\/$/.test(file))) throw new Error(`Unexpected packaged directory: ${name}`);
   }
   if (kind === 'bundle' && !entries.get('BundleConfig.pb')?.length) throw new Error('Missing bundle configuration');
   if (kind === 'bundle' && !entries.get('base/assets.pb')?.length) throw new Error('Missing bundle asset declaration');
@@ -151,6 +156,7 @@ export function validateRelease(summary, apk, apkPath, options) {
   if (summary.apk !== apkPath || summary.mode !== 'unsigned-release' || summary.productionSigned !== false
       || summary.fixtureCA !== false || summary.instrumentation !== false || summary.keyboardInstrumentation !== false || summary.minSdk !== 26 || summary.targetSdk !== 36
       || summary.configured !== Boolean(options.origin) || summary.serviceOrigin !== (options.origin || null)
+      || JSON.stringify(summary.migrationOrigins??[]) !== JSON.stringify(options.migrationOrigins??[])
       || summary.versionCode !== Number(options.versionCode) || summary.versionName !== options.versionName
       || summary.sha256 !== sha256(apk)) throw new Error('A fresh hash-matched ordinary unsigned API36 release is required');
 }
@@ -170,7 +176,7 @@ export function nativeSourceRecords(source) {
       const name = `${prefix}${entry.name}`, path = join(directory, entry.name);
       if (entry.isSymbolicLink()) throw new Error('Native source inputs must not be symlinks');
       if (entry.isDirectory() && /^(java|res|assets)(\/|$)/.test(name)) visit(path, `${name}/`);
-      else if (entry.isFile() && (name === 'AndroidManifest.xml' || name === 'assets/bridge.js' || /^java\/[A-Za-z0-9_/.-]+\.java$/.test(name) || /^res\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(xml|png)$/.test(name))) {
+      else if (entry.isFile() && (name === 'AndroidManifest.xml' || name === 'assets/bridge.js' || name === 'assets/recovery/index.html' || /^java\/[A-Za-z0-9_/.-]+\.java$/.test(name) || /^res\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.(xml|png)$/.test(name))) {
         const bytes = readFileSync(path);
         if (records.length >= 256 || bytes.length > 16 * 1024 * 1024) throw new Error('Native source inputs exceed the bounded artifact scope');
         records.push({ path: name, sha256: sha256(bytes) });
@@ -202,11 +208,14 @@ export function main(args = process.argv.slice(2), environment = process.env) {
   rmSync(output, { recursive: true, force: true }); mkdirSync(output, { recursive: true });
   const bundle = join(output, 'miloroute-release-unsigned.aab'), summaryPath = join(output, 'bundle-summary.json');
   try {
-    run(process.execPath, [join(repo, 'native/android/scripts/build.mjs'), '--release', '--version-code', options.versionCode, '--version-name', options.versionName, ...(options.origin ? ['--origin', options.origin, '--host', options.host] : [])], env);
+    run(process.execPath, [join(repo, 'native/android/scripts/build.mjs'), '--release', '--version-code', options.versionCode, '--version-name', options.versionName, ...(options.origin ? ['--origin', options.origin, '--host', options.host] : []),...options.migrationOrigins.flatMap(value=>['--migration-origin',value])], env);
     const release = join(repo, 'work/android-build/release'), apkPath = join(release, 'miloroute-release-unsigned.apk');
     const apk = readFileSync(apkPath), summary = JSON.parse(readFileSync(join(release, 'build-summary.json'), 'utf8'));
     validateRelease(summary, apk, apkPath, options);
-    const apkEntries = readArchive(apk); validateEntries(apkEntries, 'apk');
+    const recoveryFiles=['assets/recovery/index.html',...migrationModuleFiles(repo).map(file=>'assets/recovery/modules/'+file)];
+    const recoveryHashes=Object.fromEntries(recoveryFiles.map(file=>[file,sha256(readFileSync(join(release,file)))]));
+    const apkEntries = readArchive(apk); validateEntries(apkEntries, 'apk',recoveryFiles);
+    for(const file of recoveryFiles)if(sha256(apkEntries.get(file))!==recoveryHashes[file])throw new Error('Recovery schema assets differ from the release input');
     const dex = apkEntries.get('classes.dex'); validateDex(dex, options.origin);
     if (!dex.equals(readFileSync(join(release, 'dex/classes.dex')))
         || !apkEntries.get('assets/bridge.js').equals(readFileSync(join(repo, 'native/android/app/src/main/assets/bridge.js')))) throw new Error('Packaged DEX or bridge assets differ from the release input');
@@ -221,22 +230,23 @@ export function main(args = process.argv.slice(2), environment = process.env) {
       const target = name === 'AndroidManifest.xml' ? 'manifest/AndroidManifest.xml' : name === 'classes.dex' ? 'dex/classes.dex' : name;
       module.set(target, bytes);
     }
-    validateEntries(module, 'module');
+    validateEntries(module, 'module',recoveryFiles);
     if (!module.get('dex/classes.dex').equals(dex) || !module.get('assets/bridge.js').equals(apkEntries.get('assets/bridge.js'))) throw new Error('Resource conversion changed DEX or bridge assets');
     const staging = join(output, 'base'); mkdirSync(staging);
     for (const [name, bytes] of module) { const path = join(staging, name); mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, bytes); }
     const zip = join(output, 'base.zip');
     run(jar, ['cMf', zip, '-C', staging, '.'], env);
-    validateEntries(readArchive(readFileSync(zip)), 'module');
+    validateEntries(readArchive(readFileSync(zip)), 'module',recoveryFiles);
     run(java, ['-jar', options.bundletool, 'build-bundle', `--modules=${zip}`, `--output=${bundle}`], env);
     const validation = run(java, ['-jar', options.bundletool, 'validate', `--bundle=${bundle}`], env);
     const xml = run(java, ['-jar', options.bundletool, 'dump', 'manifest', `--bundle=${bundle}`, '--module=base'], env);
     validateManifest(xml, options.versionCode, options.versionName);
-    const bundleBytes = readFileSync(bundle), entries = readArchive(bundleBytes); validateEntries(entries, 'bundle');
+    const bundleBytes = readFileSync(bundle), entries = readArchive(bundleBytes); validateEntries(entries, 'bundle',recoveryFiles);
+    for(const file of recoveryFiles)if(sha256(entries.get('base/'+file))!==recoveryHashes[file])throw new Error('Bundle changed an offline recovery asset');
     if (!entries.get('base/dex/classes.dex').equals(dex) || !entries.get('base/assets/bridge.js').equals(apkEntries.get('assets/bridge.js'))) throw new Error('Bundle changed release DEX or bridge assets');
     if (JSON.stringify(nativeSourceRecords(source)) !== JSON.stringify(sourceFiles)) throw new Error('Native source inputs changed during the bundle build');
     writeFileSync(join(output, 'bundle-manifest.xml'), xml); writeFileSync(join(output, 'bundle-validation.txt'), validation);
-    const report = { bundle, mode: 'unsigned-bundle', productionSigned: false, configured: Boolean(options.origin), serviceOrigin: options.origin || null,
+    const report = { migrationOrigins:options.migrationOrigins,recoveryAssets:recoveryHashes,bundle, mode: 'unsigned-bundle', productionSigned: false, configured: Boolean(options.origin), serviceOrigin: options.origin || null,
       fixtureCA: false, instrumentation: false, debuggable: false, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, validation: 'PASS',
       sha256: sha256(bundleBytes), inputAPK: apkPath, inputAPKsha256: summary.sha256, dexSha256: sha256(dex),
       bundletool: { path: options.bundletool, version, sha256: sha256(readFileSync(options.bundletool)) },

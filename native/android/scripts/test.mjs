@@ -13,8 +13,9 @@ function run(command, args) {
   if (result.error || result.status !== 0) throw new Error(`${command} failed\n${result.error ?? ''}${result.stdout}${result.stderr}`);
   if (result.stdout.trim()) process.stdout.write(`${result.stdout.trim()}\n`);
 }
-run(join(javaHome, 'bin/javac'), ['-encoding', 'UTF-8', '-d', output, join(repo, 'native/android/app/src/main/java/app/miloroute/NativeURLPolicy.java'), join(repo, 'native/android/tests/NativeURLPolicyTest.java')]);
+run(join(javaHome, 'bin/javac'), ['-encoding', 'UTF-8', '-d', output, join(repo, 'native/android/app/src/main/java/app/miloroute/NativeURLPolicy.java'), join(repo, 'native/android/tests/NativeURLPolicyTest.java'),join(repo,'native/android/app/src/main/java/app/miloroute/OriginMigrationPolicy.java'),join(repo,'native/android/tests/OriginMigrationPolicyTest.java')]);
 run(join(javaHome, 'bin/java'), ['-cp', output, 'app.miloroute.NativeURLPolicyTest']);
+run(join(javaHome,'bin/java'),['-cp',output,'app.miloroute.OriginMigrationPolicyTest']);
 
 const invalidCertificate = join(output, 'invalid-fixture.pem');
 const privateKeyCertificate = join(output, 'private-key-fixture.pem');
@@ -38,6 +39,8 @@ const invalidConfigurations = [
   ['--origin', 'https://trip.example', '--host', 'trip.example', '--fixture-ca', 'relative.pem'],
   ['--origin', 'https://trip.example', '--host', 'trip.example', '--fixture-ca', invalidCertificate],
   ['--origin', 'https://trip.example', '--host', 'trip.example', '--fixture-ca', privateKeyCertificate],
+  ['--origin','https://trip.example','--host','trip.example','--migration-origin','https://unreleased.example'],
+  ['--migration-origin','https://vcr-doug-wiki-rentals.trycloudflare.com'],
   ['--unknown'],
 ];
 for (const args of invalidConfigurations) {

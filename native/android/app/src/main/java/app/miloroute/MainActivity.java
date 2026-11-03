@@ -83,6 +83,7 @@ public final class MainActivity extends Activity {
     private final List<String> locationProviders = new ArrayList<>();
     private Reply locationReply, reminderReply;
     private JSONObject reminderPayload;
+    private OriginMigration originMigration;
     private long locationStartedNanos;
     private final Runnable locationTimeout = () -> finishLocation(null, "timeout", R.string.location_timeout);
     private final Runnable reminderTimeout = () -> finishReminder(null, "timeout", R.string.reminder_timeout);
@@ -107,8 +108,9 @@ public final class MainActivity extends Activity {
         });
         setContentView(root);
         if (origin == null) { showStatus(R.string.unconfigured_title, R.string.unconfigured_body, false, false); return; }
-        createWebView();
-        loadService();
+        originMigration=new OriginMigration(this,root,NativeURLPolicy.originString(origin),BuildConfig.MIGRATION_ORIGINS,
+                ()->foreground,()->{createWebView();loadService();});
+        if(!originMigration.showIfNeeded()){createWebView();loadService();}
     }
 
     @Override public void onConfigurationChanged(Configuration configuration) {
@@ -588,6 +590,7 @@ public final class MainActivity extends Activity {
         if (deferredPermission != 0) { int request = deferredPermission; deferredPermission = 0; completePermission(request); }
     }
     @Override protected void onPause() {
+        if(originMigration!=null)originMigration.onPause();
         if (permissionActive && trustedActive()) {
             // The system permission sheet may pause this activity without hiding its page.
             // Keep only the pending consent reply; no location listener starts until active again.
@@ -598,6 +601,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onStop() { revoke(); permissionActive = false; super.onStop(); }
     @Override protected void onDestroy() {
+        if(originMigration!=null)originMigration.dispose();
         revoke(); handler.removeCallbacksAndMessages(null); hideStatus();
         if (web != null) { web.stopLoading(); root.removeView(web); web.destroy(); web = null; }
         super.onDestroy();

@@ -13,7 +13,7 @@ const converterEnv = { BUNDLE_AAPT2: '/installed/aapt2' };
 const options = parseOptions(['--bundletool', installed], converterEnv);
 
 test('Unsigned bundles require an explicitly selected installed JAR, with the ordinary release defaults', () => {
-  assert.deepEqual(options, { bundletool: installed, aapt2: '/installed/aapt2', origin: '', host: '', versionCode: '1', versionName: '0.1.0' });
+  assert.deepEqual(options, { bundletool: installed, aapt2: '/installed/aapt2', origin: '', host: '', versionCode: '1', versionName: '0.1.0', migrationOrigins: [] });
   assert.equal(parseOptions([], { BUNDLETOOL_JAR: installed, ...converterEnv }).bundletool, installed);
   assert.equal(parseOptions(['--bundletool', installed, '--aapt2', '/installed/aapt2'], {}).aapt2, '/installed/aapt2');
   assert.equal(parseOptions([], { BUNDLETOOL_JAR: installed, BUNDLE_AAPT2: '/installed/aapt2' }).aapt2, '/installed/aapt2');
@@ -167,6 +167,8 @@ function fixture(t) {
   mkdirSync(dirname(script), { recursive: true }); mkdirSync(output, { recursive: true });
   copyFileSync(new URL('../native/android/scripts/bundle.mjs', import.meta.url), script);
   copyFileSync(new URL('../native/android/scripts/build.mjs', import.meta.url), build);
+  copyFileSync(new URL('../native/android/scripts/migration-config.mjs', import.meta.url),join(dirname(script),'migration-config.mjs'));
+  copyFileSync(new URL('../native/android/released-origins.json', import.meta.url),join(root,'native/android/released-origins.json'));
   writeFileSync(join(output, 'bundle-summary.json'), 'old PASS'); writeFileSync(join(output, 'miloroute-release-unsigned.aab'), 'old AAB');
   const env = { ...process.env, ANDROID_SDK_ROOT: join(root, 'sdk'), JAVA_HOME: join(root, 'jdk') };
   delete env.BUNDLETOOL_JAR; delete env.BUNDLE_AAPT2; delete env.MILOROUTE_APP_ORIGIN; delete env.MILOROUTE_APP_HOST;

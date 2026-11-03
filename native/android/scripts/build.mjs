@@ -1,18 +1,20 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash, X509Certificate } from 'node:crypto';
+import {migrationOrigins,migrationModuleFiles} from './migration-config.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const source = join(repo, 'native/android/app/src/main');
 const args = process.argv.slice(2);
-const options = { release: false, instrumentation: false, keyboardInstrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '', versionCode: '1', versionName: '0.1.0' };
+const options = { release: false, instrumentation: false, keyboardInstrumentation: false, origin: process.env.MILOROUTE_APP_ORIGIN ?? '', host: process.env.MILOROUTE_APP_HOST ?? '', testCA: '', versionCode: '1', versionName: '0.1.0', migrationOrigins: [] };
 for (let index = 0; index < args.length; index += 1) {
   const arg = args[index];
   if (arg === '--release') options.release = true;
   else if (arg === '--instrumentation') options.instrumentation = true;
   else if (arg === '--keyboard-instrumentation') options.keyboardInstrumentation = true;
+  else if (arg === '--migration-origin') { const value=args[++index]; if(!value||value.startsWith('--'))throw new Error('Missing migration origin'); options.migrationOrigins.push(value); }
   else if (['--origin', '--host', '--fixture-ca', '--version-code', '--version-name'].includes(arg)) {
     const value = args[++index];
     if (!value || value.startsWith('--')) throw new Error(`Missing value for ${arg}`);
@@ -34,6 +36,7 @@ function configuredService(origin, host) {
   return { origin: url.origin, host: url.hostname };
 }
 const service = configuredService(options.origin, options.host);
+const recoveryOrigins=migrationOrigins(options.migrationOrigins,service.origin);
 if (options.instrumentation && options.keyboardInstrumentation) throw new Error('Select only one debug runtime instrumentation');
 if ((options.instrumentation || options.keyboardInstrumentation) && options.release) throw new Error('Runtime instrumentation is restricted to local debug builds');
 if (options.testCA && (options.release || !service.origin)) throw new Error('A fixture CA requires an explicitly configured debug build');
@@ -92,10 +95,14 @@ if (options.testCA) {
 }
 writeFileSync(join(output, 'AndroidManifest.xml'), manifest);
 const literal = (value) => JSON.stringify(value);
-writeFileSync(join(output, 'generated/app/miloroute/BuildConfig.java'), `package app.miloroute;\npublic final class BuildConfig {\n public static final String APP_ORIGIN = ${literal(service.origin)};\n public static final String APP_HOST = ${literal(service.host)};\n public static final boolean DEBUG = ${!options.release};\n private BuildConfig() {}\n}\n`);
+writeFileSync(join(output, 'generated/app/miloroute/BuildConfig.java'), `package app.miloroute;\npublic final class BuildConfig {\n public static final String APP_ORIGIN = ${literal(service.origin)};\n public static final String APP_HOST = ${literal(service.host)};\n public static final boolean DEBUG = ${!options.release};\n public static final String[] MIGRATION_ORIGINS = new String[]{${recoveryOrigins.map(literal).join(',')}};\n private BuildConfig() {}\n}\n`);
+const assets=join(output,'assets');cpSync(join(source,'assets'),assets,{recursive:true});
+const recoveryModules=migrationModuleFiles(repo);
+for(const file of recoveryModules){const destination=join(assets,'recovery/modules',file);mkdirSync(dirname(destination),{recursive:true});cpSync(join(repo,file),destination);}
+writeFileSync(join(output,'migration-module-hashes.json'),JSON.stringify(Object.fromEntries(recoveryModules.map(file=>[file,createHash('sha256').update(readFileSync(join(repo,file))).digest('hex')])),null,2)+'\n');
 run(tool('aapt2'), ['compile', '--dir', join(source, 'res'), '-o', join(output, 'resources.zip')]);
 const resourceAPK = join(output, 'resources.apk');
-const link = ['link', '-o', resourceAPK, '--manifest', join(output, 'AndroidManifest.xml'), '-I', androidJar, '--java', join(output, 'generated'), '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', options.versionCode, '--version-name', options.versionName, '-A', join(source, 'assets'), join(output, 'resources.zip')];
+const link = ['link', '-o', resourceAPK, '--manifest', join(output, 'AndroidManifest.xml'), '-I', androidJar, '--java', join(output, 'generated'), '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', options.versionCode, '--version-name', options.versionName, '-A', assets, join(output, 'resources.zip')];
 if (options.testCA) link.push(join(output, 'fixture-res.zip'));
 run(tool('aapt2'), link);
 const sources = [...files(join(source, 'java'), '.java'), ...files(join(output, 'generated'), '.java')];
@@ -125,6 +132,6 @@ if (badging.includes('application-debuggable') === options.release) throw new Er
 const packagedManifest = run(tool('aapt2'), ['dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], repo, true);
 if (packagedManifest.includes('networkSecurityConfig') !== Boolean(options.testCA)
     || packagedManifest.includes('E: instrumentation ') !== (options.instrumentation || options.keyboardInstrumentation)) throw new Error('Packaged fixture trust or instrumentation does not match the requested mode');
-const summary = { apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, keyboardInstrumentation: options.keyboardInstrumentation, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
+const summary = { migrationOrigins: recoveryOrigins, migrationSchemaFiles: recoveryModules.length, apk, mode: options.release ? 'unsigned-release' : 'local-debug', productionSigned: false, serviceOrigin: service.origin || null, configured: Boolean(service.origin), fixtureCA: Boolean(options.testCA), instrumentation: options.instrumentation, keyboardInstrumentation: options.keyboardInstrumentation, minSdk: 26, targetSdk: 36, versionCode: Number(options.versionCode), versionName: options.versionName, sha256: createHash('sha256').update(readFileSync(apk)).digest('hex') };
 writeFileSync(join(output, 'build-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
 process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
