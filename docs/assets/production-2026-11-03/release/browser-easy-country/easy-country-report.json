@@ -1,0 +1,131 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-03T15:08:39.145Z",
+  "scope": "TEST ONLY served two-night controller and real private adapters with synthetic suppliers. Country naming/correction only; no provider coverage, native or traveller acceptance.",
+  "checks": [
+    {
+      "name": "Country names, keyboard selection and one effective correction retain exact ISO2 without supplier work",
+      "result": "pass",
+      "evidence": "250 choices including the explicit empty placeholder; no guessed default. Label and correction description are associated with the select. Native keyboard typeahead and Tab select Afghanistan as AF; country-name France chooses FR."
+    },
+    {
+      "name": "EN/FR country-name rendering preserves nationality and focus at phone widths",
+      "result": "pass",
+      "evidence": "EN/FR320/390 controls are at least44px and stay inside the dialog. Switching language changes Germany/Allemagne, keeping DE and exact source inputs."
+    },
+    {
+      "name": "Country-name choice reaches both real private hotel searches and bound two-night assessment",
+      "result": "pass",
+      "evidence": "Two synthetic supplier calls receive DE, every retained stay quote keeps DE and original planning binding records DE. Three complete drafts still require deliberate review and Apply."
+    },
+    {
+      "name": "Unknown legacy country remains explicit through language/correction/Cancel",
+      "result": "pass",
+      "evidence": "The ordinary manual declaration ZZ reaches the Easy controller unchanged, displays its previous code, blocks Generate, and has one Fix that focuses the select. Selecting France then Cancel does not rewrite the parent ZZ or query any supplier. Reopening still requires correction."
+    },
+    {
+      "name": "Missing departure focuses its one effective Review before later nationality fields",
+      "result": "pass",
+      "evidence": "Opening focus matches the timing blocker. Review closes the source dialog and focuses the real departure control without supplier execution."
+    }
+  ],
+  "screenshots": [
+    "easy-country-fr-320.png",
+    "easy-country-fr-390.png",
+    "easy-country-en-320.png",
+    "easy-country-en-390.png",
+    "easy-country-unknown-fr-320.png"
+  ],
+  "touchChecks": [
+    {
+      "language": "fr",
+      "width": 230,
+      "control": "country",
+      "keyboard": "native typeahead and Tab/Shift+Tab",
+      "x": 45,
+      "y": 423,
+      "height": 46
+    },
+    {
+      "language": "fr",
+      "width": 300,
+      "control": "country",
+      "keyboard": "native typeahead and Tab/Shift+Tab",
+      "x": 45,
+      "y": 323.5,
+      "height": 46
+    },
+    {
+      "language": "en",
+      "width": 230,
+      "control": "country",
+      "keyboard": "native typeahead and Tab/Shift+Tab",
+      "x": 45,
+      "y": 384,
+      "height": 46
+    },
+    {
+      "language": "en",
+      "width": 300,
+      "control": "country",
+      "keyboard": "native typeahead and Tab/Shift+Tab",
+      "x": 45,
+      "y": 323.5,
+      "height": 46
+    }
+  ],
+  "counts": {
+    "roads": 6,
+    "restaurants": 0,
+    "hotels": 2,
+    "comparison": 1,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/guest-countries.mjs": "0f175f9528760890595b442403a3f7c86ea2e67483a8e0355e61a654a6cd9044",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/easy-country-browser-check.mjs": "81826f78ed4bcc95997397a84ddef0dd45018e586300bd09fbdbd04d2340982a"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/guest-countries.mjs": "0f175f9528760890595b442403a3f7c86ea2e67483a8e0355e61a654a6cd9044",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/easy-country-browser-check.mjs": "81826f78ed4bcc95997397a84ddef0dd45018e586300bd09fbdbd04d2340982a"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr"
+  ]
+}

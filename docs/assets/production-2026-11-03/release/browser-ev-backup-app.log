@@ -1,0 +1,3 @@
+RUN prepare 1 08:00 45 false
+PASS original-single-primary exact private Apply, saved addresses, road pins and ordered navigation
+PASS Actual app.js single primary, deliberate new backup quote and choice, failed session Check, Apply, Save, map pins and ordered navigation

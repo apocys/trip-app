@@ -1,0 +1,20 @@
+PASS Explicit saved-profile reuse returns to one fresh Easy review with exact places/time and no supplier request
+PASS Reused profile cannot substitute starting energy or driving history for this departure
+PASS Returning traveller continues through actual private assessment, three alternatives and explicit Apply
+PASS Short 320x700 progressive questions and optional stop action remain reachable
+PASS EN/FR 320/390 returned review keeps reusable fields, fresh starting energy and 44px controls
+PASS Cancelled profile opening cannot resume review on unrelated later reuse
+PASS Saving reusable preferences alone does not apply them or resume trip planning
+PASS Changed stored profile requires another deliberate Use before returning with its reviewed declarations
+PASS Offline profile reuse does not regain authority to continue source planning
+PASS Same-kind profile reuse clears saved and unsaved starting energy while preserving this trip committed history
+PASS Fuel to EV reuse returns with new units and cleared incompatible departure/history assumptions
+PASS Changed road inputs revoke the profile-return intent without a new road or supplier request
+PASS Native Escape cancels the return intent and later ordinary profile reuse stays ordinary
+PASS Held profile-triggered stop refresh returns after changed party/driving limits without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on cancel without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on changed without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on offline without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on reopened without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on view without supplier fan-out
+PASS Held profile-triggered stop refresh revokes return on expired without supplier fan-out

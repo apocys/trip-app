@@ -1,0 +1,4281 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-03T15:23:33.621Z",
+  "scope": "TEST ONLY real served input controllers and held energy assessment with synthetic suppliers. Existing release suites cover reviewed Apply and late-source authority. event-to-next-rAF is not measured paint, emulator IME, physical device or authentic provider acceptance.",
+  "checks": [
+    {
+      "name": "dense empty fuel presentation preserves the mounted energy form through the idle tail",
+      "result": "pass",
+      "evidence": {
+        "idleWaitMs": 2500
+      }
+    },
+    {
+      "name": "dense local fuel edits preserve pending trip work and persist reusable assumptions only on Apply",
+      "result": "pass",
+      "evidence": {
+        "pendingBefore": 5,
+        "pendingAfter": 6,
+        "applied": {
+          "at": 12867.799999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        }
+      }
+    },
+    {
+      "name": "dense visible questions and starting inventory retain their controls without implicit provider search",
+      "result": "pass",
+      "evidence": {
+        "geometryPoints": 20000
+      }
+    },
+    {
+      "name": "dense blank → malformed → blank revokes a held energy response without restoring its results",
+      "result": "pass",
+      "evidence": {
+        "aborted": true,
+        "results": "",
+        "stops": 0,
+        "abortedAtDispatch": [
+          "/api/energy-trip"
+        ],
+        "energyOutcome": "fulfilled"
+      }
+    },
+    {
+      "name": "dense profile and break/overnight timing remain editable through the real controllers",
+      "result": "pass",
+      "evidence": {}
+    },
+    {
+      "name": "dense editing the road withdraws readiness and preserves selected stops",
+      "result": "pass",
+      "evidence": {}
+    },
+    {
+      "name": "dense ordinary form autosave and real pagehide retain recoverable trip work",
+      "result": "pass",
+      "evidence": {
+        "ordinarySaved": {
+          "at": 14727.399999976158,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        "pagehideSaved": {
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1375.42"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        }
+      }
+    },
+    {
+      "name": "ordinary empty fuel presentation preserves the mounted energy form through the idle tail",
+      "result": "pass",
+      "evidence": {
+        "idleWaitMs": 2500
+      }
+    },
+    {
+      "name": "ordinary local fuel edits preserve pending trip work and persist reusable assumptions only on Apply",
+      "result": "pass",
+      "evidence": {
+        "pendingBefore": 5,
+        "pendingAfter": 6,
+        "applied": {
+          "at": 12130.100000023842,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        }
+      }
+    },
+    {
+      "name": "ordinary visible questions and starting inventory retain their controls without implicit provider search",
+      "result": "pass",
+      "evidence": {
+        "geometryPoints": 2
+      }
+    },
+    {
+      "name": "ordinary blank → malformed → blank revokes a held energy response without restoring its results",
+      "result": "pass",
+      "evidence": {
+        "aborted": true,
+        "results": "",
+        "stops": 0,
+        "abortedAtDispatch": [
+          "/api/energy-trip"
+        ],
+        "energyOutcome": "fulfilled"
+      }
+    },
+    {
+      "name": "ordinary profile and break/overnight timing remain editable through the real controllers",
+      "result": "pass",
+      "evidence": {}
+    },
+    {
+      "name": "ordinary editing the road withdraws readiness and preserves selected stops",
+      "result": "pass",
+      "evidence": {}
+    },
+    {
+      "name": "ordinary ordinary form autosave and real pagehide retain recoverable trip work",
+      "result": "pass",
+      "evidence": {
+        "ordinarySaved": {
+          "at": 13946.399999976158,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        "pagehideSaved": {
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1375.42"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        }
+      }
+    },
+    {
+      "name": "No uncaught runtime errors or device calls",
+      "result": "pass",
+      "evidence": {}
+    }
+  ],
+  "metrics": [
+    {
+      "field": "dense initial address",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 8.5,
+          "maxMs": 8.5
+        },
+        "burst": {
+          "count": 15,
+          "p95Ms": 11.300000071525574,
+          "maxMs": 11.300000071525574
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.20000004768371582
+        }
+      },
+      "samples": [
+        {
+          "field": "dense initial address",
+          "phase": "first",
+          "selector": "#location-origin",
+          "startedAt": 248.59999990463257,
+          "value": "T",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 279.09999990463257,
+          "value": "TE",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 11.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 280.2999999523163,
+          "value": "TES",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 280.7999999523163,
+          "value": "TEST",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 281.1999999284744,
+          "value": "TEST ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 281.59999990463257,
+          "value": "TEST O",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.800000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 282.09999990463257,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 282.39999997615814,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 282.6999999284744,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 283.09999990463257,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 283.59999990463257,
+          "value": "TEST ONLY i",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.800000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 283.7999999523163,
+          "value": "TEST ONLY in",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 284.09999990463257,
+          "value": "TEST ONLY inp",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 284.39999997615814,
+          "value": "TEST ONLY inpu",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 284.7999999523163,
+          "value": "TEST ONLY input",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 285.09999990463257,
+          "value": "TEST ONLY input ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense initial address",
+          "phase": "resumed",
+          "selector": "#location-origin",
+          "startedAt": 1114.0999999046326,
+          "value": "TEST ONLY input x",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 0.20000004768371582,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input x",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense departure date",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 4.900000095367432,
+          "maxMs": 4.900000095367432
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 1.100000023841858,
+          "maxMs": 1.100000023841858
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 1.899999976158142,
+          "maxMs": 1.899999976158142
+        }
+      },
+      "samples": [
+        {
+          "field": "dense departure date",
+          "phase": "first",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 2086.5999999046326,
+          "value": "2026-11-05",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 4.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-05",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense departure date",
+          "phase": "burst",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 2186.399999976158,
+          "value": "2026-11-06",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense departure date",
+          "phase": "resumed",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 3000.7999999523163,
+          "value": "2026-11-05",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-05",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense departure time",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 9.700000047683716,
+          "maxMs": 9.700000047683716
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 1.100000023841858,
+          "maxMs": 1.100000023841858
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 2.3000000715255737,
+          "maxMs": 2.3000000715255737
+        }
+      },
+      "samples": [
+        {
+          "field": "dense departure time",
+          "phase": "first",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 3132.6999999284744,
+          "value": "08:30",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 9.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "08:30",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense departure time",
+          "phase": "burst",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 3199.899999976158,
+          "value": "10:00",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "10:00",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense departure time",
+          "phase": "resumed",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 4037.6999999284744,
+          "value": "10:30",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 2.3000000715255737,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "10:30",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense vehicle",
+      "interaction": "native select change",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 2.5,
+          "maxMs": 2.5
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 6.100000023841858,
+          "maxMs": 6.100000023841858
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 3.100000023841858,
+          "maxMs": 3.100000023841858
+        }
+      },
+      "samples": [
+        {
+          "field": "dense vehicle",
+          "phase": "first",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 4238,
+          "value": "petrol",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 2.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "petrol",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense vehicle",
+          "phase": "burst",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 4268.399999976158,
+          "value": "ev",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 6.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "ev",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense vehicle",
+          "phase": "resumed",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 5099.099999904633,
+          "value": "diesel",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 3.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "diesel",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense starting fuel",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 5.300000071525574,
+          "maxMs": 5.300000071525574
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 13.699999928474426,
+          "maxMs": 13.699999928474426
+        },
+        "resumed": {
+          "count": 2,
+          "p95Ms": 3.899999976158142,
+          "maxMs": 3.899999976158142
+        }
+      },
+      "samples": [
+        {
+          "field": "dense starting fuel",
+          "phase": "first",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 8518.599999904633,
+          "value": "4",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "4",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense starting fuel",
+          "phase": "burst",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 8543.399999976158,
+          "value": "40",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 13.699999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense starting fuel",
+          "phase": "resumed",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 9385.699999928474,
+          "value": "40.",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 3.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40.",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense starting fuel",
+          "phase": "resumed",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 9390.799999952316,
+          "value": "40.5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 2.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40.5",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense budget",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 4.100000023841858,
+          "maxMs": 4.100000023841858
+        },
+        "burst": {
+          "count": 3,
+          "p95Ms": 14.100000023841858,
+          "maxMs": 14.100000023841858
+        },
+        "resumed": {
+          "count": 3,
+          "p95Ms": 7.200000047683716,
+          "maxMs": 7.200000047683716
+        }
+      },
+      "samples": [
+        {
+          "field": "dense budget",
+          "phase": "first",
+          "selector": "#trip-budget",
+          "startedAt": 13070.099999904633,
+          "value": "1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 13106.699999928474,
+          "value": "12",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 1.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "12",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 13110.399999976158,
+          "value": "125",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 14.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 13111.899999976158,
+          "value": "1250",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 12.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13946.299999952316,
+          "value": "1250.",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 2.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13950.099999904633,
+          "value": "1250.0",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.00",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "dense budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13951.799999952316,
+          "value": "1250.00",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.00",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "dense profile name",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 11.899999976158142,
+          "maxMs": 11.899999976158142
+        },
+        "burst": {
+          "count": 17,
+          "p95Ms": 10,
+          "maxMs": 10
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.20000004768371582
+        }
+      },
+      "samples": [
+        {
+          "field": "dense profile name",
+          "phase": "first",
+          "selector": "[data-profile-name]",
+          "startedAt": 15412,
+          "value": "T",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 11.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15447.099999904633,
+          "value": "TE",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15447.5,
+          "value": "TES",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.699999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15448,
+          "value": "TEST",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.199999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15448.299999952316,
+          "value": "TEST ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15448.799999952316,
+          "value": "TEST O",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15449.199999928474,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15449.599999904633,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15449.899999976158,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15450.299999952316,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15450.599999904633,
+          "value": "TEST ONLY p",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15450.899999976158,
+          "value": "TEST ONLY pr",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15451.299999952316,
+          "value": "TEST ONLY pro",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15451.599999904633,
+          "value": "TEST ONLY prof",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15451.899999976158,
+          "value": "TEST ONLY profi",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15452.199999928474,
+          "value": "TEST ONLY profil",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15452.599999904633,
+          "value": "TEST ONLY profile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 15453,
+          "value": "TEST ONLY profile ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.199999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense profile name",
+          "phase": "resumed",
+          "selector": "[data-profile-name]",
+          "startedAt": 16278.299999952316,
+          "value": "TEST ONLY profile x",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 0.20000004768371582,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile x",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "dense break duration",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 4.900000095367432,
+          "maxMs": 4.900000095367432
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 9.600000023841858,
+          "maxMs": 9.600000023841858
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 2,
+          "maxMs": 2
+        }
+      },
+      "samples": [
+        {
+          "field": "dense break duration",
+          "phase": "first",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 17336.099999904633,
+          "value": "1",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 4.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense break duration",
+          "phase": "burst",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 17364.599999904633,
+          "value": "12",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 9.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "12",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense break duration",
+          "phase": "resumed",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 18194.199999928474,
+          "value": "120",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 2,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "120",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "dense overnight departure",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 4.200000047683716,
+          "maxMs": 4.200000047683716
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 7.300000071525574,
+          "maxMs": 7.300000071525574
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 3.899999976158142,
+          "maxMs": 3.899999976158142
+        }
+      },
+      "samples": [
+        {
+          "field": "dense overnight departure",
+          "phase": "first",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 19021.699999928474,
+          "value": "2026-11-06T08:00",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 4.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:00",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense overnight departure",
+          "phase": "burst",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 19051.199999928474,
+          "value": "2026-11-06T08:15",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 7.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:15",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense overnight departure",
+          "phase": "resumed",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 19881,
+          "value": "2026-11-06T08:30",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 3.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:30",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "dense road address edit",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 35.300000071525574,
+          "maxMs": 35.300000071525574
+        },
+        "burst": {
+          "count": 17,
+          "p95Ms": 13.900000095367432,
+          "maxMs": 13.900000095367432
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.5999999046325684,
+          "maxMs": 0.5999999046325684
+        }
+      },
+      "samples": [
+        {
+          "field": "dense road address edit",
+          "phase": "first",
+          "selector": "#location-destination",
+          "startedAt": 19952.099999904633,
+          "value": "T",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 35.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20026.599999904633,
+          "value": "TE",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 13.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20028.199999928474,
+          "value": "TES",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 12.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20028.599999904633,
+          "value": "TEST",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 11.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20029,
+          "value": "TEST ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 11.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20029.399999976158,
+          "value": "TEST O",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 11.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20030,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 10.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20030.399999976158,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 10.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20030.799999952316,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 9.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20031.299999952316,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 9.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20031.599999904633,
+          "value": "TEST ONLY c",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 8.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20032,
+          "value": "TEST ONLY ch",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 8.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20032.599999904633,
+          "value": "TEST ONLY cha",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20033,
+          "value": "TEST ONLY chan",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20033.399999976158,
+          "value": "TEST ONLY chang",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20033.799999952316,
+          "value": "TEST ONLY change",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 6.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20034.199999928474,
+          "value": "TEST ONLY changed",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 6.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 20034.599999904633,
+          "value": "TEST ONLY changed ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 5.900000095367432,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "dense road address edit",
+          "phase": "resumed",
+          "selector": "#location-destination",
+          "startedAt": 20864.5,
+          "value": "TEST ONLY changed x",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 0.5999999046325684,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed x",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ordinary initial address",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 5.100000023841858,
+          "maxMs": 5.100000023841858
+        },
+        "burst": {
+          "count": 15,
+          "p95Ms": 13.899999976158142,
+          "maxMs": 13.899999976158142
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.5,
+          "maxMs": 0.5
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary initial address",
+          "phase": "first",
+          "selector": "#location-origin",
+          "startedAt": 213,
+          "value": "T",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 248.89999997615814,
+          "value": "TE",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 13.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 249.69999992847443,
+          "value": "TES",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 13.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 250.10000002384186,
+          "value": "TEST",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 12.699999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 250.5,
+          "value": "TEST ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 12.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 250.89999997615814,
+          "value": "TEST O",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 11.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 251.5,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 11.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 251.89999997615814,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 252.29999995231628,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 252.69999992847443,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 253,
+          "value": "TEST ONLY i",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 253.39999997615814,
+          "value": "TEST ONLY in",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 254.5,
+          "value": "TEST ONLY inp",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 254.79999995231628,
+          "value": "TEST ONLY inpu",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 255.19999992847443,
+          "value": "TEST ONLY input",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "burst",
+          "selector": "#location-origin",
+          "startedAt": 255.5,
+          "value": "TEST ONLY input ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input ",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary initial address",
+          "phase": "resumed",
+          "selector": "#location-origin",
+          "startedAt": 1089.6000000238419,
+          "value": "TEST ONLY input x",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 0.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY input x",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary departure date",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 6.399999976158142,
+          "maxMs": 6.399999976158142
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 1,
+          "maxMs": 1
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 1.600000023841858,
+          "maxMs": 1.600000023841858
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary departure date",
+          "phase": "first",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 1574.6000000238419,
+          "value": "2026-11-05",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 6.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-05",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary departure date",
+          "phase": "burst",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 1612.6999999284744,
+          "value": "2026-11-06",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary departure date",
+          "phase": "resumed",
+          "selector": "[data-question=\"date\"]",
+          "startedAt": 2458.2999999523163,
+          "value": "2026-11-05",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-05",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary departure time",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 1.7999999523162842,
+          "maxMs": 1.7999999523162842
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 2.299999952316284,
+          "maxMs": 2.299999952316284
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 2.399999976158142,
+          "maxMs": 2.399999976158142
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary departure time",
+          "phase": "first",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 2531.399999976158,
+          "value": "08:30",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 1.7999999523162842,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "08:30",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary departure time",
+          "phase": "burst",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 2611.399999976158,
+          "value": "10:00",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 2.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "10:00",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary departure time",
+          "phase": "resumed",
+          "selector": "[data-question=\"time\"]",
+          "startedAt": 3444.100000023842,
+          "value": "10:30",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 2.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "10:30",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary vehicle",
+      "interaction": "native select change",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 7.399999976158142,
+          "maxMs": 7.399999976158142
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 6.399999976158142,
+          "maxMs": 6.399999976158142
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 3.5,
+          "maxMs": 3.5
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary vehicle",
+          "phase": "first",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 3605.5,
+          "value": "petrol",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 7.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "petrol",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary vehicle",
+          "phase": "burst",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 3640.5,
+          "value": "ev",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 6.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "ev",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary vehicle",
+          "phase": "resumed",
+          "selector": "[data-question=\"vehicle\"]",
+          "startedAt": 4471.299999952316,
+          "value": "diesel",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": false,
+          "nextFrameMs": 3.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "diesel",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary starting fuel",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 4.899999976158142,
+          "maxMs": 4.899999976158142
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 13.600000023841858,
+          "maxMs": 13.600000023841858
+        },
+        "resumed": {
+          "count": 2,
+          "p95Ms": 2.9000000953674316,
+          "maxMs": 2.9000000953674316
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary starting fuel",
+          "phase": "first",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 7874.799999952316,
+          "value": "4",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "4",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary starting fuel",
+          "phase": "burst",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 7899.399999976158,
+          "value": "40",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 13.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary starting fuel",
+          "phase": "resumed",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 8740.199999928474,
+          "value": "40.",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 2.9000000953674316,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40.",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary starting fuel",
+          "phase": "resumed",
+          "selector": "[data-departure-field=\"level\"]",
+          "startedAt": 8744.100000023842,
+          "value": "40.5",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 2.1999999284744263,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "40.5",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary budget",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 17.200000047683716,
+          "maxMs": 17.200000047683716
+        },
+        "burst": {
+          "count": 3,
+          "p95Ms": 10,
+          "maxMs": 10
+        },
+        "resumed": {
+          "count": 3,
+          "p95Ms": 15.100000023841858,
+          "maxMs": 15.100000023841858
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary budget",
+          "phase": "first",
+          "selector": "#trip-budget",
+          "startedAt": 12306.299999952316,
+          "value": "1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 17.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 12336.799999952316,
+          "value": "12",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 12339.299999952316,
+          "value": "125",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "burst",
+          "selector": "#trip-budget",
+          "startedAt": 12341.299999952316,
+          "value": "1250",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13171.399999976158,
+          "value": "1250.",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 3.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13177.299999952316,
+          "value": "1250.0",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 2.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.0",
+          "abortedAtDispatch": []
+        },
+        {
+          "field": "ordinary budget",
+          "phase": "resumed",
+          "selector": "#trip-budget",
+          "startedAt": 13181.199999928474,
+          "value": "1250.00",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 15.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1250.00",
+          "abortedAtDispatch": []
+        }
+      ]
+    },
+    {
+      "field": "ordinary profile name",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 1.600000023841858,
+          "maxMs": 1.600000023841858
+        },
+        "burst": {
+          "count": 17,
+          "p95Ms": 14.399999976158142,
+          "maxMs": 14.399999976158142
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.30000007152557373
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary profile name",
+          "phase": "first",
+          "selector": "[data-profile-name]",
+          "startedAt": 14527.899999976158,
+          "value": "T",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 1.600000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14561.399999976158,
+          "value": "TE",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 1.2000000476837158,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TES",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14562.399999976158,
+          "value": "TES",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 0.20000004768371582,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TES",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14564.299999952316,
+          "value": "TEST",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 14.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14565.799999952316,
+          "value": "TEST ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 13,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14566.799999952316,
+          "value": "TEST O",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 12,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14567.899999976158,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14568.600000023842,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 10.199999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14569.299999952316,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 9.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14569.899999976158,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14570.5,
+          "value": "TEST ONLY p",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 8.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14571,
+          "value": "TEST ONLY pr",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14571.399999976158,
+          "value": "TEST ONLY pro",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 7.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14572.100000023842,
+          "value": "TEST ONLY prof",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6.699999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14572.799999952316,
+          "value": "TEST ONLY profi",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 6,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14573.299999952316,
+          "value": "TEST ONLY profil",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 5.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14573.899999976158,
+          "value": "TEST ONLY profile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "burst",
+          "selector": "[data-profile-name]",
+          "startedAt": 14574.5,
+          "value": "TEST ONLY profile ",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 4.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary profile name",
+          "phase": "resumed",
+          "selector": "[data-profile-name]",
+          "startedAt": 15403.199999928474,
+          "value": "TEST ONLY profile x",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "trusted": true,
+          "nextFrameMs": 0.30000007152557373,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY profile x",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ordinary break duration",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 5.100000023841858,
+          "maxMs": 5.100000023841858
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 11.699999928474426,
+          "maxMs": 11.699999928474426
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 3.399999976158142,
+          "maxMs": 3.399999976158142
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary break duration",
+          "phase": "first",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 15907.899999976158,
+          "value": "1",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 5.100000023841858,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "1",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary break duration",
+          "phase": "burst",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 15934.5,
+          "value": "12",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 11.699999928474426,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "12",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary break duration",
+          "phase": "resumed",
+          "selector": "[data-schedule-break=\"0\"]",
+          "startedAt": 16770.600000023842,
+          "value": "120",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 3.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "120",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ordinary overnight departure",
+      "interaction": "native date/time fill (not per-character OS picker timing)",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 13.200000047683716,
+          "maxMs": 13.200000047683716
+        },
+        "burst": {
+          "count": 1,
+          "p95Ms": 7.300000071525574,
+          "maxMs": 7.300000071525574
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 5,
+          "maxMs": 5
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary overnight departure",
+          "phase": "first",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 17167.299999952316,
+          "value": "2026-11-06T08:00",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 13.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:00",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary overnight departure",
+          "phase": "burst",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 17206.299999952316,
+          "value": "2026-11-06T08:15",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 7.300000071525574,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:15",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary overnight departure",
+          "phase": "resumed",
+          "selector": "[data-schedule-next=\"1\"]",
+          "startedAt": 18038.799999952316,
+          "value": "2026-11-06T08:30",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": false,
+          "nextFrameMs": 5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "2026-11-06T08:30",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "ordinary road address edit",
+      "interaction": "sequential trusted keystrokes",
+      "phases": {
+        "first": {
+          "count": 1,
+          "p95Ms": 25.5,
+          "maxMs": 25.5
+        },
+        "burst": {
+          "count": 17,
+          "p95Ms": 13.399999976158142,
+          "maxMs": 13.399999976158142
+        },
+        "resumed": {
+          "count": 1,
+          "p95Ms": 0.6000000238418579,
+          "maxMs": 0.6000000238418579
+        }
+      },
+      "samples": [
+        {
+          "field": "ordinary road address edit",
+          "phase": "first",
+          "selector": "#location-destination",
+          "startedAt": 18104.799999952316,
+          "value": "T",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 25.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "T",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18166,
+          "value": "TE",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 13.399999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18167.899999976158,
+          "value": "TES",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 11.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18168.600000023842,
+          "value": "TEST",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 10.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18169.100000023842,
+          "value": "TEST ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 10.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18169.600000023842,
+          "value": "TEST O",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 9.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18170.100000023842,
+          "value": "TEST ON",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 9.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18170.600000023842,
+          "value": "TEST ONL",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 8.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18171.100000023842,
+          "value": "TEST ONLY",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 8.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18171.5,
+          "value": "TEST ONLY ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7.899999976158142,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18171.899999976158,
+          "value": "TEST ONLY c",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18172.399999976158,
+          "value": "TEST ONLY ch",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 7,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18172.699999928474,
+          "value": "TEST ONLY cha",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 6.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18173.100000023842,
+          "value": "TEST ONLY chan",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 6.299999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18173.600000023842,
+          "value": "TEST ONLY chang",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 5.799999952316284,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18173.899999976158,
+          "value": "TEST ONLY change",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 5.5,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18174.199999928474,
+          "value": "TEST ONLY changed",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 5.200000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "burst",
+          "selector": "#location-destination",
+          "startedAt": 18174.699999928474,
+          "value": "TEST ONLY changed ",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 4.700000047683716,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed ",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        },
+        {
+          "field": "ordinary road address edit",
+          "phase": "resumed",
+          "selector": "#location-destination",
+          "startedAt": 19003.299999952316,
+          "value": "TEST ONLY changed x",
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "trusted": true,
+          "nextFrameMs": 0.6000000238418579,
+          "sameNode": true,
+          "focused": true,
+          "valueAtFrame": "TEST ONLY changed x",
+          "abortedAtDispatch": [
+            "/api/energy-trip"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "dense",
+      "geometryPoints": 20000,
+      "requests": [
+        {
+          "path": "/api/geocode",
+          "startedAt": 1211.7999999523163,
+          "aborted": false
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 1378.0999999046326,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 1468.6999999284744,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 1651.7999999523163,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 2141.0999999046326,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 2222.899999976158,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 3065.0999999046326,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 4324.299999952316,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 5161.399999976158,
+          "aborted": false
+        },
+        {
+          "path": "/api/energy-trip",
+          "startedAt": 15009.599999904633,
+          "aborted": true
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 16567.5,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 16731.199999928474,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 16964.899999976158,
+          "aborted": false
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 18293.399999976158,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 18430.299999952316,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 18706.899999976158,
+          "aborted": false
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 136.29999995231628,
+          "duration": 61
+        },
+        {
+          "start": 1497.7999999523163,
+          "duration": 422
+        },
+        {
+          "start": 12009.399999976158,
+          "duration": 70
+        },
+        {
+          "start": 16797.199999928474,
+          "duration": 400
+        },
+        {
+          "start": 18531.599999904633,
+          "duration": 407
+        }
+      ],
+      "deviceCalls": 0,
+      "sessionSaveCount": 14,
+      "sessionSaves": [
+        {
+          "at": 1038.8999999761581,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        },
+        {
+          "at": 1919.0999999046326,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 2959.1999999284744,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 3968.899999976158,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 5044.799999952316,
+          "form": {
+            "vehicle": "ev",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 5872.699999928474,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 12867.799999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 12937.299999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 13883.799999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 14727.399999976158,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 16230.199999928474,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 18133.5,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 19827,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 20000
+        },
+        {
+          "at": 20790.399999976158,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        }
+      ],
+      "pagehideSaved": {
+        "form": {
+          "vehicle": "diesel",
+          "tripBudget": "1375.42"
+        },
+        "energy": {
+          "capacity": "60",
+          "consumption": "6",
+          "reserve": "5",
+          "hasInitial": false
+        },
+        "routePoints": 0
+      }
+    },
+    {
+      "label": "ordinary",
+      "geometryPoints": 2,
+      "requests": [
+        {
+          "path": "/api/geocode",
+          "startedAt": 1184.7999999523163,
+          "aborted": false
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 1366.7999999523163,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 1457.8999999761581,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 1482.1999999284744,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 1604.1000000238419,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 1656.7999999523163,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 2488.5,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 3674.1999999284744,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 4505,
+          "aborted": false
+        },
+        {
+          "path": "/api/energy-trip",
+          "startedAt": 14231.100000023842,
+          "aborted": true
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 15640.699999928474,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 15786.399999976158,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 15827.199999928474,
+          "aborted": false
+        },
+        {
+          "path": "/api/geocode",
+          "startedAt": 16883.799999952316,
+          "aborted": false
+        },
+        {
+          "path": "/api/route",
+          "startedAt": 17038.299999952316,
+          "aborted": false
+        },
+        {
+          "path": "/api/trip-stops",
+          "startedAt": 17087.399999976158,
+          "aborted": false
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 111.5,
+          "duration": 58
+        },
+        {
+          "start": 17054.100000023842,
+          "duration": 50
+        }
+      ],
+      "deviceCalls": 0,
+      "sessionSaveCount": 14,
+      "sessionSaves": [
+        {
+          "at": 1009.1999999284744,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        },
+        {
+          "at": 1493.8999999761581,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 2364,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 3364.100000023842,
+          "form": {
+            "vehicle": "petrol",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 4394.299999952316,
+          "form": {
+            "vehicle": "ev",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 5232.799999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "",
+            "consumption": "",
+            "reserve": "",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 12130.100000023842,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 12193.299999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": ""
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 13094.199999928474,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 13946.399999976158,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 15327,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 2
+        },
+        {
+          "at": 16688.199999928474,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 3
+        },
+        {
+          "at": 17960.5,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 4
+        },
+        {
+          "at": 18927.299999952316,
+          "form": {
+            "vehicle": "diesel",
+            "tripBudget": "1250.00"
+          },
+          "energy": {
+            "capacity": "60",
+            "consumption": "6",
+            "reserve": "5",
+            "hasInitial": false
+          },
+          "routePoints": 0
+        }
+      ],
+      "pagehideSaved": {
+        "form": {
+          "vehicle": "diesel",
+          "tripBudget": "1375.42"
+        },
+        "energy": {
+          "capacity": "60",
+          "consumption": "6",
+          "reserve": "5",
+          "hasInitial": false
+        },
+        "routePoints": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "dense-edited.png",
+    "ordinary-edited.png"
+  ],
+  "errors": [],
+  "latencyBudgetMs": 100,
+  "violations": [],
+  "sourceHashes": {
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/motion.mjs": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+    "public/fuel-ui.mjs": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+    "public/navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+    "public/restaurant-search-ui.mjs": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/deferred-save.mjs": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+    "public/deferred-presentation.mjs": "beb672ef346b618c2ca6bfb3fcf8cf0c8ce63f21b9e4801297bedd6584742591",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-input-review-ui.mjs": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/shell-manifest.json": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/input-latency-browser-check.mjs": "4abf1de20f0ba92821d38384744859ac7d2d0a6cda0389e7e9f33ba6b773c981"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/motion.mjs": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+    "public/fuel-ui.mjs": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+    "public/navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+    "public/restaurant-search-ui.mjs": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/deferred-save.mjs": "2e331e669a0b75c01ad10cc2cd0b70dcb1976baaf57ac0580eef7258ab29e686",
+    "public/deferred-presentation.mjs": "beb672ef346b618c2ca6bfb3fcf8cf0c8ce63f21b9e4801297bedd6584742591",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-input-review-ui.mjs": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/shell-manifest.json": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/input-latency-browser-check.mjs": "4abf1de20f0ba92821d38384744859ac7d2d0a6cda0389e7e9f33ba6b773c981"
+  },
+  "limitations": [
+    "Advanced energy authority setup and stop timing use the explicitly recorded desktop viewport; mobile Customize overlap was reported separately.",
+    "Native date/time fills measure controller event processing, not OS picker keystroke latency.",
+    "Source-declaration latency is not measured here; the existing mandatory source suites retain functional and stale-Apply coverage.",
+    "No emulator/IME/physical-paint or authentic-provider acceptance."
+  ]
+}

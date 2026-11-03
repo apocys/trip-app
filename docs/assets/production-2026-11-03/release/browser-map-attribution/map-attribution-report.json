@@ -1,0 +1,127 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "name": "Actual TomTom adapter source replaces guessed OSM route copyright",
+      "result": "pass"
+    },
+    {
+      "name": "Map redraw preserves focused attribution link",
+      "result": "pass"
+    },
+    {
+      "name": "Actual adapter switch retains exact OSRM/FOSSGIS attribution/link; EN/FR320/390 credit fits and links are reachable",
+      "result": "pass"
+    },
+    {
+      "name": "Actual app secondary replay uses captured OSRM credit and scope, stopping restores chosen road; no GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual save/open failed recheck retains historical captured source without fresh/provider rights claim",
+      "result": "pass"
+    },
+    {
+      "name": "Actual driving controller start/reroute/stop passes captured new TomTom source after OSRM; one synthetic GPS watch, no real GPS",
+      "result": "pass"
+    },
+    {
+      "name": "Actual Reset clears road credit and preserves approved IGN base-map attribution",
+      "result": "pass"
+    },
+    {
+      "name": "Actual map omits unsafe, unknown, sample, absent and TomTom fix links; historical captured OSRM retains original only; clear removes both",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "map-credit-tomtom-en-320.png",
+    "map-credit-tomtom-en-320-expanded.png",
+    "map-credit-tomtom-en-390.png",
+    "map-credit-tomtom-en-390-expanded.png",
+    "map-credit-tomtom-fr-320.png",
+    "map-credit-tomtom-fr-320-expanded.png",
+    "map-credit-tomtom-fr-390.png",
+    "map-credit-tomtom-fr-390-expanded.png",
+    "map-credit-osrm-en-320.png",
+    "map-credit-osrm-en-320-expanded.png",
+    "map-credit-osrm-en-390.png",
+    "map-credit-osrm-en-390-expanded.png",
+    "map-credit-osrm-fr-320.png",
+    "map-credit-osrm-fr-320-expanded.png",
+    "map-credit-osrm-fr-390.png",
+    "map-credit-osrm-fr-390-expanded.png",
+    "map-credit-osrm-replay-en-320.png",
+    "map-credit-osrm-replay-en-390.png",
+    "map-credit-osrm-replay-fr-320.png",
+    "map-credit-osrm-replay-fr-390.png",
+    "map-credit-osrm-history-en-390.png"
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "server/geography.mjs": "c581ef64b953fefde2a629eeadebdbdfeb5fd4990af45ceb324ff2c21afa42aa",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/stay-comparison-ui.mjs": "e740336f5c956c60499cca2a56d4b9a32fc9c6e0f355f85a70db3a5ac97800a8",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/location-i18n.mjs": "c6169e8388bbad9755678b6a3c6793c5a94bfc4a1414d1b0519ad56859323e74",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "scripts/map-attribution-browser-check.mjs": "e46824438c5d7de632af705174ce4696f7d2f2b2efc158031b3d126bc6bd4daa"
+  },
+  "sourceHashesAfter": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "server/geography.mjs": "c581ef64b953fefde2a629eeadebdbdfeb5fd4990af45ceb324ff2c21afa42aa",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/stay-comparison-ui.mjs": "e740336f5c956c60499cca2a56d4b9a32fc9c6e0f355f85a70db3a5ac97800a8",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/location-i18n.mjs": "c6169e8388bbad9755678b6a3c6793c5a94bfc4a1414d1b0519ad56859323e74",
+    "public/driving-ui.mjs": "39d89b3fdf333d5e2074bb7090f65ba75bd7c8f4e7a8eca803c3aacdc333d1f7",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "scripts/map-attribution-browser-check.mjs": "e46824438c5d7de632af705174ce4696f7d2f2b2efc158031b3d126bc6bd4daa"
+  },
+  "upstream": [
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.856,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    },
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.856,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    },
+    {
+      "provider": "osrm",
+      "pathname": "/routed-car/route/v1/driving/2.3,48.856;2.308,48.86",
+      "departAt": null,
+      "traffic": null
+    },
+    {
+      "provider": "tomtom",
+      "pathname": "/routing/1/calculateRoute/48.86,2.3:48.86,2.308/json",
+      "departAt": "now",
+      "traffic": "true"
+    }
+  ],
+  "reservations": [
+    "routing",
+    "routing",
+    "routing"
+  ],
+  "reservationDouble": "Records supplier reservation intent only; no durable quota/storage acceptance",
+  "routeRequests": 5,
+  "gps": {
+    "syntheticWatchCalls": 1,
+    "realGPS": 0,
+    "currentPosition": 0
+  },
+  "realSupplierCalls": 0,
+  "errors": [],
+  "scope": "Synthetic upstream through actual adapters; no rights, paid API, production, native map or real GPS acceptance"
+}

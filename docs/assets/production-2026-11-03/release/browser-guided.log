@@ -1,0 +1,12 @@
+PASS Show route keeps questions hidden until an explicit Find stops action
+PASS Compact alternatives keep incomplete costs and disabled unreviewed Apply visible
+PASS Native details retain reviewed itinerary on acknowledgement redraw
+PASS EN/FR compact results fit 320/390px with accessible 44px actions and retained details
+PASS Expanded sources stay bounded and keyboard-closeable on a narrow phone
+PASS Reviewed plan applies once, saves and exports ordered stops; receiving apps remain untested
+PASS Missing departure time returns to visible timing questions and retains the road without supplier work
+PASS Cancel during road search prevents late questions, source dialog and silent Apply
+PASS Cancel and visible input edit while the supplier is held revoke the old continuation and require address confirmation
+PASS Road failure produces visible accessible entry feedback without opening stop planning
+PASS Invalid saved expense reveals the exact field before stop planning or supplier work
+11 guided browser groups passed. /Users/apocys/Projects/miloroute-finish-20261026/work/release-gates/full-aq19Ll/browser-guided

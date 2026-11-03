@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Opening makes no request; detached fresh road preview/Cancel preserves chosen stops, meals, timing and reported reservation without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "EN phone preview stays readable with 44px controls, reduced motion and explicit Apply at 320/390 widths",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed Apply keeps exact reservation/dates/party/order and selected pin with no booking or extra route call",
+      "result": "pass"
+    },
+    {
+      "name": "French explicit refresh, preview, remaining checks and reservation status are localized",
+      "result": "pass"
+    },
+    {
+      "name": "Closing a held routing request prevents late reopening or mutation",
+      "result": "pass"
+    },
+    {
+      "name": "Escape restores the recreated exact itinerary action after a language redraw without applying the preview",
+      "result": "pass"
+    },
+    {
+      "name": "Offline revokes returned preview and Apply; Cancel retains chosen declarations",
+      "result": "pass"
+    },
+    {
+      "name": "Actual EV Apply clears old starting inventory/driving history for new confirmation while retaining manual offer, required charging and reservation",
+      "result": "pass"
+    },
+    {
+      "name": "Historical Undo recovers through the same deliberate Recheck without reviving old authority or changing the confirmed hotel",
+      "result": "pass"
+    },
+    {
+      "name": "Saved-road Open clears energy/history/session declarations from the preceding trip while preserving stored stops, reservations, meals and timetable",
+      "result": "pass"
+    },
+    {
+      "name": "Recheck takes over a pending guided stop-context continuation without stacking a late source dialog or triggering suppliers",
+      "result": "pass"
+    },
+    {
+      "name": "No automatic GPS, unexpected supplier work, runtime errors or source edits during verification",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "trip-recheck-preview-320-700.png",
+    "trip-recheck-preview-390-844.png",
+    "trip-recheck-preview-fr-390.png"
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-timeline.mjs": "d2fe37ce97b79d2797750ca09491d0df16a19bb94e61f14ac36f7088fdfac2c8",
+    "public/trip-timeline-ui.mjs": "38483789f4c7156bad2630bb638a31b68482226f0730658ddb4007903ad49837",
+    "public/trip-timeline-i18n.mjs": "27697b2fce6416447f6c2fc08397e1b9e5019de2bcf379bc62d17790605d5b68",
+    "public/trip-timeline.css": "9972a27086d8b8f7f02ef5ce03bd9ca857ce9f4b34abc8a566d0561d8a4ebf18",
+    "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+    "public/trip-stop-change-ui.mjs": "972ee62e505253ae26597a6a8eb06e9b671b970b78fcb15e3320ec29d404000b",
+    "public/trip-stop-change.css": "b6b73ede98c68038744b37161d43a60b8627af9533d1e5742e4947fba9368bf3",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/trip-recheck-browser-check.mjs": "4f380f6ac749a475dedfe968eaff419a5ce8c1e0e0ecc0322a17c5fc5356de36",
+    "public/trip-recheck.mjs": "baea5e176e8988b49850b155a995d55050c2be092118fda1aeafa08f2f2dc0ad",
+    "public/trip-recheck-ui.mjs": "aac5108218975903329939e14f52041f4197f04b4b8e5b9f7850c94975d1120f",
+    "public/overnight-alternatives.mjs": "eacc5d5355d904d00ced1759e3c354497741c803535035e0f8c311790c05a132"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "scope": "TEST ONLY served web/PWA. Detached road refresh, reviewed Apply, retained declarations/reservations and historical recovery; no authentic supplier prices, booking, native or production acceptance."
+}

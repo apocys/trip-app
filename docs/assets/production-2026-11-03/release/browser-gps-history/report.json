@@ -1,0 +1,489 @@
+{
+  "status": "pass",
+  "reference": false,
+  "testOnly": true,
+  "checks": [
+    {
+      "name": "en 320 350",
+      "result": "pass",
+      "evidence": "Actual tap acquisition → Save → fresh-page reopen, historical cue, exact coordinates, no restored live marker; Adjust preserves state and performs0calls; deliberate address/pin replacement clears cue and invalidates quotes. Future metadata persists unknown."
+    },
+    {
+      "name": "fr 390 350",
+      "result": "pass",
+      "evidence": "Actual tap acquisition → Save → fresh-page reopen, historical cue, exact coordinates, no restored live marker; Adjust preserves state and performs0calls; deliberate address/pin replacement clears cue and invalidates quotes. Future metadata persists unknown."
+    },
+    {
+      "name": "en 390 25",
+      "result": "pass",
+      "evidence": "Actual tap acquisition → Save → fresh-page reopen, historical cue, exact coordinates, no restored live marker; Adjust preserves state and performs0calls; deliberate address/pin replacement clears cue and invalidates quotes. Future metadata persists unknown."
+    },
+    {
+      "name": "fr 320 25",
+      "result": "pass",
+      "evidence": "Actual tap acquisition → Save → fresh-page reopen, historical cue, exact coordinates, no restored live marker; Adjust preserves state and performs0calls; deliberate address/pin replacement clears cue and invalidates quotes. Future metadata persists unknown."
+    }
+  ],
+  "screenshots": [
+    "saved-gps-en-320-350.png",
+    "saved-gps-fr-390-350.png",
+    "saved-gps-en-390-25.png",
+    "saved-gps-fr-320-25.png"
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/location-history.mjs": "ca6563b544e3cb726d64473ba214f1bc70da167b17f04fa823c689e889430b50",
+    "public/route-drafts.mjs": "ea3865c20d9c34201f675a0f491ea0915914e6393346aaad3dc7176cd05357ee",
+    "public/location-i18n.mjs": "c6169e8388bbad9755678b6a3c6793c5a94bfc4a1414d1b0519ad56859323e74",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/shell-manifest.json": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+    "scripts/gps-history-browser-check.mjs": "2bcf8e0a6b2eae5391d718ff777ec5901a3eeca28ebaf94fe63698d32708c647"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/location-history.mjs": "ca6563b544e3cb726d64473ba214f1bc70da167b17f04fa823c689e889430b50",
+    "public/route-drafts.mjs": "ea3865c20d9c34201f675a0f491ea0915914e6393346aaad3dc7176cd05357ee",
+    "public/location-i18n.mjs": "c6169e8388bbad9755678b6a3c6793c5a94bfc4a1414d1b0519ad56859323e74",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/shell-manifest.json": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+    "scripts/gps-history-browser-check.mjs": "2bcf8e0a6b2eae5391d718ff777ec5901a3eeca28ebaf94fe63698d32708c647"
+  },
+  "errors": [],
+  "calls": {
+    "routes": [
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "My location",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "My location",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Map pin · TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            3.592999999999961,
+            51.108516234991754
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Ma position",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Ma position",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Repère sur la carte · TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            3.592999999999961,
+            51.108516234991754
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "My location · near TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "My location · near TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Map pin · TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            3.592999999999961,
+            51.108516234991754
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Ma position · près de TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Ma position · près de TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.3522,
+            48.8566
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            2.354,
+            48.858
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      },
+      {
+        "origin": {
+          "label": "Repère sur la carte · TEST ONLY — Rue de l’Énergie 🧭, Saint-Mandé",
+          "coordinates": [
+            3.592999999999961,
+            51.108516234991754
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.832,
+            45.757
+          ]
+        }
+      }
+    ],
+    "reverse": [
+      [
+        3.593,
+        51.10851623
+      ],
+      [
+        3.593,
+        51.10851623
+      ],
+      [
+        2.3522,
+        48.8566
+      ],
+      [
+        3.593,
+        51.10851623
+      ],
+      [
+        2.3522,
+        48.8566
+      ],
+      [
+        3.593,
+        51.10851623
+      ]
+    ],
+    "search": [
+      "Corrected address",
+      "TEST ONLY — Place Bellecour, Lyon",
+      "Lyon",
+      "Corrected address",
+      "Corrected address",
+      "TEST ONLY — Place Bellecour, Lyon",
+      "Lyon",
+      "Corrected address",
+      "Corrected address",
+      "TEST ONLY — Place Bellecour, Lyon",
+      "Lyon",
+      "Corrected address",
+      "Corrected address",
+      "TEST ONLY — Place Bellecour, Lyon",
+      "Lyon",
+      "Corrected address"
+    ]
+  },
+  "limits": "Synthetic device and providers, blocked external tiles; no native receiving app/device proof, no real supplier spend."
+}

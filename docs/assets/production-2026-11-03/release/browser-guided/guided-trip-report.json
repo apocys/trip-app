@@ -1,0 +1,145 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-03T14:48:24.889Z",
+  "testOnlySuppliers": true,
+  "productionDeployed": false,
+  "fullProductReady": false,
+  "checks": [
+    {
+      "name": "Show route keeps questions hidden until an explicit Find stops action",
+      "result": "pass"
+    },
+    {
+      "name": "Compact alternatives keep incomplete costs and disabled unreviewed Apply visible",
+      "result": "pass"
+    },
+    {
+      "name": "Native details retain reviewed itinerary on acknowledgement redraw",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR compact results fit 320/390px with accessible 44px actions and retained details",
+      "result": "pass"
+    },
+    {
+      "name": "Expanded sources stay bounded and keyboard-closeable on a narrow phone",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed plan applies once, saves and exports ordered stops; receiving apps remain untested",
+      "result": "pass"
+    },
+    {
+      "name": "Missing departure time returns to visible timing questions and retains the road without supplier work",
+      "result": "pass"
+    },
+    {
+      "name": "Cancel during road search prevents late questions, source dialog and silent Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Cancel and visible input edit while the supplier is held revoke the old continuation and require address confirmation",
+      "result": "pass"
+    },
+    {
+      "name": "Road failure produces visible accessible entry feedback without opening stop planning",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid saved expense reveals the exact field before stop planning or supplier work",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "guided-trip-entry-en-390.png",
+    "guided-trip-summary-en-320.png",
+    "guided-trip-summary-en-390.png",
+    "guided-trip-results-en-320.png",
+    "guided-trip-results-en-390.png",
+    "guided-trip-results-fr-320.png",
+    "guided-trip-results-fr-390.png"
+  ],
+  "requests": [
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/trip-stops",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/planning-operations",
+    "/api/meal-corridor/batch",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/itinerary-comparison",
+    "/api/planning-reviews/register",
+    "/api/planning-operations/retire",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/planning-operations",
+    "/api/meal-corridor/batch",
+    "/api/route",
+    "/api/route",
+    "/api/route",
+    "/api/itinerary-comparison",
+    "/api/planning-reviews/register",
+    "/api/planning-operations/retire",
+    "/api/trip-stops",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/trip-stops",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/geocode",
+    "/api/geocode",
+    "/api/route",
+    "/api/trip-stops",
+    "/api/trip-stops"
+  ],
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "scripts/guided-trip-browser-check.mjs": "7824a1c6136264b6e0cc85c71cfce9dcd4add4d4fefc1f203d93a88f0172c3fe",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/guided-trip-flow.mjs": "c68f5a0df61a8cc63b5af0531e94b9b525449c91c34d5b06f58f385e8c5e2eb8",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011"
+  },
+  "verifiedSourceHashes": {
+    "scripts/guided-trip-browser-check.mjs": "7824a1c6136264b6e0cc85c71cfce9dcd4add4d4fefc1f203d93a88f0172c3fe",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/guided-trip-flow.mjs": "c68f5a0df61a8cc63b5af0531e94b9b525449c91c34d5b06f58f385e8c5e2eb8",
+    "public/guided-trip-i18n.mjs": "ffa0281f94ff4c1dbe539324bcf63e5a5f5cda79255b9207c312d6fd7622ede1",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011"
+  }
+}

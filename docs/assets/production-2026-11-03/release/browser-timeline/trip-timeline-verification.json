@@ -1,0 +1,196 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Actual reviewed private itinerary Apply displays chosen hotel, two dates, driving legs and next morning restart in Easy",
+      "result": "pass"
+    },
+    {
+      "name": "Timeline→map→exact stop details selection agrees and performs no supplier request or stop mutation",
+      "result": "pass"
+    },
+    {
+      "name": "Reported reservation badge is qualified; existing guarded Remove remains intact and declined removal preserves it",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR 320/390px full journey retains exact selection with 44px controls, visible map and no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Explicit full journey and Edit trip switch presentation without supplier work or changing addresses",
+      "result": "pass"
+    },
+    {
+      "name": "Existing Edit timing opens declared controls; missing overnight departure clears downstream clocks without changing the road",
+      "result": "pass"
+    },
+    {
+      "name": "Offline presentation keeps chosen human addresses while revoking projected clocks and driving metrics",
+      "result": "pass"
+    },
+    {
+      "name": "Reopened saved journey stays historical offline with the same exact stop and no authority revival",
+      "result": "pass"
+    },
+    {
+      "name": "Clock expiry cannot revive historical estimates; no automatic GPS, unexpected supplier or runtime error",
+      "result": "pass"
+    },
+    {
+      "name": "Actual OSRM adapter labels future dated EN/FR clocks with lookup-only road basis and observation; no automatic refetch",
+      "result": "pass"
+    },
+    {
+      "name": "OSRM actual phone preferences open/close and Customize→Easy return preserve declarations; Full journey and Save remain reachable",
+      "result": "pass"
+    },
+    {
+      "name": "OSRM expiry and saved offline history revoke timing basis/observation without reusing a fresh traffic claim",
+      "result": "pass"
+    },
+    {
+      "name": "Actual TOMTOM adapter labels future dated EN/FR clocks with lookup-only road basis and observation; no automatic refetch",
+      "result": "pass"
+    },
+    {
+      "name": "TOMTOM actual phone preferences open/close and Customize→Easy return preserve declarations; Full journey and Save remain reachable",
+      "result": "pass"
+    },
+    {
+      "name": "TOMTOM expiry and saved offline history revoke timing basis/observation without reusing a fresh traffic claim",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "trip-timeline-en-320-700.png",
+    "trip-timeline-night-en-320-700.png",
+    "trip-timeline-en-320-844.png",
+    "trip-timeline-night-en-320-844.png",
+    "trip-timeline-en-390-844.png",
+    "trip-timeline-night-en-390-844.png",
+    "trip-timeline-fr-320-700.png",
+    "trip-timeline-night-fr-320-700.png",
+    "trip-timeline-fr-320-844.png",
+    "trip-timeline-night-fr-320-844.png",
+    "trip-timeline-fr-390-844.png",
+    "trip-timeline-night-fr-390-844.png",
+    "trip-timeline-editing-open-osrm-390.png",
+    "trip-timeline-basis-osrm-en-390.png",
+    "trip-timeline-basis-osrm-fr-390.png",
+    "trip-timeline-editing-open-tomtom-390.png",
+    "trip-timeline-basis-tomtom-en-390.png",
+    "trip-timeline-basis-tomtom-fr-390.png"
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-timeline.mjs": "d2fe37ce97b79d2797750ca09491d0df16a19bb94e61f14ac36f7088fdfac2c8",
+    "public/trip-timeline-ui.mjs": "38483789f4c7156bad2630bb638a31b68482226f0730658ddb4007903ad49837",
+    "public/trip-timeline-i18n.mjs": "27697b2fce6416447f6c2fc08397e1b9e5019de2bcf379bc62d17790605d5b68",
+    "public/trip-timeline.css": "9972a27086d8b8f7f02ef5ce03bd9ca857ce9f4b34abc8a566d0561d8a4ebf18",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+    "server/geography.mjs": "c581ef64b953fefde2a629eeadebdbdfeb5fd4990af45ceb324ff2c21afa42aa",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/trip-timeline-browser-check.mjs": "a8022436f296f4d17e3cf920db745d31e1481ecb64cd9e29cdaa6d58b45a4ffa"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "providerTiming": [
+    {
+      "provider": "osrm",
+      "roadObservedAt": "2026-11-03T14:58:00.369Z",
+      "scheduledDepartureDate": "2026-11-05",
+      "upstream": [
+        {
+          "provider": "osrm",
+          "pathname": "/routed-car/route/v1/driving/4.8357,45.764;4.75,44.559"
+        }
+      ],
+      "reservations": [],
+      "source": {
+        "name": "OSRM · FOSSGIS reference server",
+        "url": "https://routing.openstreetmap.de/about.html",
+        "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+        "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+      },
+      "traffic": "unknown",
+      "routingProvider": null,
+      "lookupCount": 1,
+      "phoneEditingReturn": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "declarations": {
+          "origin": "TEST ONLY — Place Bellecour, Lyon",
+          "destination": "TEST ONLY — Allées provençales, Montélimar",
+          "date": "2026-11-05",
+          "time": "10:30",
+          "zone": "Europe/Paris"
+        },
+        "providerRequestsUnchanged": true,
+        "actualClicks": [
+          "preferences-open",
+          "preferences-close",
+          "customize",
+          "easy",
+          "full-journey",
+          "save"
+        ]
+      },
+      "scope": "Synthetic upstream through actual routing/geocoding adapters; no authentic live traffic or production service."
+    },
+    {
+      "provider": "tomtom",
+      "roadObservedAt": "2026-11-03T14:58:06.089Z",
+      "scheduledDepartureDate": "2026-11-05",
+      "upstream": [
+        {
+          "provider": "tomtom",
+          "pathname": "/routing/1/calculateRoute/45.764,4.8357:44.559,4.75/json",
+          "departAt": "now",
+          "traffic": "true"
+        }
+      ],
+      "reservations": [
+        "routing"
+      ],
+      "source": {
+        "name": "TomTom Routing",
+        "url": "https://www.tomtom.com/legal/copyrights/",
+        "attribution": "© TomTom",
+        "termsUrl": "https://docs.tomtom.com/legal/terms-and-conditions"
+      },
+      "traffic": "provider-estimate",
+      "routingProvider": "tomtom",
+      "lookupCount": 1,
+      "phoneEditingReturn": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "declarations": {
+          "origin": "TEST ONLY — Place Bellecour, Lyon",
+          "destination": "TEST ONLY — Allées provençales, Montélimar",
+          "date": "2026-11-05",
+          "time": "10:30",
+          "zone": "Europe/Paris"
+        },
+        "providerRequestsUnchanged": true,
+        "actualClicks": [
+          "preferences-open",
+          "preferences-close",
+          "customize",
+          "easy",
+          "full-journey",
+          "save"
+        ]
+      },
+      "scope": "Synthetic upstream through actual routing/geocoding adapters; no authentic live traffic or production service."
+    }
+  ],
+  "scope": "TEST ONLY synthetic served app; actual private assessed Apply, canonical stop controls and actual OSRM/TomTom adapters with synthetic upstream. No authentic supplier, booking, native device or production deployment."
+}

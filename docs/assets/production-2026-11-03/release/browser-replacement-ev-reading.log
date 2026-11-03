@@ -1,0 +1,14 @@
+PASS ev original owned energy review registered all three actual candidates
+PASS Actual HTTP forged/no-op/mixed/descendant authority rejects before provider work
+READING 50000ms
+READING 100000ms
+READING 150000ms
+READING 200000ms
+READING 250000ms
+READING 300000ms
+PASS Reading performs zero API/provider work; 300015ms
+PASS Opening and Cancel preserve all drafts with zero work
+PASS Held actual prepared response Cancel revokes only owned preview without changing fixed drafts
+PASS ev Check owns fresh final road and exact source energy, preserving all other candidates and fixed obligations
+PASS Late old cleanup and lost atomic Use response survive offline/Cancel; deliberate reconcile spends no supplier work
+PASS replacement-ev exact private Apply, saved addresses, road pins and ordered navigation

@@ -1,0 +1,11 @@
+PASS One action creates three dated two-day drafts around a confirmed hotel
+PASS Bilingual mobile cards show hotel dates, departure and dated lunches
+PASS Reviewed Apply preserves the reservation, hotel selection, both road lunches and dated hotel dinner
+PASS Navigation handoff follows lunch, hotel and next-day lunch in order
+PASS Missing overnight departure disables Easy before provider work
+PASS Choosing No quote preserves the stay with unknown lodging cost
+PASS Four dated lunches and dinners receive complete basic private assessment around the confirmed hotel
+PASS Four-meal reviewed Apply saves all stops and exports exact ordered navigation
+PASS Incomplete required meal sources publish no partial trip
+PASS Changing hotel departure revokes pending final routes
+10 scheduled Easy browser groups passed. /Users/apocys/Projects/miloroute-finish-20261026/work/release-gates/full-aq19Ll/browser-scheduled-easy

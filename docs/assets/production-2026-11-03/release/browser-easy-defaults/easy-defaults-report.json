@@ -1,0 +1,1881 @@
+{
+  "status": "pass",
+  "scope": "TEST ONLY actual served form and saved profile; synthetic suppliers. Display only; no native-device or uncoached acceptance.",
+  "checks": [
+    {
+      "name": "Initial Easy entry asks only for the route",
+      "result": "pass",
+      "evidence": "Preference summaries and mode navigation stay hidden before an explicitly requested road."
+    },
+    {
+      "name": "Explicit Customize exposes party, rooms, nightly cap, vehicle and driving assumptions",
+      "result": "pass",
+      "evidence": "Five readable facts appear in the collapsed preference disclosure after choosing Customize; inspecting them causes no further route, source or GPS work."
+    },
+    {
+      "name": "Custom edits update immediately without stealing focus or changing search authority",
+      "result": "pass",
+      "evidence": "Real selects, range and typed number edits flow through form events; Enter/Space disclosure and native Tab focus work, with no supplier work."
+    },
+    {
+      "name": "EN/FR320/390 preserve custom values and fit the existing planner with reduced motion",
+      "result": "pass",
+      "evidence": "First-entry and focused EN/FR320/390 text lines pass viewport bounds and real hit tests. Short560px and actual200% mobile text remain readable through ordinary scrolling; CTA is keyboard-reachable and at least44px."
+    },
+    {
+      "name": "Applying a real saved traveller profile refreshes every visible assumption",
+      "result": "pass",
+      "evidence": "Profile is deliberately saved then applied through the actual controller; custom family/vehicle/night budget/limit return exactly without a supplier search."
+    },
+    {
+      "name": "Reset summary follows actual retained declarations and native form defaults",
+      "result": "pass",
+      "evidence": "Precise journey reset retains preference declarations as before; ordinary native form reset updates summary after the browser restores its existing defaults."
+    },
+    {
+      "name": "Missing or invalid typed budget stays explicit without inventing a price",
+      "result": "pass",
+      "evidence": "Blank/out-of-range number inputs show Unconfirmed while preserving raw form values and native validation; no guessed cap or supplier work."
+    }
+  ],
+  "screenshots": [
+    "entry-en-320.png",
+    "entry-en-390.png",
+    "entry-fr-320.png",
+    "entry-fr-390.png",
+    "after-en-320.png",
+    "after-en-390.png",
+    "after-fr-320.png",
+    "after-fr-390.png",
+    "proof-short-viewport-en320.png",
+    "short-en-320.png",
+    "proof-short-viewport-en390.png",
+    "short-en-390.png",
+    "proof-short-viewport-fr320.png",
+    "short-fr-320.png",
+    "proof-short-viewport-fr390.png",
+    "short-fr-390.png",
+    "proof-200-text-en320.png",
+    "large-en-320.png",
+    "proof-200-text-en390.png",
+    "large-en-390.png",
+    "proof-200-text-fr320.png",
+    "large-fr-320.png",
+    "proof-200-text-fr390.png",
+    "large-fr-390.png"
+  ],
+  "visibility": [
+    {
+      "stage": "first entry en320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "2 adults · 0 children",
+          "x": 51,
+          "y": 340,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "1 room",
+          "x": 51,
+          "y": 376.1875,
+          "width": 39.328125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Petrol",
+          "x": 193,
+          "y": 376.1875,
+          "width": 31.234375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€140.00 max/night",
+          "x": 51,
+          "y": 412.375,
+          "width": 44.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "€140.00 max/night",
+          "x": 51,
+          "y": 428.5625,
+          "width": 55.609375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 51,
+          "y": 445.75,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 6 h/day",
+          "x": 193,
+          "y": 428.890625,
+          "width": 52.296875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "2 adults · 0 children",
+          "x": 57,
+          "y": 342,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "1 room",
+          "x": 57,
+          "y": 378.1875,
+          "width": 39.328125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Petrol",
+          "x": 228,
+          "y": 378.1875,
+          "width": 31.234375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€140.00 max/night",
+          "x": 57,
+          "y": 414.375,
+          "width": 103.5,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 57,
+          "y": 431.5625,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "first entry en390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 6 h/day",
+          "x": 228,
+          "y": 422.796875,
+          "width": 52.296875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "2 adultes · 0 enfants",
+          "x": 51,
+          "y": 325,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "1 chambre",
+          "x": 51,
+          "y": 361.1875,
+          "width": 58.578125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Essence",
+          "x": 193,
+          "y": 361.1875,
+          "width": 44.46875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "140,00 € max/nuit",
+          "x": 51,
+          "y": 397.375,
+          "width": 47.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "140,00 € max/nuit",
+          "x": 51,
+          "y": 413.5625,
+          "width": 48,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 430.75,
+          "width": 49.6875,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 445.59375,
+          "width": 49.453125,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 6 h/jour",
+          "x": 193,
+          "y": 421.3125,
+          "width": 54.03125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "2 adultes · 0 enfants",
+          "x": 57,
+          "y": 327,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "1 chambre",
+          "x": 57,
+          "y": 363.1875,
+          "width": 58.578125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Essence",
+          "x": 228,
+          "y": 363.1875,
+          "width": 44.46875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "140,00 € max/nuit",
+          "x": 57,
+          "y": 399.375,
+          "width": 98.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 57,
+          "y": 416.5625,
+          "width": 101.890625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "first entry fr390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 6 h/jour",
+          "x": 228,
+          "y": 407.796875,
+          "width": 54.03125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 51,
+          "y": 340,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 51,
+          "y": 376.1875,
+          "width": 44.65625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 193,
+          "y": 376.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 51,
+          "y": 412.375,
+          "width": 44.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "€235.00 max/night",
+          "x": 51,
+          "y": 428.5625,
+          "width": 55.609375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 51,
+          "y": 445.75,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 193,
+          "y": 428.890625,
+          "width": 62.390625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "en320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 64,
+          "y": 348.109375,
+          "width": 67.40625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 57,
+          "y": 268,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 57,
+          "y": 304.1875,
+          "width": 44.65625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 228,
+          "y": 304.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 57,
+          "y": 340.375,
+          "width": 103.5,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 57,
+          "y": 357.5625,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary en390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 228,
+          "y": 348.796875,
+          "width": 62.390625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "en390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 70,
+          "y": 345.921875,
+          "width": 67.40625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 51,
+          "y": 253,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 51,
+          "y": 289.1875,
+          "width": 63.90625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 193,
+          "y": 289.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 51,
+          "y": 325.375,
+          "width": 47.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "235,00 € max/nuit",
+          "x": 51,
+          "y": 341.5625,
+          "width": 48,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 358.75,
+          "width": 49.6875,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 373.59375,
+          "width": 49.453125,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 193,
+          "y": 349.3125,
+          "width": 64.109375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "fr320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 64,
+          "y": 347.953125,
+          "width": 105.5625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 57,
+          "y": 268,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 57,
+          "y": 304.1875,
+          "width": 63.90625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 228,
+          "y": 304.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 57,
+          "y": 340.375,
+          "width": 98.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 57,
+          "y": 357.5625,
+          "width": 101.890625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "focused summary fr390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 228,
+          "y": 348.796875,
+          "width": 64.109375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "fr390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 70,
+          "y": 345.921875,
+          "width": 105.5625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 51,
+          "y": 186,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 51,
+          "y": 222.1875,
+          "width": 44.65625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 193,
+          "y": 222.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 51,
+          "y": 258.375,
+          "width": 44.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "€235.00 max/night",
+          "x": 51,
+          "y": 274.5625,
+          "width": 55.609375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 51,
+          "y": 291.75,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 193,
+          "y": 274.890625,
+          "width": 62.390625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 64,
+          "y": 219.109375,
+          "width": 67.40625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 57,
+          "y": 194,
+          "width": 106.828125,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 57,
+          "y": 230.1875,
+          "width": 44.65625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 228,
+          "y": 230.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 57,
+          "y": 266.375,
+          "width": 103.5,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 57,
+          "y": 283.5625,
+          "width": 94.15625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 228,
+          "y": 274.796875,
+          "width": 62.390625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport en390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 70,
+          "y": 218.921875,
+          "width": 67.40625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 51,
+          "y": 179,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 51,
+          "y": 215.1875,
+          "width": 63.90625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 193,
+          "y": 215.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 51,
+          "y": 251.375,
+          "width": 47.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "235,00 € max/nuit",
+          "x": 51,
+          "y": 267.5625,
+          "width": 48,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 284.75,
+          "width": 49.6875,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 51,
+          "y": 299.59375,
+          "width": 49.453125,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 193,
+          "y": 275.3125,
+          "width": 64.109375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 64,
+          "y": 218.953125,
+          "width": 105.5625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 57,
+          "y": 194,
+          "width": 108.984375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 57,
+          "y": 230.1875,
+          "width": 63.90625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 228,
+          "y": 230.1875,
+          "width": 34.171875,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 57,
+          "y": 266.375,
+          "width": 98.890625,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 57,
+          "y": 283.5625,
+          "width": 101.890625,
+          "height": 15,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 228,
+          "y": 274.796875,
+          "width": 64.109375,
+          "height": 16,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "short viewport fr390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 70,
+          "y": 218.921875,
+          "width": 105.5625,
+          "height": 18,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 55,
+          "y": 239,
+          "width": 213.65625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 55,
+          "y": 291.390625,
+          "width": 89.3125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 55,
+          "y": 343.78125,
+          "width": 68.328125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 55,
+          "y": 396.171875,
+          "width": 206.984375,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 55,
+          "y": 430.5625,
+          "width": 188.3125,
+          "height": 30,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 55,
+          "y": 480.25,
+          "width": 124.765625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 68,
+          "y": 340.125,
+          "width": 134.8125,
+          "height": 36,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adults · 2 children",
+          "x": 57,
+          "y": 239,
+          "width": 213.65625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 rooms",
+          "x": 57,
+          "y": 291.390625,
+          "width": 89.3125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 57,
+          "y": 343.78125,
+          "width": 68.328125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "€235.00 max/night",
+          "x": 57,
+          "y": 396.171875,
+          "width": 206.984375,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "All rooms together",
+          "x": 57,
+          "y": 430.5625,
+          "width": 188.3125,
+          "height": 30,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/day",
+          "x": 57,
+          "y": 480.25,
+          "width": 124.765625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text en390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Find routes",
+          "x": 70,
+          "y": 340.171875,
+          "width": 134.8125,
+          "height": 36,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 55,
+          "y": 239,
+          "width": 217.953125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 55,
+          "y": 291.390625,
+          "width": 127.8125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 55,
+          "y": 343.78125,
+          "width": 68.328125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 55,
+          "y": 396.171875,
+          "width": 197.765625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 55,
+          "y": 430.5625,
+          "width": 203.765625,
+          "height": 30,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 55,
+          "y": 480.25,
+          "width": 128.21875,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr320 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 68,
+          "y": 308.296875,
+          "width": 130.078125,
+          "height": 36,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        },
+        {
+          "text": "Trouver les trajets",
+          "x": 68,
+          "y": 347.296875,
+          "width": 74.546875,
+          "height": 36,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 party",
+      "fact": "party",
+      "lines": [
+        {
+          "text": "3 adultes · 2 enfants",
+          "x": 57,
+          "y": 227,
+          "width": 217.953125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 rooms",
+      "fact": "rooms",
+      "lines": [
+        {
+          "text": "2 chambres",
+          "x": 57,
+          "y": 279.390625,
+          "width": 127.8125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 vehicle",
+      "fact": "vehicle",
+      "lines": [
+        {
+          "text": "Diesel",
+          "x": 57,
+          "y": 331.78125,
+          "width": 68.328125,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 budget",
+      "fact": "budget",
+      "lines": [
+        {
+          "text": "235,00 € max/nuit",
+          "x": 57,
+          "y": 384.171875,
+          "width": 197.765625,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        },
+        {
+          "text": "Toutes les chambres",
+          "x": 57,
+          "y": 418.5625,
+          "width": 203.765625,
+          "height": 30,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SMALL"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 driving",
+      "fact": "driving",
+      "lines": [
+        {
+          "text": "≤ 7.5 h/jour",
+          "x": 57,
+          "y": 468.25,
+          "width": 128.21875,
+          "height": 33,
+          "inViewport": true,
+          "readable": true,
+          "hit": "SPAN"
+        }
+      ]
+    },
+    {
+      "stage": "200% text fr390 CTA",
+      "fact": "cta",
+      "lines": [
+        {
+          "text": "Trouver les trajets",
+          "x": 70,
+          "y": 328.171875,
+          "width": 211.125,
+          "height": 36,
+          "inViewport": true,
+          "readable": true,
+          "hit": "primary-button plan-submit"
+        }
+      ]
+    }
+  ],
+  "largeText": {
+    "beforeGlyph": 16,
+    "afterGlyph": 33,
+    "mobileBrowserContext": true,
+    "physicalOSScaling": false
+  },
+  "counts": {
+    "roads": 1,
+    "hotels": 0,
+    "fuel": 0,
+    "restaurants": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparisons": 0,
+    "gps": 0
+  },
+  "requests": [
+    {
+      "path": "/api/geocode",
+      "method": "GET"
+    },
+    {
+      "path": "/api/geocode",
+      "method": "GET"
+    },
+    {
+      "path": "/api/route",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    },
+    {
+      "path": "/api/trip-stops",
+      "method": "POST"
+    }
+  ],
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "scripts/easy-defaults-browser-check.mjs": "3c5b433367af63ba877f820966cd08e25a68cc888216a7ca39f5a79651ab6b9f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "scripts/easy-defaults-browser-check.mjs": "3c5b433367af63ba877f820966cd08e25a68cc888216a7ca39f5a79651ab6b9f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610"
+  },
+  "externalResourcesBlocked": [
+    "data.geopf.fr",
+    "static.wixstatic.com",
+    "www.hotel-les-negociants.com",
+    "www.hotel-montpellier-eurociel.fr"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "status": "pass",
+  "sourceHashes": {
+    "public/ev-backup.mjs": "62ae05ed35b1492c824c471f7a292c9d47f085a0f023ca3b24ee33ce5d58d3b9",
+    "public/ev-backup-ui.mjs": "15b70d3af4ba00c715bc7f097c08d9241313ad77c5b8994f82f0dccff20e0f02",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "shared/stay-dining.mjs": "8480646b8aa0193fb6d0f97f952bbc0750cea57f9bebe72fba28d473ae75fb72",
+    "server/ev-backup.mjs": "879b8b3d67243ec7996f3828280361598ec89632160e27e95eb13bfe67852aa0",
+    "server/app.mjs": "88950349d5993f01f5813264c6ba5e57fcf9697c0a738402245c19a8990275e9",
+    "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+    "scripts/ev-backup-browser-check.mjs": "d2784fc47cba7326edd7b32786e652680f7712be62c94b4c6d07ee7f5f780fd5",
+    "tests/fixtures/ev-backup-journey.mjs": "816b640b47371ca53cd2f632f648ab818082c2a1259e6781aaadc29fda97dd6a"
+  },
+  "checks": [
+    {
+      "name": "en 390: failed primary → new source-backed backup → Apply → Save → ordered external URLs",
+      "status": "pass",
+      "savedStops": [
+        "TEST ONLY primary charger address",
+        "TEST ONLY backup charger address"
+      ],
+      "navigation": {
+        "google": [
+          {
+            "url": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.29&destination=48.85%2C2.35&travelmode=driving&dir_action=navigate&waypoints=48.85%2C2.3%7C48.85%2C2.31",
+            "origin": {
+              "label": "TEST ONLY origin address",
+              "coordinates": [
+                2.29,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY destination address",
+              "coordinates": [
+                2.35,
+                48.85
+              ]
+            },
+            "stops": [
+              {
+                "label": "TEST ONLY primary charger address",
+                "coordinates": [
+                  2.3,
+                  48.85
+                ]
+              },
+              {
+                "label": "TEST ONLY backup charger address",
+                "coordinates": [
+                  2.31,
+                  48.85
+                ]
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "origin": {
+              "label": "TEST ONLY origin address",
+              "coordinates": [
+                2.29,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY primary charger address",
+              "coordinates": [
+                2.3,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.29&destination=48.85%2C2.3&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.29&daddr=48.85%2C2.3&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.3&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.29&saddr=TEST+ONLY+origin+address&dll=48.85%2C2.3&daddr=TEST+ONLY+primary+charger+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.29&saddr=TEST+ONLY+origin+address&dll=48.85%2C2.3&daddr=TEST+ONLY+primary+charger+address&type=vehicle"
+          },
+          {
+            "origin": {
+              "label": "TEST ONLY primary charger address",
+              "coordinates": [
+                2.3,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY backup charger address",
+              "coordinates": [
+                2.31,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.3&destination=48.85%2C2.31&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.3&daddr=48.85%2C2.31&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.31&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.3&saddr=TEST+ONLY+primary+charger+address&dll=48.85%2C2.31&daddr=TEST+ONLY+backup+charger+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.3&saddr=TEST+ONLY+primary+charger+address&dll=48.85%2C2.31&daddr=TEST+ONLY+backup+charger+address&type=vehicle"
+          },
+          {
+            "origin": {
+              "label": "TEST ONLY backup charger address",
+              "coordinates": [
+                2.31,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY destination address",
+              "coordinates": [
+                2.35,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.31&destination=48.85%2C2.35&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.31&daddr=48.85%2C2.35&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.35&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.31&saddr=TEST+ONLY+backup+charger+address&dll=48.85%2C2.35&daddr=TEST+ONLY+destination+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.31&saddr=TEST+ONLY+backup+charger+address&dll=48.85%2C2.35&daddr=TEST+ONLY+destination+address&type=vehicle"
+          }
+        ],
+        "recalculated": true
+      }
+    },
+    {
+      "name": "fr 320: failed primary → new source-backed backup → Apply → Save → ordered external URLs",
+      "status": "pass",
+      "savedStops": [
+        "TEST ONLY primary charger address",
+        "TEST ONLY backup charger address"
+      ],
+      "navigation": {
+        "google": [
+          {
+            "url": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.29&destination=48.85%2C2.35&travelmode=driving&dir_action=navigate&waypoints=48.85%2C2.3%7C48.85%2C2.31",
+            "origin": {
+              "label": "TEST ONLY origin address",
+              "coordinates": [
+                2.29,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY destination address",
+              "coordinates": [
+                2.35,
+                48.85
+              ]
+            },
+            "stops": [
+              {
+                "label": "TEST ONLY primary charger address",
+                "coordinates": [
+                  2.3,
+                  48.85
+                ]
+              },
+              {
+                "label": "TEST ONLY backup charger address",
+                "coordinates": [
+                  2.31,
+                  48.85
+                ]
+              }
+            ]
+          }
+        ],
+        "legs": [
+          {
+            "origin": {
+              "label": "TEST ONLY origin address",
+              "coordinates": [
+                2.29,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY primary charger address",
+              "coordinates": [
+                2.3,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.29&destination=48.85%2C2.3&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.29&daddr=48.85%2C2.3&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.3&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.29&saddr=TEST+ONLY+origin+address&dll=48.85%2C2.3&daddr=TEST+ONLY+primary+charger+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.29&saddr=TEST+ONLY+origin+address&dll=48.85%2C2.3&daddr=TEST+ONLY+primary+charger+address&type=vehicle"
+          },
+          {
+            "origin": {
+              "label": "TEST ONLY primary charger address",
+              "coordinates": [
+                2.3,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY backup charger address",
+              "coordinates": [
+                2.31,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.3&destination=48.85%2C2.31&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.3&daddr=48.85%2C2.31&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.31&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.3&saddr=TEST+ONLY+primary+charger+address&dll=48.85%2C2.31&daddr=TEST+ONLY+backup+charger+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.3&saddr=TEST+ONLY+primary+charger+address&dll=48.85%2C2.31&daddr=TEST+ONLY+backup+charger+address&type=vehicle"
+          },
+          {
+            "origin": {
+              "label": "TEST ONLY backup charger address",
+              "coordinates": [
+                2.31,
+                48.85
+              ]
+            },
+            "destination": {
+              "label": "TEST ONLY destination address",
+              "coordinates": [
+                2.35,
+                48.85
+              ]
+            },
+            "googleUrl": "https://www.google.com/maps/dir/?api=1&origin=48.85%2C2.31&destination=48.85%2C2.35&travelmode=driving&dir_action=navigate",
+            "appleUrl": "https://maps.apple.com/?saddr=48.85%2C2.31&daddr=48.85%2C2.35&dirflg=d",
+            "wazeUrl": "https://waze.com/ul?ll=48.85%2C2.35&navigate=yes&utm_source=miloroute",
+            "organicUrl": "https://omaps.app/route?sll=48.85%2C2.31&saddr=TEST+ONLY+backup+charger+address&dll=48.85%2C2.35&daddr=TEST+ONLY+destination+address&type=vehicle",
+            "organicAppUrl": "om://route?sll=48.85%2C2.31&saddr=TEST+ONLY+backup+charger+address&dll=48.85%2C2.35&daddr=TEST+ONLY+destination+address&type=vehicle"
+          }
+        ],
+        "recalculated": true
+      }
+    }
+  ],
+  "calls": {
+    "route": 2,
+    "backup": 2,
+    "journey": 2,
+    "comparison": 2
+  },
+  "screenshots": [
+    "/Users/apocys/Projects/miloroute-finish-20261026/work/release-gates/full-aq19Ll/browser-ev-backup/backup-en-390.png",
+    "/Users/apocys/Projects/miloroute-finish-20261026/work/release-gates/full-aq19Ll/browser-ev-backup/backup-fr-320.png"
+  ],
+  "limitations": [
+    "Synthetic provider observations, actual private issuers and HTTP qualification; no live provider availability or physical receiving app proof.",
+    "Served widget integration; root combined main-app acceptance remains required."
+  ]
+}

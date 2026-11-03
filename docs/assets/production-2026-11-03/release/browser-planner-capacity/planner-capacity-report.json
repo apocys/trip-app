@@ -1,0 +1,1019 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-03T15:07:16.639Z",
+  "scope": "TEST ONLY served controls, syntheticHTTP429, owned loopback suppliers; no paid services, GPS, physical devices or deployment.",
+  "checks": [
+    {
+      "name": "Road rate limit en preserves selected road and inputs without retry fanout",
+      "result": "pass",
+      "evidence": "Injected ordinary429 with Retry-After:2 shows localized rate-limit feedback distinct from capacity and expiry, disables submit during cooldown, then permits actual explicit retry without automatic dispatch; current road remains savable."
+    },
+    {
+      "name": "Preparation rate limit en preserves private declarations and explicit retry",
+      "result": "pass",
+      "evidence": "Ordinary429 preserves exact source fields, disables submit during Retry-After:2, reveals retry after cooldown without automatic dispatch, and explicit retry obtains one synthetic hotel source without applying it."
+    },
+    {
+      "name": "Road rate limit fr preserves selected road and inputs without retry fanout",
+      "result": "pass",
+      "evidence": "Injected ordinary429 with Retry-After:2 shows localized rate-limit feedback distinct from capacity and expiry, disables submit during cooldown, then permits actual explicit retry without automatic dispatch; current road remains savable."
+    },
+    {
+      "name": "Preparation rate limit fr preserves private declarations and explicit retry",
+      "result": "pass",
+      "evidence": "Ordinary429 preserves exact source fields, disables submit during Retry-After:2, reveals retry after cooldown without automatic dispatch, and explicit retry obtains one synthetic hotel source without applying it."
+    },
+    {
+      "name": "Road capacity en 320px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity en 320px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity en 320px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity en 320px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity en 390px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity en 390px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity en 390px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity en 390px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity fr 320px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity fr 320px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity fr 320px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity fr 320px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Road capacity fr 390px preserves selected road and exact inputs",
+      "result": "pass",
+      "evidence": "Injected429, no owned route provider call, existing road stays selectable/savable."
+    },
+    {
+      "name": "Preparation capacity fr 390px preserves trip and retries successfully",
+      "result": "pass",
+      "evidence": "Busy status is localized, readable, distinct from expired; retry performs one synthetic hotel search without applying a stop."
+    },
+    {
+      "name": "Live hotel capacity fr 390px keeps dates, guests and road available for retry",
+      "result": "pass",
+      "evidence": "Actual live hotel form retains editable declarations and a subsequent supplier response renders."
+    },
+    {
+      "name": "Easy generation route capacity fr 390px preserves the original itinerary",
+      "result": "pass",
+      "evidence": "Capacity preserves the original trip and source selection; explicit same-dialog retry reaches genuine private comparison without applying a candidate."
+    },
+    {
+      "name": "Preparation fuel capacity en has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    },
+    {
+      "name": "Preparation charging capacity en has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    },
+    {
+      "name": "Meal preparation capacity en remains distinct from partial meal coverage",
+      "result": "pass",
+      "evidence": "Actual batch request is intercepted exactly once with429; no single-corridor fallback or supplier fanout occurs, capacity remains distinct from partial coverage, and no source observation is delivered."
+    },
+    {
+      "name": "Easy EV session capacity en keeps declarations instead of showing EV incomplete",
+      "result": "pass",
+      "evidence": "The model, target, service, rest, fees and explicit checks remain editable; same-dialog retry obtains a real synthetic private quote/comparison and applies no stop."
+    },
+    {
+      "name": "Easy fuel sizing capacity en preserves declarations and publishes no candidate",
+      "result": "pass",
+      "evidence": "Typed capacity keeps fuel service/rest/fee/compatibility declarations; same-dialog explicit retry reaches private comparison and leaves the current road unchanged."
+    },
+    {
+      "name": "Late capacity after cancel en cannot leak into the next visible operation",
+      "result": "pass",
+      "evidence": "User cancellation/disposal revokes pending response publication; no late error or candidate appears."
+    },
+    {
+      "name": "Late capacity after pagehide en cannot leak into the next visible operation",
+      "result": "pass",
+      "evidence": "User cancellation/disposal revokes pending response publication; no late error or candidate appears."
+    },
+    {
+      "name": "Preparation fuel capacity fr has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    },
+    {
+      "name": "Preparation charging capacity fr has honest busy feedback and usable retry",
+      "result": "pass",
+      "evidence": "Source failure stops fanout; no typed source is fabricated and current trip declarations remain."
+    },
+    {
+      "name": "Meal preparation capacity fr remains distinct from partial meal coverage",
+      "result": "pass",
+      "evidence": "Actual batch request is intercepted exactly once with429; no single-corridor fallback or supplier fanout occurs, capacity remains distinct from partial coverage, and no source observation is delivered."
+    },
+    {
+      "name": "Easy EV session capacity fr keeps declarations instead of showing EV incomplete",
+      "result": "pass",
+      "evidence": "The model, target, service, rest, fees and explicit checks remain editable; same-dialog retry obtains a real synthetic private quote/comparison and applies no stop."
+    },
+    {
+      "name": "Easy fuel sizing capacity fr preserves declarations and publishes no candidate",
+      "result": "pass",
+      "evidence": "Typed capacity keeps fuel service/rest/fee/compatibility declarations; same-dialog explicit retry reaches private comparison and leaves the current road unchanged."
+    },
+    {
+      "name": "Late capacity after cancel fr cannot leak into the next visible operation",
+      "result": "pass",
+      "evidence": "User cancellation/disposal revokes pending response publication; no late error or candidate appears."
+    },
+    {
+      "name": "Late capacity after pagehide fr cannot leak into the next visible operation",
+      "result": "pass",
+      "evidence": "User cancellation/disposal revokes pending response publication; no late error or candidate appears."
+    }
+  ],
+  "screenshots": [
+    "planner-capacity-source-en-320.png",
+    "planner-capacity-source-en-390.png",
+    "planner-capacity-source-fr-320.png",
+    "planner-capacity-source-fr-390.png"
+  ],
+  "injections": [
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "KnvF5WfBFzLIc_SwCS_tp97ngRLqLVlT",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "RATE_LIMITED",
+      "retryAfter": "2",
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "xsYOzzbmGJ6bpEIrYKh9QeR_27rWew0q",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "WDtNrcm4Vu_zyICy8TtSslhbcKqGdd9e",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "WDtNrcm4Vu_zyICy8TtSslhbcKqGdd9e",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "nTRZ_VcKJZaCn2NCNGGAm2uvjKfTwakm",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "nTRZ_VcKJZaCn2NCNGGAm2uvjKfTwakm",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "6Vd0Q4tAw24kZW081rnJOd5K_7Ubvt0P",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "6Vd0Q4tAw24kZW081rnJOd5K_7Ubvt0P",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "ij2jHyqy1tLbGhCyIpsckq3_3f4SgW59",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "ij2jHyqy1tLbGhCyIpsckq3_3f4SgW59",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "children": [],
+        "rooms": 1,
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/route",
+      "method": "POST",
+      "body": {
+        "origin": {
+          "label": "TEST ONLY — Place Bellecour, Lyon",
+          "coordinates": [
+            4.8357,
+            45.764
+          ]
+        },
+        "destination": {
+          "label": "TEST ONLY — Allées provençales, Montélimar",
+          "coordinates": [
+            4.75,
+            44.559
+          ]
+        },
+        "waypoints": [
+          {
+            "label": "TEST ONLY — Sample 1 Restaurant · TEST ONLY — 20 food avenue",
+            "coordinates": [
+              4.79718574236338,
+              45.2222579416328
+            ]
+          }
+        ]
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/fuel-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "-7OEOFO9ua0PlBrn-G1aZa0HIlrJ_GBf",
+        "routeId": "test-only-fuel-road-2",
+        "fuel": "E10"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/charging-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "AMwv2L4IQ5a82JSVBPh8Rohg5x6W8ZYm",
+        "routeId": "test-only-fuel-road-2"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/meal-corridor/batch",
+      "method": "POST",
+      "body": {
+        "quoteToken": "F47XhhSC9ppVvvt1C8Ivq4DR2krdipNM",
+        "routeId": "test-only-fuel-road-2",
+        "context": {
+          "departureDate": "2026-11-05",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/ev/session-estimates",
+      "method": "POST",
+      "body": {
+        "stationToken": "hMpokS7yIFyxyoDspuUaGkvVkPDSqYIx",
+        "stationId": "test-only-charging-0",
+        "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+        "socStart": 40,
+        "socEnd": 80,
+        "startTimeMinutes": 660,
+        "tariffIds": [],
+        "maxMonthlyFees": 0,
+        "language": "en"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/fuel-purchase-plan",
+      "method": "POST",
+      "body": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-a2b50be3-90ef-4cde-bab7-c5fb75c086c9",
+            "offerId": "reported-fill",
+            "fuelToken": "BzLKLckaWTqyx-OeanttclOXqRt8t32_",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "ut-soY8OeJAI-OLSr1T1FMbGRGYhG_6S",
+        "routeIds": [
+          "test-only-fuel-road-3"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-a2b50be3-90ef-4cde-bab7-c5fb75c086c9",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "IVyxLPCUkqRIeI9Q7t4KOuKV0Brvvxbb",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "wgX4eie3guaRke-rti11MQv30gcCQC4k",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "en"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/fuel-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "scd-XnAKxYmUMkIZUd_kszalKBs4a9-p",
+        "routeId": "test-only-fuel-road-2",
+        "fuel": "E10"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/charging-corridor",
+      "method": "POST",
+      "body": {
+        "quoteToken": "yghmrLVk2lbzGOy3PuXAKc4hEB-oO7F9",
+        "routeId": "test-only-fuel-road-2"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/meal-corridor/batch",
+      "method": "POST",
+      "body": {
+        "quoteToken": "nV_8CpjKwHFDSxMoTUtcvRjuc-OP3Ko8",
+        "routeId": "test-only-fuel-road-2",
+        "context": {
+          "departureDate": "2026-11-05",
+          "schedule": {
+            "version": 1,
+            "timeZone": "Europe/Paris",
+            "departureTime": "10:30",
+            "stops": []
+          },
+          "stops": [],
+          "mealPreferences": {
+            "version": 1,
+            "minimumMinutes": 30,
+            "lunch": {
+              "mode": "suggest",
+              "start": "12:00",
+              "end": "14:00"
+            },
+            "dinner": {
+              "mode": "suggest",
+              "start": "19:00",
+              "end": "21:00"
+            }
+          }
+        },
+        "meals": {
+          "version": 1,
+          "meals": []
+        },
+        "radiusMeters": 1000
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/ev/session-estimates",
+      "method": "POST",
+      "body": {
+        "stationToken": "lUMQ7NOkjtOwIdN812nf1zVwiFAZqIU_",
+        "stationId": "test-only-charging-0",
+        "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+        "socStart": 40,
+        "socEnd": 80,
+        "startTimeMinutes": 660,
+        "tariffIds": [],
+        "maxMonthlyFees": 0,
+        "language": "fr"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/fuel-purchase-plan",
+      "method": "POST",
+      "body": {
+        "fuelPrices": [
+          {
+            "stopId": "fuel-journey-4dadb1ef-75a2-4355-abda-2652f91850a7",
+            "offerId": "reported-fill",
+            "fuelToken": "Z5eqyy0w-0WU7VBKw3wACCJ15BAHIsPU",
+            "stationId": "test-only-fuel-garden",
+            "fuel": "E10",
+            "compatible": true,
+            "extraCostCents": 0
+          }
+        ],
+        "quoteToken": "scp9JSnaQIPHEeH7u98TsN4ttMJqWgT3",
+        "routeIds": [
+          "test-only-fuel-road-3"
+        ],
+        "vehicle": {
+          "kind": "petrol",
+          "capacityMilliUnits": 100000,
+          "initialMilliUnits": 40000,
+          "reserveMilliUnits": 1000,
+          "consumptionMilliUnitsPer100Km": 6000
+        },
+        "stops": [
+          {
+            "id": "fuel-journey-4dadb1ef-75a2-4355-abda-2652f91850a7",
+            "point": {
+              "label": "TEST ONLY — Garden refill avenue, TEST ONLY fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "elapsedSeconds": 0,
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": null
+              }
+            ],
+            "energyRequired": true,
+            "energyOffers": [
+              {
+                "id": "reported-fill",
+                "purchaseMilliUnits": 1,
+                "fromMilliUnits": null,
+                "durationSeconds": 300,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 40000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null
+        }
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "QXVMTlGNOdT2nPiqVIBl56P9yPQRnTV9",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    },
+    {
+      "code": "PLANNER_CAPACITY",
+      "retryAfter": null,
+      "path": "/api/hotels/search",
+      "method": "POST",
+      "body": {
+        "anchorToken": "JLpx3_425laA3OC-xY9qsAvcZSkgKkY5",
+        "checkin": "2026-11-05",
+        "checkout": "2026-11-06",
+        "adults": 2,
+        "rooms": 1,
+        "children": [],
+        "guestNationality": "FR"
+      },
+      "language": "fr"
+    }
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/live-planner.mjs": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/live-i18n.mjs": "02e89805f50802b3745fde9aea996b370a51323256cce2c27396c1d35ff45076",
+    "public/planner-response.mjs": "9454ff0ec4f35a89109dfb4137d01f43ff631b193c27b21442f622cc7550ad84",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+    "public/easy-ev-drafts.mjs": "a20c64903cea4bd691016f2e313780433b5cb0270468503e869feba2d8a13b93",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/planner-capacity-browser-check.mjs": "d76e43e073f3e789f92fcf487b87397efe092b609e8dd503f731a8d70663fc31"
+  },
+  "verifiedSourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/live-planner.mjs": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/live-i18n.mjs": "02e89805f50802b3745fde9aea996b370a51323256cce2c27396c1d35ff45076",
+    "public/planner-response.mjs": "9454ff0ec4f35a89109dfb4137d01f43ff631b193c27b21442f622cc7550ad84",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/energy-source-preparation.mjs": "0a99f8f22aeec2ffb6cefd0e4b406d8ea44f7c6e89b532927c28faebb88963be",
+    "public/easy-fuel-drafts.mjs": "974afa366154fbb5ba5315f335d66ec559f064efa042be719a6e6aa0249eb742",
+    "public/easy-ev-drafts.mjs": "a20c64903cea4bd691016f2e313780433b5cb0270468503e869feba2d8a13b93",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/planner-capacity-browser-check.mjs": "d76e43e073f3e789f92fcf487b87397efe092b609e8dd503f731a8d70663fc31"
+  },
+  "gps": 0,
+  "errors": []
+}

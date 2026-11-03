@@ -1,0 +1,599 @@
+{
+  "status": "pass",
+  "sourceHashes": {
+    "server/restaurants.mjs": "1dada76a092881ba94c0e67929fac2dd6b2060ecb03c3784854e56bc79998f30",
+    "server/meal-timetable.mjs": "445048ca8db7ca615b3b258419cd89353aa815b7f99b77dffbc2816b8528368c",
+    "server/meal-road-search.mjs": "cb8fd037a0e53b0dd385c0e39f8f4e269b3d26cb5fa70ec370f7c2e0a1828331",
+    "server/request-lifetime.mjs": "8aa290c93ee72e1d91f581a26fe49b2ca3f016ddb42711ed27dcee7090784973",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/ev-quotes.mjs": "ec63ecd40f47e3508015b53020be770c257c87922550c2f82e237f1c3c770bde",
+    "public/easy-ev-drafts.mjs": "a20c64903cea4bd691016f2e313780433b5cb0270468503e869feba2d8a13b93",
+    "public/easy-ev-trip-drafts.mjs": "47e2649ee2978f11166677f07bf902dfc28939cc9bc3efb18ac139c75d102bab",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/ev-energy-i18n.mjs": "e4bda923277e86bf662d8544d1a0bfb0838a93748377710b5179737a1687991c",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/ev-arrival-preview.mjs": "88cb555694b2be95b07f88b6d37df44c319d61967ce4baecbceca63d5d11139e",
+    "public/ev-energy.mjs": "6bedb7459310cfe943ac998c240d090acf151ff6a6692f456b9666b30fe517e6",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/easy-ev-drafts-browser-check.mjs": "609f32df4c9ec828668d11d9850d0862ee63b806b1bc20cc76715848c978c1b3",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "server/ev-arrival.mjs": "fb5d69fcfd4d6952f6986cdeeaf03c0aa80528871a64b357b09d2d3da7d3606e",
+    "server/ev-sessions.mjs": "5ec92d7abb9812660cbaf4fcf626b3f2617900a2fe39519d74103fa08ef495ee",
+    "shared/journey-itinerary.mjs": "1ca79e2c850cf9f2896900d30d1dfa666cbc81fd3face506555b5596d1b2eb8e",
+    "server/ev-backup.mjs": "879b8b3d67243ec7996f3828280361598ec89632160e27e95eb13bfe67852aa0",
+    "public/ev-backup.mjs": "62ae05ed35b1492c824c471f7a292c9d47f085a0f023ca3b24ee33ce5d58d3b9",
+    "public/ev-backup-ui.mjs": "15b70d3af4ba00c715bc7f097c08d9241313ad77c5b8994f82f0dccff20e0f02",
+    "scripts/ev-backup-app-browser-check.mjs": "0b2ebb5329c21e73afd313e9064ae0a0f50042723f8a3780350592eabf97d836"
+  },
+  "checks": [
+    {
+      "name": "original-single-primary exact private Apply, saved addresses, road pins and ordered navigation",
+      "result": "pass"
+    },
+    {
+      "name": "Actual app.js single primary, deliberate new backup quote and choice, failed session Check, Apply, Save, map pins and ordered navigation",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "easy-ev-original-single-primary-applied-map.png",
+    "easy-ev-original-single-primary-navigation.png",
+    "ev-backup-app-applied-map.png",
+    "ev-backup-app-navigation.png"
+  ],
+  "sourceQualification": {
+    "scope": "failed-primary-pretrip-under-declared-assumptions",
+    "failedStopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+    "backupStopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+    "failedPurchaseIncluded": false,
+    "stationAvailability": "unverified",
+    "stationAccess": "unverified",
+    "vehicleCompatibility": "user-declared",
+    "quoteExpiresAt": "2026-11-03T15:30:39.274Z",
+    "fullProductReady": false,
+    "status": "ready",
+    "arrival": {
+      "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+      "stopLabel": "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town",
+      "quoteExpiresAt": "2026-11-03T15:30:47.435Z",
+      "assessedAt": "2026-11-03T15:20:47.767Z",
+      "routeSource": {
+        "name": "OSRM · FOSSGIS reference server",
+        "url": "https://routing.openstreetmap.de/about.html",
+        "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+        "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+      },
+      "roadFetchedAt": "2026-11-03T15:20:47.759Z",
+      "roadDataMode": "provider-reference",
+      "energyDataMode": "user-assumptions",
+      "forecastScope": "selected-private-road-prefix-with-selected-sessions",
+      "priorSessionCount": 0,
+      "arrivalTariffVerified": false,
+      "payableQuote": false,
+      "fullProductReady": false,
+      "status": "ready",
+      "fromMilliUnits": 5000,
+      "capacityMilliUnits": 50000,
+      "socStart": 10,
+      "arrivalInstant": "2026-11-05T07:45:00.000Z",
+      "chargingStartInstant": "2026-11-05T07:45:00.000Z",
+      "localDate": "2026-11-05",
+      "localTime": "08:45",
+      "timeZone": "Europe/Paris",
+      "startTimeMinutes": 525,
+      "startTimePrecision": "minute"
+    },
+    "assessment": {
+      "status": "ready",
+      "scope": "finite-declared-journey-constraints",
+      "timeZone": "Europe/Paris",
+      "departureInstant": "2026-11-05T07:00:00.000Z",
+      "destinationInstant": null,
+      "plans": [
+        {
+          "planId": "journey-plan-1",
+          "candidateId": "test-only-fuel-road-5",
+          "legs": [
+            {
+              "index": 0,
+              "distanceMeters": 100000,
+              "durationSeconds": 1200,
+              "consumedMilliUnits": 10000,
+              "remainingMilliUnits": 35000
+            },
+            {
+              "index": 1,
+              "distanceMeters": 300000,
+              "durationSeconds": 1200,
+              "consumedMilliUnits": 30000,
+              "remainingMilliUnits": 5000
+            },
+            {
+              "index": 2,
+              "distanceMeters": 350000,
+              "durationSeconds": 1200,
+              "consumedMilliUnits": 35000,
+              "remainingMilliUnits": 5000
+            }
+          ],
+          "actions": [
+            {
+              "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+              "offerId": "modeled-session",
+              "purchaseMilliUnits": 35000,
+              "fromMilliUnits": 5000,
+              "toMilliUnits": 40000,
+              "durationSeconds": 1800,
+              "costCents": 1500,
+              "unknownComponents": [
+                "candidate:test-only-fuel-road-5/stop:charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616/offer:modeled-session/arrival-tariff",
+                "candidate:test-only-fuel-road-5/stop:charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616/offer:modeled-session/charging-fees"
+              ],
+              "startInstant": "2026-11-05T07:45:00.000Z",
+              "endInstant": "2026-11-05T08:15:00.000Z",
+              "evSessionClock": {
+                "status": "matched",
+                "modeledStartTimeMinutes": 525,
+                "plannedStartTimeMinutes": 525,
+                "localDate": "2026-11-05",
+                "timeZone": "Europe/Paris",
+                "precision": "minute"
+              },
+              "stopLabel": "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town"
+            }
+          ],
+          "terminalMilliUnits": 5000,
+          "elapsedSeconds": 6600,
+          "knownSubtotalCents": 1500,
+          "cashCostCents": null,
+          "unknownComponents": [
+            "candidate:test-only-fuel-road-5/stop:charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616/offer:modeled-session/arrival-tariff",
+            "candidate:test-only-fuel-road-5/stop:charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616/offer:modeled-session/charging-fees"
+          ],
+          "terminalInventoryValueCents": null,
+          "adjustedCostCents": null,
+          "comparisonCostCents": null,
+          "timePenaltyCents": 1833,
+          "extraSeconds": 0,
+          "eligible": false,
+          "budgetStatus": "unverified",
+          "departureInstant": "2026-11-05T07:00:00.000Z",
+          "destinationInstant": "2026-11-05T08:50:00.000Z",
+          "timingRows": [
+            {
+              "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+              "arrivalInstant": "2026-11-05T07:20:00.000Z",
+              "activityStartInstant": "2026-11-05T07:20:00.000Z",
+              "departureInstant": "2026-11-05T07:25:00.000Z",
+              "restSeconds": 0,
+              "purchaseSeconds": 0,
+              "waitingSeconds": 0,
+              "arrivalContinuousDrivingSeconds": 1200,
+              "arrivalDailyDrivingSeconds": 1200,
+              "continuousDrivingSeconds": 1200,
+              "dailyDrivingSeconds": 1200,
+              "issues": [],
+              "stopLabel": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town"
+            },
+            {
+              "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+              "arrivalInstant": "2026-11-05T07:45:00.000Z",
+              "activityStartInstant": "2026-11-05T07:45:00.000Z",
+              "departureInstant": "2026-11-05T08:30:00.000Z",
+              "restSeconds": 900,
+              "purchaseSeconds": 1800,
+              "waitingSeconds": 0,
+              "arrivalContinuousDrivingSeconds": 2400,
+              "arrivalDailyDrivingSeconds": 2400,
+              "continuousDrivingSeconds": 0,
+              "dailyDrivingSeconds": 2400,
+              "issues": [],
+              "stopLabel": "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town"
+            },
+            {
+              "stopId": null,
+              "arrivalInstant": "2026-11-05T08:50:00.000Z",
+              "activityStartInstant": "2026-11-05T08:50:00.000Z",
+              "departureInstant": null,
+              "restSeconds": 0,
+              "purchaseSeconds": 0,
+              "waitingSeconds": 0,
+              "arrivalContinuousDrivingSeconds": 1200,
+              "arrivalDailyDrivingSeconds": 3600,
+              "continuousDrivingSeconds": 1200,
+              "dailyDrivingSeconds": 3600,
+              "issues": [],
+              "stopLabel": "TEST ONLY — Allées provençales, Montélimar"
+            }
+          ],
+          "finalContinuousDrivingSeconds": 1200,
+          "finalDailyDrivingSeconds": 3600,
+          "constraintsComplete": true,
+          "unknownConstraints": [],
+          "constraintIssues": [],
+          "energyAndDeclaredStopCostCents": null,
+          "totalTripCostCents": null
+        }
+      ],
+      "frontiers": [
+        {
+          "terminalMilliUnits": 5000,
+          "planIds": [
+            "journey-plan-1"
+          ]
+        }
+      ],
+      "recommendedPlanId": null,
+      "cheapestPlanId": null,
+      "completeComparable": false,
+      "constraintsComplete": true,
+      "unknownCandidateIds": [
+        "test-only-fuel-road-5"
+      ],
+      "recommendationBasis": "cash-budget-unverified",
+      "constraintIssues": [],
+      "constraintRejections": [],
+      "search": {
+        "labels": 7,
+        "transitions": 6,
+        "plans": 1,
+        "exhaustive": true,
+        "limits": {
+          "maxLabels": 10000,
+          "maxTransitions": 100000,
+          "maxPlans": 128
+        }
+      },
+      "roads": [
+        {
+          "id": "test-only-fuel-road-5",
+          "originLabel": "TEST ONLY — Place Bellecour, Lyon",
+          "destinationLabel": "TEST ONLY — Allées provençales, Montélimar",
+          "stopLabels": [
+            "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+            "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town"
+          ],
+          "distanceMeters": 750000,
+          "durationSeconds": 3600
+        }
+      ],
+      "routeSource": {
+        "name": "OSRM · FOSSGIS reference server",
+        "url": "https://routing.openstreetmap.de/about.html",
+        "attribution": "© OpenStreetMap contributors · OSRM · FOSSGIS",
+        "fixMapUrl": "https://www.openstreetmap.org/fixthemap"
+      },
+      "roadFetchedAt": "2026-11-03T15:20:47.759Z",
+      "roadDataMode": "provider-reference",
+      "energyDataMode": "provider-ev-sessions-and-user-assumptions",
+      "evSessions": [
+        {
+          "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+          "offerId": "modeled-session",
+          "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+          "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c72",
+          "plug": "ccs",
+          "powerKw": 150,
+          "status": "estimated",
+          "sessionCents": 1500,
+          "extraCostCents": 0,
+          "costCents": 1500,
+          "purchaseMilliUnits": 35000,
+          "fromMilliUnits": 5000,
+          "durationSeconds": 1800,
+          "socStart": 10,
+          "socEnd": 80,
+          "startTimeMinutes": 525,
+          "vehicleLabel": "TEST ONLY — Car 50 kWh",
+          "stationId": "test-only-charging-1",
+          "monthlyFeeCents": 0,
+          "monthlyMinSpendCents": 0,
+          "unknownComponents": [
+            "charging-fees",
+            "arrival-tariff"
+          ],
+          "reason": null,
+          "observedAt": "2026-11-03T15:20:47.526Z",
+          "quoteExpiresAt": "2026-11-03T15:30:47.435Z",
+          "source": {
+            "name": "Chargeprice modeled session",
+            "url": "https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/"
+          },
+          "compatibility": "user-confirmed",
+          "eligibility": "user-confirmed-not-verified",
+          "capacity": "user-declared",
+          "feesComplete": false,
+          "arrivalTariffVerified": false,
+          "availability": "unconfirmed",
+          "pricing": "provider-whole-session-estimate",
+          "payableQuote": false
+        }
+      ],
+      "evSessionExpiresAt": "2026-11-03T15:30:47.435Z",
+      "quoteExpiresAt": "2026-11-03T15:30:47.435Z",
+      "assessedAt": "2026-11-03T15:20:47.768Z",
+      "contextIssues": [],
+      "reservationContext": [
+        {
+          "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+          "reservation": "planned",
+          "kind": "break",
+          "checkin": null,
+          "checkout": null,
+          "bookingPartyMatches": true
+        },
+        {
+          "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+          "reservation": "planned",
+          "kind": "break",
+          "checkin": null,
+          "checkout": null,
+          "bookingPartyMatches": true
+        }
+      ],
+      "windowStatuses": {
+        "stops": [
+          {
+            "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+            "status": "not-required"
+          },
+          {
+            "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+            "status": "not-required"
+          }
+        ],
+        "destination": {
+          "status": "not-required"
+        }
+      },
+      "pricingScope": "energy-and-declared-stop-assumptions",
+      "recommendationScope": "entered-journey-constraints-and-energy-assumptions-only",
+      "excludedCostComponents": [
+        "tolls",
+        "parking",
+        "meals"
+      ],
+      "arrivalWindows": "unchecked",
+      "destinationWindow": "unchecked",
+      "arrivalWindowVerification": "not-provider-verified",
+      "bookingVerification": "user-reported-only",
+      "totalTripCostCents": null,
+      "fullProductReady": false,
+      "disclosure": "Any recommendation compares only the entered energy, stop, clock, driving, rest and optional arrival-window assumptions on selected provider roads. Rest, availability, prices and reported reservations are unverified. Entered arrival windows are user assumptions and are not provider verified; other arrival, check-in opening and destination windows remain unchecked. Waiting and purchase time never imply qualifying rest. Tolls, parking and meals are excluded and remain unknown. This is not a whole-trip price, payable quote or complete trip feasibility guarantee. Selected whole EV sessions retain unknown charging fees and arrival tariffs; declared capacity, compatibility and eligibility are not verified.",
+      "budget": {
+        "maxCashCostCents": 50000,
+        "status": "unverified",
+        "scope": "whole-trip-cash"
+      }
+    },
+    "journey": {
+      "energy": {
+        "quoteToken": "NTAKgeZ7CdOqFmKZA6vweJDe8R10ypOB",
+        "routeIds": [
+          "test-only-fuel-road-5"
+        ],
+        "vehicle": {
+          "kind": "ev",
+          "capacityMilliUnits": 50000,
+          "initialMilliUnits": 45000,
+          "reserveMilliUnits": 3000,
+          "consumptionMilliUnitsPer100Km": 10000
+        },
+        "stops": [
+          {
+            "id": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+            "elapsedSeconds": 300,
+            "energyRequired": false,
+            "point": {
+              "label": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyOffers": []
+          },
+          {
+            "id": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+            "elapsedSeconds": 0,
+            "energyRequired": true,
+            "point": {
+              "label": "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "costs": [
+              {
+                "id": "other-stop",
+                "cents": 0
+              }
+            ],
+            "energyOffers": [
+              {
+                "id": "modeled-session",
+                "purchaseMilliUnits": 35000,
+                "fromMilliUnits": 5000,
+                "durationSeconds": 1800,
+                "costCents": null,
+                "unknownComponents": []
+              }
+            ]
+          }
+        ],
+        "terminal": {
+          "minimumMilliUnits": 5000,
+          "comparisonMode": "equal-inventory",
+          "inventoryPriceMilliEurosPerUnit": null
+        },
+        "ranking": {
+          "valueOfTimeCentsPerHour": 1000,
+          "maxExtraSeconds": null,
+          "maxCashCostCents": 50000
+        },
+        "evSessions": [
+          {
+            "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+            "offerId": "modeled-session",
+            "sessionToken": "nqZHTYb-7vg6nLy08Fk_80qVXCERfv8D",
+            "tariffId": "c6adf982-4e41-431b-833a-dfa89b484c72",
+            "plug": "ccs",
+            "powerKw": 150,
+            "vehicleId": "46adf982-4e41-431b-833a-dfa89b484c71",
+            "compatible": true,
+            "eligible": true,
+            "extraCostCents": 0
+          }
+        ]
+      },
+      "context": {
+        "departureDate": "2026-11-05",
+        "schedule": {
+          "version": 1,
+          "timeZone": "Europe/Paris",
+          "departureTime": "08:00",
+          "stops": [
+            {
+              "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+              "breakMinutes": 0,
+              "nextDepartureLocal": null,
+              "activitySeconds": 300
+            },
+            {
+              "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+              "breakMinutes": 15,
+              "nextDepartureLocal": null,
+              "activitySeconds": 1800
+            }
+          ]
+        },
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "rooms": 1
+        },
+        "stops": [
+          {
+            "id": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+            "point": {
+              "label": "TEST ONLY — Charging garden · TEST ONLY — 1 charging avenue · Fixture town",
+              "coordinates": [
+                4.813,
+                45.46
+              ]
+            },
+            "kind": "break",
+            "reservation": "planned",
+            "checkin": null,
+            "checkout": null,
+            "phone": null,
+            "sourceUrl": "https://odre.opendatasoft.com/explore/dataset/bornes-irve/",
+            "party": null
+          },
+          {
+            "id": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+            "point": {
+              "label": "TEST ONLY — Charging river · TEST ONLY — 2 charging avenue · Fixture town",
+              "coordinates": [
+                4.813,
+                45.44
+              ]
+            },
+            "kind": "break",
+            "reservation": "planned",
+            "checkin": null,
+            "checkout": null,
+            "phone": null,
+            "sourceUrl": "https://chargeprice.github.io/chargeprice-api-docs/api/v1/charge_prices/",
+            "party": null
+          }
+        ],
+        "rules": {
+          "maxContinuousDrivingSeconds": 9000,
+          "maxDailyDrivingSeconds": 21600,
+          "minimumBreakSeconds": 900,
+          "minimumOvernightRestSeconds": 28800
+        },
+        "initialContinuousDrivingSeconds": 0,
+        "initialDailyDrivingSeconds": 0,
+        "restSeconds": [
+          {
+            "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+            "seconds": 0
+          },
+          {
+            "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+            "seconds": 900
+          }
+        ],
+        "arrivalWindows": {
+          "version": 1,
+          "stops": [
+            {
+              "stopId": "easy-ev-5feef2fb-5167-44c7-9c91-9f5cbc7a0eaa",
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            },
+            {
+              "stopId": "charging-journey-b5e9faf7-257f-4462-b3bb-154d20632616",
+              "required": false,
+              "earliestLocal": null,
+              "latestLocal": null,
+              "allowWait": false
+            }
+          ],
+          "destination": {
+            "required": false,
+            "earliestLocal": null,
+            "latestLocal": null,
+            "allowWait": false
+          }
+        }
+      }
+    },
+    "disclosure": "Backup reachability uses declared consumption and reserve after removing the failed purchase. Attempt time and rest are your declarations. Existing meals, stays and previous selected sessions remain bound. Availability, legal entrance access, compatibility and arrival tariffs are unverified; this is a pre-trip contingency, not live progress recovery."
+  },
+  "sourceCounts": {
+    "before": {
+      "roads": 4,
+      "food": 0,
+      "restaurantFetches": 0,
+      "fuel": 0,
+      "charging": 4,
+      "quotes": 5,
+      "hotels": 0,
+      "comparison": 1
+    },
+    "after": {
+      "roads": 5,
+      "food": 0,
+      "restaurantFetches": 0,
+      "fuel": 0,
+      "charging": 4,
+      "quotes": 5,
+      "hotels": 0,
+      "comparison": 1
+    }
+  },
+  "gpsCalls": 0,
+  "errors": [],
+  "limitations": [
+    "All supplier observations synthetic; actual private source issuer, app entry, UI state, HTTP qualification, Apply, Save and external URL generation.",
+    "No live charging availability/access, GPS or physical receiving-app acceptance."
+  ]
+}

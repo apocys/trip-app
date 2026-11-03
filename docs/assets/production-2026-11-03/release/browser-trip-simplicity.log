@@ -1,0 +1,11 @@
+PASS Nested venue details suspend the parent surface and restore choices and focus without refetch
+PASS Trip-specific half tank, declared assumptions and approximate range through actual controls
+PASS Fitted north/south road endpoints remain visible below the step header and above the collapsed sheet
+PASS One active choice surface and diet-based explanation with three options, not fake Google ranking
+PASS Personal favourite and four-star rating persist separately; meaningful additional choices remain available
+PASS Ready shows navigation without scrolling, reviews unknown tolls and opens exact ordered handoff in one dialog
+PASS EN/FR short, normal and unfolded phone widths keep navigation touch target visible without overflow
+PASS Measured enlarged text keeps Ready action reachable in one scrollable flow
+PASS Reduced-height keyboard-layout simulation keeps the precise address field editable
+PASS Changing an exact address returns to setup and withdraws stale readiness
+PASS Reset clears current departure inventory from the visible prompt

@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "scope": "Actual served source-generated synthetic meal plus address-selected break and local Save/Open. No authentic supplier/legal-access/hours/hard-needs, GPS, physical signed device or native acceptance.",
+  "checks": [
+    {
+      "name": "Actual source meal and manually added pause get individual unresolved checks",
+      "result": "pass",
+      "evidence": "Existing source Generate/Review/Apply plus actual address-selected second pause and road recheck; exact separate stop identities, planned arrivals and pending access/hours/needs, never ready."
+    },
+    {
+      "name": "EN FR 320 390 keyboard Details resolves exact stop without new work",
+      "result": "pass",
+      "evidence": "44px targets, no horizontal overflow; actual Details delegates to existing selected stop heading. No supplier/GPS calls."
+    },
+    {
+      "name": "FR 320 large component text retains complete actions",
+      "result": "pass",
+      "evidence": "Measured 22/24px component stress, wrapping cards, 44px actions; physical OS scaling and screen reader unaccepted."
+    },
+    {
+      "name": "Actual Save and historical Open retain contacts but clear arrival authority",
+      "result": "pass",
+      "evidence": "Per-stop UI is not stored or upgraded into proof; actual saved controller reopens incomplete historical trip."
+    },
+    {
+      "name": "Missing contacts never fabricate a Call or Source; Details remains useful",
+      "result": "pass",
+      "evidence": "Visible contact counts equal exact stored contacts; historical Details still focuses actual stop without queries."
+    }
+  ],
+  "screenshots": [
+    "stop-checks-en-390.png",
+    "stop-checks-en-320.png",
+    "stop-checks-en-390.png",
+    "stop-checks-fr-320.png",
+    "stop-checks-fr-390.png",
+    "stop-checks-fr-320-large.png"
+  ],
+  "counts": {
+    "roads": 6,
+    "restaurants": 3,
+    "fuel": 0,
+    "hotels": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "comparison": 1,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "sourceHashes": {
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/trip-readiness-ui.mjs": "6f5dd78605868fcd988caa26052aea8378ff8f7ec6ccfcd901ac569adcdd243a",
+    "public/trip-readiness-i18n.mjs": "51fc69f7389fd09c407178e7d83e3b8e72b6334d1e387e74ee7923f4ae5400aa",
+    "public/trip-readiness.css": "116a403bdd3c40a3648c86c949410dfcf14f920bc3b649ad627a87c5136b13c6",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "server/app.mjs": "88950349d5993f01f5813264c6ba5e57fcf9697c0a738402245c19a8990275e9",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/stop-checks-browser-check.mjs": "12f9d69caddd9f3e759e30c44576f1fe527a48468fb52fd784faee623eb5c020",
+    "public/navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b"
+  },
+  "verifiedSourceHashes": {
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/trip-readiness-ui.mjs": "6f5dd78605868fcd988caa26052aea8378ff8f7ec6ccfcd901ac569adcdd243a",
+    "public/trip-readiness-i18n.mjs": "51fc69f7389fd09c407178e7d83e3b8e72b6334d1e387e74ee7923f4ae5400aa",
+    "public/trip-readiness.css": "116a403bdd3c40a3648c86c949410dfcf14f920bc3b649ad627a87c5136b13c6",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-interface-ui.mjs": "3db3e7b028cbf8c141713647330d6c270eed836fe9ba08f7c504a1b3f5585257",
+    "public/trip-interface-i18n.mjs": "0ccb2dc1d5317b41040b66bbcc94c13ff8b1ed38267162a8584cc294687c898a",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/meal-road-search.mjs": "ab79741b56c6768366e1b6ea4c8bb1fd2fc895499a0b760eb8ba5f97d28f0140",
+    "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "server/app.mjs": "88950349d5993f01f5813264c6ba5e57fcf9697c0a738402245c19a8990275e9",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/stop-checks-browser-check.mjs": "12f9d69caddd9f3e759e30c44576f1fe527a48468fb52fd784faee623eb5c020",
+    "public/navigation-stop-context.mjs": "e4d34a328d6008e852fe5ff88c2d81d079137ab6c88600f936b425b4bbda482c",
+    "public/navigation-progress.mjs": "a88c578f86c4f3a5cfb5cdc553b21531e0bd283873ae07a38dd2dd3067ab571b"
+  }
+}

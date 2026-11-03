@@ -1,0 +1,112 @@
+{
+  "status": "pass",
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/google-reviews.mjs": "47aaae848ce91f1ca9932f864fc978f7d0f9a82ff82ed1e7cdd6b647e40c299a",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/navigation.mjs": "9d7a80ea6cdf06fd6ef022b2e595efc1fba792853969ee761ec3ad47a1f72f20",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/easy-joint-drafts.mjs": "fbfd9cbd851683c162ba149a67fe1d0387479293aacb5ce64b4650cf4f04f5a3",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/meal-road-search-ui.mjs": "cf08b10594a1728fa429acbb3717b4c7fe03e0727b70b48f757112cf35d3c589",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/overnight-journeys-ui.mjs": "53c15c68bfdbce8eda8060c4fad2ef1335153cba5eba316c1769f5c20fbf3dc8",
+    "public/stay-source-preparation.mjs": "e5b941bd8a510615e0d750b966955113cab2e4d7ff2121972277d3a91a018be6",
+    "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+    "server/meal-corridor.mjs": "71a8cd4b9551b0e61ddb825b229809ecad5b45438573523b1d9d29ae42127358",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/source-field-errors-browser-check.mjs": "9949ff31c95a1b1239b2d4b516918359fe7a9ce3ec531f3890c2b236e6d1e450",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4"
+  },
+  "checks": [
+    {
+      "name": "Field corrections en 320",
+      "result": "pass",
+      "evidence": "Clock, stay activity/rest/fee and child age keep raw invalid entries, associated cause, keyboard focus and valid correction without supplier dispatch."
+    },
+    {
+      "name": "Field corrections en 390",
+      "result": "pass",
+      "evidence": "Clock, stay activity/rest/fee and child age keep raw invalid entries, associated cause, keyboard focus and valid correction without supplier dispatch."
+    },
+    {
+      "name": "Field corrections fr 320",
+      "result": "pass",
+      "evidence": "Clock, stay activity/rest/fee and child age keep raw invalid entries, associated cause, keyboard focus and valid correction without supplier dispatch."
+    },
+    {
+      "name": "Field corrections fr 390",
+      "result": "pass",
+      "evidence": "Clock, stay activity/rest/fee and child age keep raw invalid entries, associated cause, keyboard focus and valid correction without supplier dispatch."
+    },
+    {
+      "name": "Enlarged FR320 correction",
+      "result": "pass",
+      "evidence": "Measured 20px field and note CSS text stress plus reduced motion; associated field note wraps and raw correction has no provider side effects. Physical OS scaling/screen readers remain untested."
+    }
+  ],
+  "screenshots": [
+    "baseline-en-320.png",
+    "error-night-en-320.png",
+    "error-activity-en-320.png",
+    "error-rest-en-320.png",
+    "error-fee-en-320.png",
+    "error-age-en-320.png",
+    "error-fuel-serviceen-320.png",
+    "error-fuel-breaken-320.png",
+    "error-fuel-feeen-320.png",
+    "baseline-en-390.png",
+    "error-night-en-390.png",
+    "error-activity-en-390.png",
+    "error-rest-en-390.png",
+    "error-fee-en-390.png",
+    "error-age-en-390.png",
+    "error-fuel-serviceen-390.png",
+    "error-fuel-breaken-390.png",
+    "error-fuel-feeen-390.png",
+    "baseline-fr-320.png",
+    "error-night-fr-320.png",
+    "error-activity-fr-320.png",
+    "error-rest-fr-320.png",
+    "error-fee-fr-320.png",
+    "error-age-fr-320.png",
+    "error-fuel-servicefr-320.png",
+    "error-fuel-breakfr-320.png",
+    "error-fuel-feefr-320.png",
+    "baseline-fr-390.png",
+    "error-night-fr-390.png",
+    "error-activity-fr-390.png",
+    "error-rest-fr-390.png",
+    "error-fee-fr-390.png",
+    "error-age-fr-390.png",
+    "error-fuel-servicefr-390.png",
+    "error-fuel-breakfr-390.png",
+    "error-fuel-feefr-390.png",
+    "error-fr-320-large-text.png"
+  ],
+  "counts": {
+    "roads": 2,
+    "restaurants": 0,
+    "hotels": 0,
+    "comparison": 0,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "scope": "TEST ONLY served synthetic trip. DOM associations and keyboard/layout only; no physical screen-reader, GPS, booking or live provider acceptance."
+}

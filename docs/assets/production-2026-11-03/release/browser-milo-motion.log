@@ -1,0 +1,6 @@
+PASS Confirmed address acknowledgement, quiet typing and real swap control
+PASS Real held request, immediate cancel, late response cannot restart scene; 320/390/690 no overflow
+PASS Actual source loading, reduced still, cancellation and unavailable response release motion
+PASS Actual save success followed by cancel notice resets celebration
+PASS Actual delete control reports storage failure with error semantics
+PASS Sampled source components, manual pause stops all prop/clip motion; one-shots do not replay

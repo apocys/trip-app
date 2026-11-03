@@ -1,0 +1,8 @@
+PASS Initial Easy entry asks only for the route
+PASS Explicit Customize exposes party, rooms, nightly cap, vehicle and driving assumptions
+PASS Custom edits update immediately without stealing focus or changing search authority
+PASS EN/FR320/390 preserve custom values and fit the existing planner with reduced motion
+PASS Applying a real saved traveller profile refreshes every visible assumption
+PASS Reset summary follows actual retained declarations and native form defaults
+PASS Missing or invalid typed budget stays explicit without inventing a price
+7 Easy defaults browser groups passed. /Users/apocys/Projects/miloroute-finish-20261026/work/release-gates/full-aq19Ll/browser-easy-defaults

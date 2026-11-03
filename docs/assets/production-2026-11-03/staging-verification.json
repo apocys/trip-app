@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "scope": "recoverable-staging-not-production",
+  "checkedAt": "2026-11-03T14:46:42.969Z",
+  "url": "https://miloroute.spawnkit.ai",
+  "sourceCommit": "fd5fe8156c6c3c1a98740377a275f53830542591",
+  "runtimeSha256": "0e1a643784a63ab9fb1012b7651ce25f0997661f2b56c072032aab0889fad53a",
+  "runtimeFiles": 277,
+  "allRuntimeFilesVerified": true,
+  "trustedServedAssets": [
+    {
+      "url": "/",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "sha256": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+      "matchesRelease": true
+    },
+    {
+      "url": "/sw.js",
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "sha256": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+      "matchesRelease": true
+    },
+    {
+      "url": "/shell-manifest.json",
+      "status": 200,
+      "mime": "application/json; charset=utf-8",
+      "sha256": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+      "matchesRelease": true
+    },
+    {
+      "url": "/origin-migration.mjs",
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "sha256": "62f7cee53491aa58d0b9b5f0a30c9fb2dc310be5791cf2b9e33c19589fab9b52",
+      "matchesRelease": true
+    },
+    {
+      "url": "/shared/fuel-split.mjs",
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "sha256": "f015eaa59d69ceaf4d14a168b68614daa60666b843723a257285e117faee2861",
+      "matchesRelease": true
+    },
+    {
+      "url": "/shell-i18n.mjs",
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "sha256": "acd614ff819254b9cf1d2a1811c14357ad3a1c4881dfbe4430647c5e699c5414",
+      "matchesRelease": true
+    },
+    {
+      "url": "/app-shell.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "sha256": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+      "matchesRelease": true
+    },
+    {
+      "url": "/trip-flow.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "sha256": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+      "matchesRelease": true
+    }
+  ],
+  "bodyLimits": [
+    {
+      "url": "/api/plan",
+      "status": 413,
+      "noStore": true,
+      "errorCode": "BODY_TOO_LARGE"
+    },
+    {
+      "url": "/api/itinerary-comparison",
+      "status": 413,
+      "noStore": true,
+      "errorCode": "BODY_TOO_LARGE"
+    },
+    {
+      "url": "/api/itinerary-search",
+      "status": 413,
+      "noStore": true,
+      "errorCode": "BODY_TOO_LARGE"
+    }
+  ],
+  "chunkedBodyLimit": {
+    "status": 413,
+    "noStore": true,
+    "errorCode": "BODY_TOO_LARGE"
+  },
+  "unrelatedUpstreamFailure": {
+    "status": 502,
+    "noStore": true,
+    "genericErrorCode": "SERVICE_UNAVAILABLE",
+    "echoesRequest": false,
+    "sharedErrorSinkAudited": false
+  },
+  "canonicalRouteSha256": "bb1c12365d5b35977f338a14cd180840a501df536f39d7f7b99c6885e7d9d533",
+  "otherProjectsUnchanged": true,
+  "appPortPubliclyClosed": true,
+  "privatePaths": [
+    {
+      "url": "/release.json",
+      "status": 404,
+      "privateDenied": true
+    },
+    {
+      "url": "/.env",
+      "status": 404,
+      "privateDenied": true
+    },
+    {
+      "url": "/server/index.mjs",
+      "status": 404,
+      "privateDenied": true
+    },
+    {
+      "url": "/shared/production.env",
+      "status": 404,
+      "privateDenied": true
+    },
+    {
+      "url": "/shared/state/budget.json",
+      "status": 404,
+      "privateDenied": true
+    },
+    {
+      "url": "/deployment/shared-host/caddy-route.json",
+      "status": 404,
+      "privateDenied": true
+    }
+  ],
+  "accessLogPrivacy": {
+    "positiveControlLogged": true,
+    "protectedCanaryLogged": false,
+    "otherLogContentsPrinted": false,
+    "sharedErrorSinkAudited": false
+  },
+  "isolatedInstalledCaddy": {
+    "candidateSha256": "bb1c12365d5b35977f338a14cd180840a501df536f39d7f7b99c6885e7d9d533",
+    "validationPassed": true,
+    "errorPositiveControlLogged": true,
+    "protectedErrorCanaryLogged": false,
+    "accessPositiveControlLogged": true,
+    "protectedAccessCanaryLogged": false
+  },
+  "liveness": 200,
+  "readiness": 503,
+  "productionReady": false,
+  "fullProductReady": false,
+  "ignUsageApprovedOnly": true,
+  "ledgerBytesUnchanged": true,
+  "appMemoryCapBytes": 402653184,
+  "managedMarker": true,
+  "proxyTimer": {
+    "active": "active",
+    "enabled": "enabled"
+  },
+  "sharedProxyRestarted": false,
+  "rootProxyPersistenceAccepted": false,
+  "priorRouteDefinitionTimerRecoveryMs": 23459,
+  "priorRecoveryScope": "Actual timer repair/disable behavior proved on the previous definition; current exact route is present and timer active.",
+  "manualOffhostRestore": {
+    "checkedAt": "2026-11-03T14:29:17.747746+00:00",
+    "sshTransferHashMatched": true,
+    "strictAllowlistValidated": true,
+    "restoredFiles": 4,
+    "allFileHashesMatchStoppedSnapshot": true,
+    "activeProductionStateRestoredOnto": false,
+    "scheduledBackupConfigured": false,
+    "offHostAlertingConfigured": false
+  },
+  "openGates": [
+    "provider accounts and all commercial approvals remain disabled",
+    "shared root proxy starts without --resume; app timer has eventual-recovery gap",
+    "shared error sink unreadable; installed-engine positive controls passed but direct shared error audit is unavailable",
+    "manual offhost backup/isolated restore passed; scheduled offhost backup and external alerting not implemented",
+    "parent full47 release outcome and native/physical-phone/provider acceptance remain separate"
+  ],
+  "derivedFromReceiptSha256": "ad6fe52db05acea3e21dd0fb1c8f05323adffaecee5b46d57daa8834cf8a4e13",
+  "omitted": "Private filesystem, ledger/environment metadata and unrelated-project fingerprints are not published.",
+  "providerCheckScope": "Hosting probes were synthetic. Separate root app actions later verified live IGN address lookup only."
+}

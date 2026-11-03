@@ -1,0 +1,145 @@
+{
+  "status": "pass",
+  "sourceHashes": {
+    "shared/stay-dining.mjs": "8480646b8aa0193fb6d0f97f952bbc0750cea57f9bebe72fba28d473ae75fb72",
+    "shared/journey-itinerary.mjs": "1ca79e2c850cf9f2896900d30d1dfa666cbc81fd3face506555b5596d1b2eb8e",
+    "public/trip-meals.mjs": "fcd62161d980a33ea36e609a1c0a7273ef16b862fd8aa847793524ef11d9c558",
+    "public/meal-agenda.mjs": "522370eff77a89957fb5939e6380ba52207c455de52adffaf9bbd8b558d016d8",
+    "public/meal-road-position.mjs": "46263c1c82a1f6b77fe0db3a50ecf016e6eca4687a1842b8a291f0d9021860be",
+    "public/meal-agenda-ui.mjs": "6e0a96298b0d7dffef8c09ef35c954b68ca6d27a7a46dfb69b1f512eb3846c0f",
+    "public/trip-timeline.mjs": "d2fe37ce97b79d2797750ca09491d0df16a19bb94e61f14ac36f7088fdfac2c8",
+    "public/trip-timeline-ui.mjs": "38483789f4c7156bad2630bb638a31b68482226f0730658ddb4007903ad49837",
+    "public/trip-timeline.css": "9972a27086d8b8f7f02ef5ce03bd9ca857ce9f4b34abc8a566d0561d8a4ebf18",
+    "public/route-drafts.mjs": "ea3865c20d9c34201f675a0f491ea0915914e6393346aaad3dc7176cd05357ee",
+    "server/app.mjs": "88950349d5993f01f5813264c6ba5e57fcf9697c0a738402245c19a8990275e9",
+    "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+    "server/planning-operations.mjs": "4df06734f9ebeefeaba7bf37c278fc578c9dc30fd6267534057d0b33c58bd555",
+    "server/meal-road-search.mjs": "cb8fd037a0e53b0dd385c0e39f8f4e269b3d26cb5fa70ec370f7c2e0a1828331",
+    "server/journey-trip.mjs": "515b4419b55d2acddc1dc91c3045e603b6d2a79639fa222907d42fa1ad96b93d",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/easy-trip-drafts.mjs": "94af1f06d49a25a00d23398aa4dd3a6b6d76de80a326cb46f5e9a826a4ce80c6",
+    "public/easy-hotel-drafts.mjs": "68353de1a67512898521a9f1b8bf9ef6bdafa442afef7719ab7308d87d07a781",
+    "public/overnight-journeys.mjs": "5412364e07ef04f8635416db6d62cfec187300a63f5983ce04a1f708288d4c93",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "public/trip-source-preparation-i18n.mjs": "3d962fb3cb307347612133c5a265a0ebbbeee1b3e6a1b51643f62204fc823d6b",
+    "public/trip-source-preparation.css": "c6a955f141185cda59fdcbe00f4bcec87cc8930551486ef955ddfe6952b99248",
+    "public/itinerary-comparison-ui.mjs": "bfc82b331f732ac4e27be659f1047a9f3fee830518e7d771195a9e5a836986a7",
+    "public/meal-source-preparation.mjs": "33479f50dbed493a18cb6f530f54e78c8b4bf0633168ae56bf10cebe41398cce",
+    "public/trip-schedule.mjs": "a6b917802ecf9846823a714b6f10e5113f57b4b5b37cd5758d3d7d715946120b",
+    "server/itinerary-comparison.mjs": "df99fb919a55e8b1dfb730f5f039d7fdf5cfbd122e2148dcf527fa328b156b0f",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/decision-cards-browser-check.mjs": "ee7eaa7434890f6c88884781e406eb953274529a15773882385905867b42b91f",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/i18n.mjs": "f9c61dc431aada7259a284e23d1758125f12a94cace2656d6b325d697a51267d",
+    "public/icons.mjs": "9d7b5a63ae281b238393f084be41484b64bc2354f478ff46e0e3647ff68d6ac4",
+    "public/trip-readiness-ui.mjs": "6f5dd78605868fcd988caa26052aea8378ff8f7ec6ccfcd901ac569adcdd243a",
+    "public/trip-readiness-i18n.mjs": "51fc69f7389fd09c407178e7d83e3b8e72b6334d1e387e74ee7923f4ae5400aa",
+    "public/trip-readiness.css": "116a403bdd3c40a3648c86c949410dfcf14f920bc3b649ad627a87c5136b13c6",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41"
+  },
+  "checks": [
+    {
+      "name": "Collapsed alternative identifies actual hotel, room, qualified arrival and unpriced categories",
+      "result": "pass",
+      "evidence": "Option 1\nNight 1 · 2026-11-05\nTEST ONLY — Night 1 Garden\nTEST ONLY — Family room\nLunch · 2026-11-05\nTEST ONLY — Sample 4 Restaurant\n\n+2 more in details\n\nPlanned arrival · Fri 6 Nov, 16:00\nEurope/Paris · Road and entered times · traffic unconfirmed\n\nDriving estimate\n10 h 00\nPlanned duration\n29 h 30\nKnown subtotal\n€100.00 + ?\n2 travellers · 1 room\n4\nStops\n1\nNight\n3\nMeals\n\nUnpriced · Energy · Tolls · Parking · Meals\nFull cost and budget unconfirmed.\n\nAccess, hours and preference fit still to confirm.\n\nFuel and charging are not planned.\n\nItinerary & details\nI checked these stop locations and opening hours\nApply this draft"
+    },
+    {
+      "name": "Unpriced meal identity suppresses a cash difference",
+      "result": "pass",
+      "evidence": "Actual private alternative meal venues differ, so a euro delta is withheld."
+    },
+    {
+      "name": "Keyboard details, acknowledgement and Apply survive reduced motion and 20px text stress",
+      "result": "pass",
+      "evidence": "Actual native focus/Space and source details/call action. Focused Apply fully inside scrolling body and above footer; CSS text stress is not a physical OS accessibility test."
+    },
+    {
+      "name": "Reviewed Apply, save and navigation keep exact selected stops without provider work",
+      "result": "pass",
+      "evidence": "Actual reviewed hotel+dated meals, unbooked reservation and external handoff waypoint order; historical save retains no private room ticket."
+    },
+    {
+      "name": "Two-night comparison leads with the changed hotel and a qualified known-part delta",
+      "result": "pass",
+      "evidence": "Actual same private group, packed-meal obligations and matched unpriced coverage: second-night Riverside differs by +30 synthetic euros, never claimed as full-price savings."
+    },
+    {
+      "name": "Noon hotel arrival supplies genuine sourced lunch and dinner, Apply, Save and separate walking/car handoffs",
+      "result": "pass",
+      "evidence": "08:00 departure, 12:00 hotel arrival, 12:40 lunch, 19:00 dinner, 10+10 reviewed walking per outing and uninterrupted20:00–04:00 rest; three physical visits, one car hotel waypoint. Exact selected source identities retained, live area capabilities stripped on Save."
+    },
+    {
+      "name": "Previously sourced confirmed hotel gets ordinary lunch and dinner through reviewed declarations and retained Apply/Save",
+      "result": "pass",
+      "evidence": "Actual hotel lookup/adoption, original quote/reservation/next departure retained, no hotel requery; multiple bounded restaurant alternatives, two dated walking outings and one unchanged car waypoint. 12:40 lunch/19:00 dinner and20:00–04:00 rest; all private capabilities stripped on Save."
+    }
+  ],
+  "screenshots": [
+    "fresh-hotel-easy-results-en-320.png",
+    "fresh-hotel-easy-results-en-390.png",
+    "fresh-hotel-easy-results-fr-320.png",
+    "fresh-hotel-easy-results-fr-390.png",
+    "decision-fr-320-large-text-focus.png",
+    "fresh-hotel-easy-two-night-results-en-320.png",
+    "fresh-hotel-easy-two-night-results-en-390.png",
+    "fresh-hotel-easy-two-night-results-fr-320.png",
+    "fresh-hotel-easy-two-night-results-fr-390.png",
+    "fresh-hotel-easy-noon-dining-results-en-320.png",
+    "fresh-hotel-easy-noon-dining-results-en-390.png",
+    "fresh-hotel-easy-noon-dining-results-fr-320.png",
+    "fresh-hotel-easy-noon-dining-results-fr-390.png",
+    "fresh-hotel-easy-retained-noon-dining-results-en-320.png",
+    "fresh-hotel-easy-retained-noon-dining-results-en-390.png",
+    "fresh-hotel-easy-retained-noon-dining-results-fr-320.png",
+    "fresh-hotel-easy-retained-noon-dining-results-fr-390.png"
+  ],
+  "packetBytes": [
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1956
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 9369
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1816
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 11638
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 1957
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 7490
+    },
+    {
+      "path": "/api/planning-operations",
+      "bytes": 3014
+    },
+    {
+      "path": "/api/planning-reviews/register",
+      "bytes": 8120
+    }
+  ],
+  "counts": {
+    "roads": 15,
+    "restaurants": 14,
+    "hotels": 5,
+    "comparison": 4,
+    "fuel": 0,
+    "charging": 0,
+    "evQuotes": 0,
+    "advanced": 0
+  },
+  "gps": 0,
+  "errors": [],
+  "scope": "TEST ONLY private assessment and synthetic hotel/meal sources; no live booking, traffic, GPS or authentic preference fit."
+}

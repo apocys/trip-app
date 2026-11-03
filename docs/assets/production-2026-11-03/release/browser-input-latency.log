@@ -1,0 +1,16 @@
+PASS dense empty fuel presentation preserves the mounted energy form through the idle tail
+PASS dense local fuel edits preserve pending trip work and persist reusable assumptions only on Apply
+PASS dense visible questions and starting inventory retain their controls without implicit provider search
+PASS dense blank → malformed → blank revokes a held energy response without restoring its results
+PASS dense profile and break/overnight timing remain editable through the real controllers
+PASS dense editing the road withdraws readiness and preserves selected stops
+PASS dense ordinary form autosave and real pagehide retain recoverable trip work
+PASS ordinary empty fuel presentation preserves the mounted energy form through the idle tail
+PASS ordinary local fuel edits preserve pending trip work and persist reusable assumptions only on Apply
+PASS ordinary visible questions and starting inventory retain their controls without implicit provider search
+PASS ordinary blank → malformed → blank revokes a held energy response without restoring its results
+PASS ordinary profile and break/overnight timing remain editable through the real controllers
+PASS ordinary editing the road withdraws readiness and preserves selected stops
+PASS ordinary ordinary form autosave and real pagehide retain recoverable trip work
+PASS No uncaught runtime errors or device calls
+15 input matrix groups passed

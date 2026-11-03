@@ -1,0 +1,127 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-03T14:48:55.182Z",
+  "scope": "TEST ONLY local profile, visible declarations and actual private assessment; no authentic prices, GPS, booking or navigation app",
+  "checks": [
+    {
+      "name": "Explicit saved-profile reuse returns to one fresh Easy review with exact places/time and no supplier request",
+      "result": "pass"
+    },
+    {
+      "name": "Reused profile cannot substitute starting energy or driving history for this departure",
+      "result": "pass"
+    },
+    {
+      "name": "Returning traveller continues through actual private assessment, three alternatives and explicit Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Short 320x700 progressive questions and optional stop action remain reachable",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR 320/390 returned review keeps reusable fields, fresh starting energy and 44px controls",
+      "result": "pass"
+    },
+    {
+      "name": "Cancelled profile opening cannot resume review on unrelated later reuse",
+      "result": "pass"
+    },
+    {
+      "name": "Saving reusable preferences alone does not apply them or resume trip planning",
+      "result": "pass"
+    },
+    {
+      "name": "Changed stored profile requires another deliberate Use before returning with its reviewed declarations",
+      "result": "pass"
+    },
+    {
+      "name": "Offline profile reuse does not regain authority to continue source planning",
+      "result": "pass"
+    },
+    {
+      "name": "Same-kind profile reuse clears saved and unsaved starting energy while preserving this trip committed history",
+      "result": "pass"
+    },
+    {
+      "name": "Fuel to EV reuse returns with new units and cleared incompatible departure/history assumptions",
+      "result": "pass"
+    },
+    {
+      "name": "Changed road inputs revoke the profile-return intent without a new road or supplier request",
+      "result": "pass"
+    },
+    {
+      "name": "Native Escape cancels the return intent and later ordinary profile reuse stays ordinary",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh returns after changed party/driving limits without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on cancel without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on changed without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on offline without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on reopened without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on view without supplier fan-out",
+      "result": "pass"
+    },
+    {
+      "name": "Held profile-triggered stop refresh revokes return on expired without supplier fan-out",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "guided-profile-return-en-320.png",
+    "guided-profile-return-en-390.png",
+    "guided-profile-return-fr-320.png",
+    "guided-profile-return-fr-390.png"
+  ],
+  "sourceHashes": {
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/trip-input-review-ui.mjs": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "scripts/guided-profile-browser-check.mjs": "edad2eda853e130fed2185a98391f65deeb89118bcd24e0dad806f83f4b9f1b5"
+  },
+  "verifiedSourceHashes": {
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/trip-input-review-ui.mjs": "51f141ee8195eed2cec8afbe80bf16d5e232d84d5c320acdbc44470ff58d7ef5",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/traveller-profile-i18n.mjs": "4897abdd6977d4f9a1d653617a73e0727bb100b2c244f547b70af9f625b88b7a",
+    "public/traveller-profile.css": "fefb08626410add4b8bdeed22690d920c6add1e77ca4b1e691cbdb3b4d326e4d",
+    "public/traveller-profiles.mjs": "d797cbb5a6cff01057b48857e77fa31bd311d502da9c744485e55808652bf302",
+    "public/energy-plan-ui.mjs": "fcbf401e4122a9486763e877b1d95df3cf32850bafabd89c4888787198de118b",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/trip-interface.css": "47f57b298e3a883dd5efce12fad4c6bcd713cc5aa1fe6f9cc14149260ff50822",
+    "scripts/guided-profile-browser-check.mjs": "edad2eda853e130fed2185a98391f65deeb89118bcd24e0dad806f83f4b9f1b5"
+  },
+  "gps": 0,
+  "errors": []
+}

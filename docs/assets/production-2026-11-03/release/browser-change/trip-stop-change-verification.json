@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Served en stay confirmation preserves dirty/invalid/cancelled details, exact reviewed guests and visible focus; contact links work independently",
+      "result": "pass"
+    },
+    {
+      "name": "Served fr stay confirmation preserves dirty/invalid/cancelled details, exact reviewed guests and visible focus; contact links work independently",
+      "result": "pass"
+    },
+    {
+      "name": "Exact address and attributed road preview is detached; Cancel keeps chosen stops and meal intent with no supplier call",
+      "result": "pass"
+    },
+    {
+      "name": "Phone change review keeps 44px controls, concise effects, explicit Apply and no horizontal overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Reviewed Apply replaces exact meal place at its original position and retains meal policy and overnight commitment",
+      "result": "pass"
+    },
+    {
+      "name": "One-step Undo restores original places as history without source/timing revival or provider call",
+      "result": "pass"
+    },
+    {
+      "name": "Hotel address change retains exact nights, party, slot and other stops while withdrawing old contacts",
+      "result": "pass"
+    },
+    {
+      "name": "Intervening reservation edit revokes Undo; reported confirmed target opens existing reservation review without replacement work",
+      "result": "pass"
+    },
+    {
+      "name": "French change preview, explicit review and reservation state are localized",
+      "result": "pass"
+    },
+    {
+      "name": "Closed held road response cannot reopen a review or mutate chosen stops",
+      "result": "pass"
+    },
+    {
+      "name": "Actual declared EV stop change retains required charging, clears old offers and shows energy replanning with unknown downstream clocks",
+      "result": "pass"
+    },
+    {
+      "name": "No automatic GPS, unexpected suppliers, runtime errors or mid-run source edits",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "stay-confirm-en-320.png",
+    "stay-confirm-en-390.png",
+    "stay-confirm-fr-320.png",
+    "stay-confirm-fr-390.png",
+    "stop-change-preview-320-700.png",
+    "stop-change-preview-390-844.png",
+    "stop-change-reserved-fr.png",
+    "stop-change-preview-fr-390.png"
+  ],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-timeline.mjs": "d2fe37ce97b79d2797750ca09491d0df16a19bb94e61f14ac36f7088fdfac2c8",
+    "public/trip-timeline-ui.mjs": "38483789f4c7156bad2630bb638a31b68482226f0730658ddb4007903ad49837",
+    "public/trip-timeline-i18n.mjs": "27697b2fce6416447f6c2fc08397e1b9e5019de2bcf379bc62d17790605d5b68",
+    "public/trip-timeline.css": "9972a27086d8b8f7f02ef5ce03bd9ca857ce9f4b34abc8a566d0561d8a4ebf18",
+    "public/trip-schedule-ui.mjs": "260dbbda70049a200ad2f25c603b897b61d8f65c7c7e15249f653ebef55372d6",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/trip-stop-change.mjs": "c3f23656e5d39cc5ecc433f4a4015daf9917ec290ac425a1efc9351d8a36d8cf",
+    "public/trip-stop-change-ui.mjs": "972ee62e505253ae26597a6a8eb06e9b671b970b78fcb15e3320ec29d404000b",
+    "public/trip-stop-change.css": "b6b73ede98c68038744b37161d43a60b8627af9533d1e5742e4947fba9368bf3",
+    "public/trip-stops-ui.mjs": "c875fcb048bc87ddfded03c98c1e3cf9ea8504a394a67594804a9e9517db13f2",
+    "public/trip-stops-i18n.mjs": "b2812f48be2349683be179629551a8faaa3978e1ed3dde96da06367d9c110705",
+    "public/trip-stops.css": "7f221771e6ae20fb6cc96556e4544733cfeb4e4e1ce13988f8d928161ef9ccef",
+    "scripts/fixtures/trip-meal-preparation-e2e.mjs": "be10eb706345c80442c9da04f9b07d51049318d093325fd5f21ed8f803614610",
+    "scripts/trip-stop-change-browser-check.mjs": "3b308b311802cc4030a3d2498be443fcd1336ade83e2b945a550c9b2ea8fddbf"
+  },
+  "gpsCalls": 0,
+  "runtimeErrors": [],
+  "scope": "TEST ONLY synthetic served web/PWA. Real reviewed chosen Apply, address-change preview/Apply/Undo and reservation guard. No authentic prices, live booking, native device or production acceptance."
+}

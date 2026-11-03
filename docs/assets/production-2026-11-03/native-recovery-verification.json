@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "synthetic-emulator-recovery-and-prepared-ordinary-staging-apk-only",
+  "emulator": {
+    "testOnly": true,
+    "result": "PASS",
+    "checkedAt": "2026-11-03T14:19:51.892Z",
+    "acceptanceChecks": 116,
+    "seedChecks": 8,
+    "focusedNodeChecks": 27,
+    "nativeHostChecks": 127,
+    "ordinaryApkDebuggable": false,
+    "ordinaryFixtureCA": false,
+    "ordinaryInstrumentation": false,
+    "sameDisposableTestSigner": true,
+    "realBetaSignerUsed": false,
+    "ownedEmulatorStopped": true,
+    "serviceWorkerBoundary": "Seeded old registration did not interfere; arbitrary existing-worker outbound activity was not tested."
+  },
+  "preparedRealBeta": {
+    "result": "PASS",
+    "checkedAt": "2026-11-03T14:32:12.127Z",
+    "checks": 113,
+    "sha256": "8a52fa2eb312f2ff99e1ce0c86bc9693e80e48346b915c2ce88e6d42dbf91214",
+    "package": "app.miloroute",
+    "versionCode": 20261103,
+    "versionName": "0.3.0-beta.8",
+    "compiledOrigin": "https://miloroute.spawnkit.ai",
+    "configuredMigrationOrigins": [
+      "https://vcr-doug-wiki-rentals.trycloudflare.com"
+    ],
+    "signatureV2": true,
+    "signatureV3": true,
+    "sameCertificateAsPulledBeta7": true,
+    "debuggable": false,
+    "instrumentation": false,
+    "testOnly": false,
+    "fixtureCA": false,
+    "nativeSourceFingerprint": "0dc70d7ecbf38cd401dabe95ce76acb4b88e34c2cdbdba4ca27986538a12a6b7",
+    "nativeSourceFiles": 14,
+    "recoveryModules": 27,
+    "installed": false,
+    "physicalMigrationAccepted": false
+  },
+  "limitations": [
+    "No ordinary beta8 installation or physical phone acceptance in this mission.",
+    "Imported roads are historical and require rechecks; sample-trip history is backup-only.",
+    "Commercial providers and full trip/navigation/typing acceptance remain open."
+  ],
+  "productionReady": false
+}

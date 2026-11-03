@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "scope": "Synthetic browser interaction; physical phones and live providers unverified.",
+  "checks": [
+    {
+      "name": "Confirmed address acknowledgement, quiet typing and real swap control",
+      "result": "pass"
+    },
+    {
+      "name": "Real held request, immediate cancel, late response cannot restart scene; 320/390/690 no overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Actual source loading, reduced still, cancellation and unavailable response release motion",
+      "result": "pass"
+    },
+    {
+      "name": "Actual save success followed by cancel notice resets celebration",
+      "result": "pass"
+    },
+    {
+      "name": "Actual delete control reports storage failure with error semantics",
+      "result": "pass"
+    },
+    {
+      "name": "Sampled source components, manual pause stops all prop/clip motion; one-shots do not replay",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "scripts/browser-navigation.mjs": "97657e0cdd6de966384922728a3790b80539a07cf803a77325311d6f5dff644d",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/charging-comparison-ui.mjs": "4920b0c7ff8bafb2e34467f6692b17a04f1c9bf4a2d479550ccfd3085324f937",
+    "public/fuel-detour-ui.mjs": "8e1d8af64e4db2e905aa914dafaba558127330eeffbeec26ec23b1d1ef6314f5",
+    "public/fuel-journeys-ui.mjs": "2da62c256e89fd7beef9bee269aa7f6661bfeeea5149c8841afca025e87f4953",
+    "public/fuel-ui.mjs": "867db0ad047cba85174ab79b3961fc3680ed08b5bb21fb177986e97839c67b29",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/locations.mjs": "8b8f3c3e7661e08cc3427de2ca16a9d1e1f023f92e6b3f9ff589afd137985307",
+    "public/meal-road-search-ui.mjs": "cf08b10594a1728fa429acbb3717b4c7fe03e0727b70b48f757112cf35d3c589",
+    "public/milo-motion.css": "c440c4267d59ca11b58473bbdcfd138b997f5a1f34909cfe1f101575e35cff30",
+    "public/milo-notifications.mjs": "b21f28d57135a775ac8b3911522901746c07b64cc351d1b686070d369d5f7dd2",
+    "public/milo-scenes.mjs": "9deba39dc64193fff645c42859f8a08d781823cca7032e2ab733ee333abc994c",
+    "public/motion.mjs": "8b9a8a000c48aa337a3dc1a415faa681c4f9367a60470749103a33a2afd4af35",
+    "public/motorway-areas-ui.mjs": "d33c7878094305ddd0da5597db51b4e4cb0e31078a383baa6b76d98e2c1495e0",
+    "public/overnight-alternatives-ui.mjs": "bec302671fc7e70b693be4b6f469beba624d9da887f47b64517cb3d0a86ddb88",
+    "public/restaurant-search-ui.mjs": "80a17f67164be3d77a4a9ba9cc884946a2ee86c85d5e44ab23460f0053cb2be1",
+    "public/shell-manifest.json": "24fa98d9e7843a999aa217250e2f3dd4e20cd18362e504f4c6d9a633cfa61dc7",
+    "public/stay-comparison-ui.mjs": "e740336f5c956c60499cca2a56d4b9a32fc9c6e0f355f85a70db3a5ac97800a8",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/trip-source-preparation-ui.mjs": "ae16791fe4edb9df997688425cdd563479a38e1f91b6292c17853c78b3b76b5a",
+    "scripts/fixtures/navigation-phone.mjs": "f5275a001da4d0fbc40e0b90cbf56577e79a19db4e41b06baaf5a6d3bf2d1448",
+    "scripts/milo-motion-browser-check.mjs": "396ac3decf6d5f0746729120ea08ecffc771ca6ca5d9a0540933d7a7581066e6",
+    "scripts/milo-motion-contact-sheet.mjs": "a725d384385de4ddd4d8ab3f8ac27ee29f98ad87dcd096d4c0afd4a6d9c042be",
+    "scripts/release-gate.json": "4f5d92e2bcb239898f163a328a234632786f7c78b78c89ec04aa238f278f12d9",
+    "server/app.mjs": "88950349d5993f01f5813264c6ba5e57fcf9697c0a738402245c19a8990275e9"
+  },
+  "contactSheets": [
+    {
+      "kind": "gestures",
+      "filename": "gestures-contact-sheet.png",
+      "sha256": "981ae9b4c609effe8e673071560250f6be128eb34fbbe42f56895fac3cfa31eb"
+    },
+    {
+      "kind": "contexts",
+      "filename": "contexts-contact-sheet.png",
+      "sha256": "4811b19484f92b53354cb70df678d03a024535127a2ad5af0adc1ce417323726"
+    }
+  ]
+}

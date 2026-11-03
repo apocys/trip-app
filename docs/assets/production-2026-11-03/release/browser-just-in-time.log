@@ -1,0 +1,13 @@
+PASS First visit only asks From/To with a road CTA and optional profile link
+PASS Skipping optional onboarding never creates an assumed vehicle profile or launches a road request
+PASS Typed labels cannot substitute for confirmed addresses and show visible correction
+PASS Confirmed From/To shows the road in Choose stops without upfront questions or supplier actions
+PASS Road value precedes skippable timing, party and unknown vehicle questions; Back preserves answers
+PASS Reload retains the sanitized road and answers without routing or claiming a completed trip
+PASS Unknown vehicle still permits stop alternatives without energy discovery, inferred range or silent Apply
+PASS Optional onboarding creates a reviewed local profile and preserves partial name after closing
+PASS Completed-trip actions have space and a language switch removes the previous-language toast
+PASS Only confirmed final arrival invites profile creation/update; Not now keeps the completed trip
+PASS Completed trip progress and dismissed invitation survive a tab reload
+PASS Collapsed Sources is accessible at entry, after real address and stop searches, and through Trip return from Ready
+PASS Reload during route invalidation retains selected stops, confirmed endpoints and timing without automatic routing

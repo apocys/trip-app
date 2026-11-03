@@ -1,0 +1,172 @@
+{
+  "status": "pass",
+  "testOnlySuppliers": true,
+  "physicalDeviceVerified": false,
+  "humanAcceptanceVerified": false,
+  "checks": [
+    {
+      "name": "First visit only asks From/To with a road CTA and optional profile link",
+      "result": "pass"
+    },
+    {
+      "name": "Skipping optional onboarding never creates an assumed vehicle profile or launches a road request",
+      "result": "pass"
+    },
+    {
+      "name": "Typed labels cannot substitute for confirmed addresses and show visible correction",
+      "result": "pass"
+    },
+    {
+      "name": "Confirmed From/To shows the road in Choose stops without upfront questions or supplier actions",
+      "result": "pass"
+    },
+    {
+      "name": "Road value precedes skippable timing, party and unknown vehicle questions; Back preserves answers",
+      "result": "pass"
+    },
+    {
+      "name": "Reload retains the sanitized road and answers without routing or claiming a completed trip",
+      "result": "pass"
+    },
+    {
+      "name": "Unknown vehicle still permits stop alternatives without energy discovery, inferred range or silent Apply",
+      "result": "pass"
+    },
+    {
+      "name": "Optional onboarding creates a reviewed local profile and preserves partial name after closing",
+      "result": "pass"
+    },
+    {
+      "name": "Completed-trip actions have space and a language switch removes the previous-language toast",
+      "result": "pass"
+    },
+    {
+      "name": "Only confirmed final arrival invites profile creation/update; Not now keeps the completed trip",
+      "result": "pass"
+    },
+    {
+      "name": "Completed trip progress and dismissed invitation survive a tab reload",
+      "result": "pass"
+    },
+    {
+      "name": "Collapsed Sources is accessible at entry, after real address and stop searches, and through Trip return from Ready",
+      "result": "pass"
+    },
+    {
+      "name": "Reload during route invalidation retains selected stops, confirmed endpoints and timing without automatic routing",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    "sources-entry-en390-collapsed.png",
+    "sources-entry-en390-expanded.png",
+    "sources-entry-fr320-collapsed.png",
+    "sources-entry-fr320-expanded.png",
+    "entry-en-320.png",
+    "entry-en-390.png",
+    "entry-en-690.png",
+    "entry-fr-320.png",
+    "entry-fr-390.png",
+    "entry-fr-690.png",
+    "entry-error-en-390.png",
+    "road-first-en-320.png",
+    "road-first-en-390.png",
+    "road-first-en-690.png",
+    "road-first-fr-320.png",
+    "road-first-fr-390.png",
+    "road-first-fr-690.png",
+    "timing-en-320.png",
+    "timing-en-390.png",
+    "timing-en-690.png",
+    "timing-fr-320.png",
+    "timing-fr-390.png",
+    "timing-fr-690.png",
+    "party-en-320.png",
+    "party-en-390.png",
+    "party-en-690.png",
+    "party-fr-320.png",
+    "party-fr-390.png",
+    "party-fr-690.png",
+    "vehicle-en-320.png",
+    "vehicle-en-390.png",
+    "vehicle-en-690.png",
+    "vehicle-fr-320.png",
+    "vehicle-fr-390.png",
+    "vehicle-fr-690.png",
+    "road-en-320.png",
+    "road-en-390.png",
+    "road-en-690.png",
+    "road-fr-320.png",
+    "road-fr-390.png",
+    "road-fr-690.png",
+    "sources-ready-return-trip-en390-collapsed.png",
+    "sources-ready-return-trip-en390-expanded.png",
+    "completed-en-320.png",
+    "completed-en-390.png",
+    "completed-en-690.png",
+    "completed-fr-320.png",
+    "completed-fr-390.png",
+    "completed-fr-690.png",
+    "sources-customize-after-stop-search-en390-collapsed.png",
+    "sources-customize-after-stop-search-en390-expanded.png"
+  ],
+  "sourceChecks": [
+    {
+      "stage": "entry-en390",
+      "language": "en",
+      "width": 390,
+      "targetHeight": 44,
+      "metadataLinksVisible": true
+    },
+    {
+      "stage": "entry-fr320",
+      "language": "fr",
+      "width": 320,
+      "targetHeight": 44,
+      "metadataLinksVisible": true
+    },
+    {
+      "stage": "ready-return-trip-en390",
+      "language": "en",
+      "width": 390,
+      "targetHeight": 44,
+      "metadataLinksVisible": true
+    },
+    {
+      "stage": "customize-after-stop-search-en390",
+      "language": "en",
+      "width": 390,
+      "targetHeight": 44,
+      "metadataLinksVisible": true
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/navigation-journey-ui.mjs": "160137558776b3adaf61afb78a88bacad9db54385cb4c0bc3a21b7784328cd91",
+    "public/shell-i18n.mjs": "acd614ff819254b9cf1d2a1811c14357ad3a1c4881dfbe4430647c5e699c5414",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/just-in-time-browser-check.mjs": "9a8e4f69f059ce11a78faf1f2acdce4201a1aa4094630bcd4cc098d4adac4640"
+  },
+  "verifiedSourceHashes": {
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/traveller-profile-ui.mjs": "0d32c3b5ca7448b881f72eab943de3c2ca3f72af001a438b6bb119a33ada4e3b",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/navigation-journey-ui.mjs": "160137558776b3adaf61afb78a88bacad9db54385cb4c0bc3a21b7784328cd91",
+    "public/shell-i18n.mjs": "acd614ff819254b9cf1d2a1811c14357ad3a1c4881dfbe4430647c5e699c5414",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/app-shell.css": "1518122527e5cb33d230d4e1ceab70000bbb017e6eeb9bebfc7739543dd3a089",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "scripts/just-in-time-browser-check.mjs": "9a8e4f69f059ce11a78faf1f2acdce4201a1aa4094630bcd4cc098d4adac4640"
+  }
+}

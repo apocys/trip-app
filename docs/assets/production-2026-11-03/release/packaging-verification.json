@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "packagedAt": "2026-11-03T15:26:19.837187+00:00",
+  "scope": "Original local automated full-release evidence and recorded remote-manifest comparison; not production/provider/physical-phone acceptance.",
+  "sourceRevision": "fd5fe8156c6c3c1a98740377a275f53830542591",
+  "dirty": false,
+  "originalReceiptSha256": "9c544d4a1f9536250ce344999b485e30ce71ffe83f668567cb148ad76b7e57f9",
+  "commands": 51,
+  "commandsExitedSuccessfully": 51,
+  "browserSuites": 47,
+  "browserGroups": 614,
+  "nodeTests": {
+    "tests": 3386,
+    "pass": 3386,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceFingerprints": 758,
+  "currentSourceMismatches": [],
+  "buildRuntimeFiles": 270,
+  "servedShellAssets": 204,
+  "remoteManifest": {
+    "files": 277,
+    "matchingFullReceiptSourceHashes": 277,
+    "matchingCurrentFiles": 277,
+    "buildSubsetFiles": 270,
+    "additionalOperatorFiles": [
+      "deployment/shared-host/caddy-route.json",
+      "scripts/init-google-venue-admissions.mjs",
+      "scripts/init-provider-budget.mjs",
+      "scripts/provider-preflight.mjs",
+      "scripts/shared-host-check.mjs",
+      "scripts/shared-host-proxy.mjs",
+      "scripts/shared-host-release.mjs"
+    ],
+    "mismatches": [],
+    "scope": "Recorded remote file inventory versus exact local gate hashes, not a new public fetch of every remote file."
+  },
+  "typing": {
+    "fieldFamilies": 20,
+    "samples": 162,
+    "trustedKeyboardEvents": 138,
+    "scriptedDateTimeSelectChanges": 24,
+    "medianMs": 7.300000071525574,
+    "p95NearestRankMs": 13.699999928474426,
+    "maximumMs": 35.300000071525574,
+    "unchangedBudgetMs": 100,
+    "violations": 0,
+    "errors": 0,
+    "sameNodeAndFocusForAllSamples": true,
+    "wholeScenarioLongTasks": 7,
+    "wholeScenarioLongTaskMaximumMs": 422,
+    "scenarios": [
+      {
+        "name": "dense",
+        "routeGeometryPoints": 20000,
+        "samples": 81,
+        "trustedKeyboardEvents": 69,
+        "wholeScenarioLongTasks": 5,
+        "wholeScenarioLongTaskMaximumMs": 422,
+        "measuredListenerToRafWindowLongTaskOverlaps": 0
+      },
+      {
+        "name": "ordinary",
+        "routeGeometryPoints": 2,
+        "samples": 81,
+        "trustedKeyboardEvents": 69,
+        "wholeScenarioLongTasks": 2,
+        "wholeScenarioLongTaskMaximumMs": 58,
+        "measuredListenerToRafWindowLongTaskOverlaps": 0
+      }
+    ],
+    "measurement": "Input/change listener entry to next requestAnimationFrame callback. No event-queue, physical IME, touch-to-pixel or paint measurement.",
+    "percentile": "Sorted nearest-rank, ceil(0.95*n)-1, matching the runner."
+  },
+  "readingWaitsMs": [
+    180014,
+    300015
+  ],
+  "manualGates": [
+    {
+      "id": "authentic-trip",
+      "roadmap": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "requirement": "Licensed authentic meal, stay, energy and toll evidence for a complete reviewed itinerary, including contact fallback and missing/expired rates.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "signed-phones",
+      "roadmap": [
+        "R16",
+        "R17",
+        "R18"
+      ],
+      "requirement": "Exact signed Android/iOS artifact and HTTPS origin: physical GPS/consent, notifications, fold/IME/lifecycle, offline scope and receiving-map destination/order/return.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "operations",
+      "roadmap": [
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "requirement": "Approved hosting, TLS, privacy, measured budgets/load, provider outage, restore and rollback acceptance.",
+      "status": "not-accepted"
+    },
+    {
+      "id": "traveller",
+      "roadmap": [
+        "R02",
+        "R03",
+        "R24",
+        "R25"
+      ],
+      "requirement": "Uncoached supported-trip completion, correct understanding of price/booking uncertainty, accessibility and visual rights.",
+      "status": "not-accepted"
+    }
+  ],
+  "productionReady": false,
+  "fullProductReady": false,
+  "retainedArtifacts": [
+    {
+      "path": "release-verification.json",
+      "sha256": "9c544d4a1f9536250ce344999b485e30ce71ffe83f668567cb148ad76b7e57f9",
+      "bytes": 188304,
+      "kind": "original-full-release-receipt",
+      "originalPath": "work/release-gates/full-aq19Ll/release-verification.json"
+    },
+    {
+      "path": "node-tests.log",
+      "sha256": "7ccf61f8b919535f111466bb7d568d22b0c29f70fe4d8045223072a76cca256f",
+      "bytes": 825435,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/node-tests.log"
+    },
+    {
+      "path": "lint.log",
+      "sha256": "9230f87934960f467a9c2ba63930e020e02174c667ac1c47e48d83d78a47921f",
+      "bytes": 61,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/lint.log"
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/typecheck.log"
+    },
+    {
+      "path": "build.log",
+      "sha256": "de3fe5ab1dab2c3d2d8c4719ef777276482105f4ebbb1ecd8149dad98872e4f5",
+      "bytes": 76,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/build.log"
+    },
+    {
+      "path": "browser-guided.log",
+      "sha256": "cd3f5469b6b906d39bfdad0a3155dbcfe3c5dccf6cdd8a9818c19b2ae7b4aec3",
+      "bytes": 1122,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-guided.log"
+    },
+    {
+      "path": "browser-profile.log",
+      "sha256": "b7b217e633d620604c0e30b895f8aa8d1779adf4d685a1dc65f0eafcde5f6ca1",
+      "bytes": 1907,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-profile.log"
+    },
+    {
+      "path": "browser-sources.log",
+      "sha256": "14aa492fc466c1f1a7e5cbba8b93b823f9d1dda6a4ff1d532dcef86cd069d6bc",
+      "bytes": 1588,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-sources.log"
+    },
+    {
+      "path": "browser-easy-basic.log",
+      "sha256": "25d50816b1d271c08ab811cc7e9835bccc7257e96605532650c06e37290ac758",
+      "bytes": 913,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-basic.log"
+    },
+    {
+      "path": "browser-joint.log",
+      "sha256": "9d872b4082024b3458a579441944f6946efa154de668baeab294a754143907ae",
+      "bytes": 1301,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-joint.log"
+    },
+    {
+      "path": "browser-fuel.log",
+      "sha256": "190c1e629a7f74f6cf4c1cbc2b1ccd23cfa7e79e51a805e380508e20fe9bf987",
+      "bytes": 4149,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-fuel.log"
+    },
+    {
+      "path": "browser-ev.log",
+      "sha256": "397de84737afaea94e0c0b81f3ce57918efc44d0bbf901d956b6895883761820",
+      "bytes": 1387,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev.log"
+    },
+    {
+      "path": "browser-google.log",
+      "sha256": "0875af681ed2c0466479c43d7a050c6069b2b51d1b9cd727d253d9e480e49874",
+      "bytes": 1619,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-google.log"
+    },
+    {
+      "path": "browser-change.log",
+      "sha256": "8b44769ec5631b6e9a6930f399c5bbab373af8d6fe62db9e6ec77b60558f4ef4",
+      "bytes": 1372,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-change.log"
+    },
+    {
+      "path": "browser-recheck.log",
+      "sha256": "3e5243aaf6b0455871492db28ee705b8e3d6a4305eba8634bfb105bf26056fbb",
+      "bytes": 1401,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-recheck.log"
+    },
+    {
+      "path": "browser-timeline.log",
+      "sha256": "17dea938739534db236ba2865719f9da48ab24d1996f35708f9ea3d81a4d7c29",
+      "bytes": 1775,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-timeline.log"
+    },
+    {
+      "path": "browser-interface.log",
+      "sha256": "3914e6bd5dc4f99c22ce12a9963e6121bcf42f4f6721cdef0d632fa567612157",
+      "bytes": 678,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-interface.log"
+    },
+    {
+      "path": "browser-navigation.log",
+      "sha256": "12dccbd4965aea2d6b165f02d4e728597f733e020571523ac7c04ea3b5ea877f",
+      "bytes": 819,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-navigation.log"
+    },
+    {
+      "path": "browser-navigation-accessibility.log",
+      "sha256": "8bd3f11e683685cd96b81b6abda9f67eab63d6df831c6ce8b82d0ba661c0ee30",
+      "bytes": 3135,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-navigation-accessibility.log"
+    },
+    {
+      "path": "browser-map-attribution.log",
+      "sha256": "d058e2ae96529eb92fc34722dc253a51260d17ae0fb11ddc08e3d8b842ec512e",
+      "bytes": 820,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-map-attribution.log"
+    },
+    {
+      "path": "browser-gps.log",
+      "sha256": "127e7e158a45e53755263b76924f4b0ea7440e2ad4dfd6c32a872849e5b6f895",
+      "bytes": 69,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-gps.log"
+    },
+    {
+      "path": "browser-updates.log",
+      "sha256": "565279417630068d0c37911f5d89e136ab4e0085eca10855c30c25afe32db0b8",
+      "bytes": 652,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-updates.log"
+    },
+    {
+      "path": "browser-storage-access.log",
+      "sha256": "79cd6b17f8c244ae966bb04f0668d53530f881988ba5bf4b9362a7adeaf0a0bc",
+      "bytes": 414,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-storage-access.log"
+    },
+    {
+      "path": "browser-shell-coherence.log",
+      "sha256": "8103078c9077a61e73cca424593dfd63303205ff55818cd3b92c2b3442939457",
+      "bytes": 518,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-shell-coherence.log"
+    },
+    {
+      "path": "browser-sample-history.log",
+      "sha256": "e0f5520662ab153c53dccb683e736b46c6b39c15ef7e5c17d388eb577ad802f1",
+      "bytes": 1032,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-sample-history.log"
+    },
+    {
+      "path": "browser-saved-meal-policy.log",
+      "sha256": "c0a49fd595fcf71e3efdcdd62297694d8ef8747c5f0247e9a87b48f534061a02",
+      "bytes": 2257,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-saved-meal-policy.log"
+    },
+    {
+      "path": "browser-road-history-integrity.log",
+      "sha256": "e008816e4704f30626bdf18ad5a73df2cc83bc7b04387abcd8c151ed11d52cc1",
+      "bytes": 738,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-road-history-integrity.log"
+    },
+    {
+      "path": "browser-planner-capacity.log",
+      "sha256": "4690b9869bfb3aafc296f7992e6e3a5edbc8d26a85a61f20fea8a56557c8af16",
+      "bytes": 2668,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-planner-capacity.log"
+    },
+    {
+      "path": "browser-next-stop-context.log",
+      "sha256": "d51396043ec7d2bb30115224ed0482057ef868a21818db10d44288f70b870a59",
+      "bytes": 1888,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-next-stop-context.log"
+    },
+    {
+      "path": "browser-installed-repair.log",
+      "sha256": "c64a997b0f79de9eb37f7493cc018e5f75ea960f3bb7e9f92e68d1ce276c9794",
+      "bytes": 1144,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-installed-repair.log"
+    },
+    {
+      "path": "browser-meal-batch.log",
+      "sha256": "f2c069527c38ee8bfb666ec4898cc6fc95c248f914cd63ea29e2a8b4669f241a",
+      "bytes": 830,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-meal-batch.log"
+    },
+    {
+      "path": "browser-meal-recovery.log",
+      "sha256": "36f251930772437b3589c0ae6081f07d364df477c43c80c0089157596f27b247",
+      "bytes": 1134,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-meal-recovery.log"
+    },
+    {
+      "path": "browser-easy-country.log",
+      "sha256": "3b6bd50f780081830d2555272e9bc1ce9078f7088ddeaa2d87acf4ce124a4406",
+      "bytes": 594,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-country.log"
+    },
+    {
+      "path": "browser-trip-readiness.log",
+      "sha256": "684ebe0cbd3bc8b7241988a054462b2beabb5722f0d1b3e458d7154036c4f870",
+      "bytes": 750,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-readiness.log"
+    },
+    {
+      "path": "browser-easy-defaults.log",
+      "sha256": "69d0611a7bc573fdfff2dbfe7f54427d88ce7ce82712cc96ea7e61298fe377c8",
+      "bytes": 698,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-defaults.log"
+    },
+    {
+      "path": "browser-decision-cards.log",
+      "sha256": "77f0a0299fba5a8b6a63a96e4a65f8b95c63c7b6f8ea97e9797c4f7332c83c2b",
+      "bytes": 665,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-decision-cards.log"
+    },
+    {
+      "path": "browser-decision-cards-joint.log",
+      "sha256": "248a5f26e1c46b83f8337838c100912a226da4247382ee1b2550814ad3f0f677",
+      "bytes": 183,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-decision-cards-joint.log"
+    },
+    {
+      "path": "browser-gps-history.log",
+      "sha256": "09f29cfc780e99d18c821af47949928c5b2b6f9cf86e88721483c630d8cf7ec7",
+      "bytes": 62,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-gps-history.log"
+    },
+    {
+      "path": "browser-installed-version.log",
+      "sha256": "21455a818c46b17e5a10f37d364d65fe4c0d51e34045eb4ad7d3c2b130e0abce",
+      "bytes": 616,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-installed-version.log"
+    },
+    {
+      "path": "browser-source-field-errors.log",
+      "sha256": "9f8a3ac4ec8359efcbe2891b2fc2c7a9efab8db277eadee36c06c0d736d218cd",
+      "bytes": 151,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-source-field-errors.log"
+    },
+    {
+      "path": "browser-stop-checks.log",
+      "sha256": "2bd22954e680c629092612a5bf1f93c86e77c8a38fbda17ae17616767f065021",
+      "bytes": 401,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-stop-checks.log"
+    },
+    {
+      "path": "browser-replacement-confirmed.log",
+      "sha256": "34ad45296982a5238b9728bc5fdfcb730b754412b5089eacd06e1006483de8d1",
+      "bytes": 784,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-confirmed.log"
+    },
+    {
+      "path": "browser-replacement-petrol-reading.log",
+      "sha256": "7cf1b4b5da6fd9d38ee15c150ab1092b2a743e65572dd0f25c3709a33161e0fb",
+      "bytes": 780,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-petrol-reading.log"
+    },
+    {
+      "path": "browser-replacement-ev-reading.log",
+      "sha256": "d316299d5a7f67f4fd63dbad940810bc6ae82f0cf86411285f689e8c74179fb2",
+      "bytes": 802,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-ev-reading.log"
+    },
+    {
+      "path": "browser-replacement-requalification.log",
+      "sha256": "c34a810ce14fd0e3a70a6d7e6c7e99a63136eb9d2fa0f31862efeb0f963484fe",
+      "bytes": 500,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-requalification.log"
+    },
+    {
+      "path": "browser-ev-backup.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev-backup.log"
+    },
+    {
+      "path": "browser-ev-backup-app.log",
+      "sha256": "51d233e8dbcf1a454583e2e2b6a340dc8d2270e2b33a5b25732ae6fb96c0425e",
+      "bytes": 271,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev-backup-app.log"
+    },
+    {
+      "path": "browser-scheduled-easy.log",
+      "sha256": "bb9be245a11d1f9ec3ac6272b8c7a172d0eace6cbc99c36be94b1b15f57f32a5",
+      "bytes": 917,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-scheduled-easy.log"
+    },
+    {
+      "path": "browser-trip-simplicity.log",
+      "sha256": "f7345409d7c40613f8a1c994c1ea4f70afa60377778405e4405c6fae3bc12869",
+      "bytes": 1052,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-simplicity.log"
+    },
+    {
+      "path": "browser-milo-motion.log",
+      "sha256": "d39b92f86f2dbb67c8787ac047259bb493b49b3b03ca01c393a1ada1c9d47cc2",
+      "bytes": 512,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-milo-motion.log"
+    },
+    {
+      "path": "browser-just-in-time.log",
+      "sha256": "17eb6d57081ba95d5e0ddbcc94c89103915dd80f8a43155130f980bd2a155dc1",
+      "bytes": 1286,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-just-in-time.log"
+    },
+    {
+      "path": "browser-input-latency.log",
+      "sha256": "4b6d4e57c5de8d2910f313a89c3f079fb7f57a39cd10f97fd5e3b855c1488f8d",
+      "bytes": 1401,
+      "kind": "original-command-log",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-input-latency.log"
+    },
+    {
+      "path": "browser-guided/guided-trip-report.json",
+      "sha256": "eaa219f5c76b838c9115d313ae44d81a2ea210a8110fcf2101f193b517007472",
+      "bytes": 6185,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-guided/guided-trip-report.json"
+    },
+    {
+      "path": "browser-profile/guided-profile-report.json",
+      "sha256": "0cd304d02c9166433dcc1494fc2e5784f4791e4d08a5b08b12b169843826b2fd",
+      "bytes": 6223,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-profile/guided-profile-report.json"
+    },
+    {
+      "path": "browser-sources/trip-source-preparation-report.json",
+      "sha256": "7b9938c638daeec7701f03ab4eae4c4d57ee32247c6f9709701e2e21d89960e2",
+      "bytes": 21942,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-sources/trip-source-preparation-report.json"
+    },
+    {
+      "path": "browser-easy-basic/easy-trip-drafts-report.json",
+      "sha256": "892a38b8edce3a563c8d44cbfb2b15e0060496f27142f6bdc181de05be03bac2",
+      "bytes": 15444,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-basic/easy-trip-drafts-report.json"
+    },
+    {
+      "path": "browser-joint/easy-joint-report.json",
+      "sha256": "f93d023e7f15bd2e7dca9edf619363fb6f7b9b65eecf8ae4494389a29f76d69b",
+      "bytes": 19849,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-joint/easy-joint-report.json"
+    },
+    {
+      "path": "browser-fuel/easy-fuel-report.json",
+      "sha256": "1e704f3c4288050e0b486f0232a93cf92cb904e0485b8d0526d4e56ce57b24f2",
+      "bytes": 1171420,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-fuel/easy-fuel-report.json"
+    },
+    {
+      "path": "browser-ev/easy-ev-report.json",
+      "sha256": "84546ff5c4e80a04e112624a792f779b17284ec67857aff517f4eeef5048e274",
+      "bytes": 43420,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev/easy-ev-report.json"
+    },
+    {
+      "path": "browser-google/google-venues-report.json",
+      "sha256": "a141aa7e169ccc6ffbd18c284f2fb34340a664bcdd13f91a903cc163c04d7832",
+      "bytes": 23644,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-google/google-venues-report.json"
+    },
+    {
+      "path": "browser-change/trip-stop-change-verification.json",
+      "sha256": "866cd6b74e28287ea19d4267b42e27df26256192314ed726df60b97ff7cc9b13",
+      "bytes": 4301,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-change/trip-stop-change-verification.json"
+    },
+    {
+      "path": "browser-recheck/trip-recheck-verification.json",
+      "sha256": "678a6f32563ac057620a410278d4fe05feae384185d3dec66cf0d68cea092ea4",
+      "bytes": 4182,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-recheck/trip-recheck-verification.json"
+    },
+    {
+      "path": "browser-timeline/trip-timeline-verification.json",
+      "sha256": "ce6ddb858eecb3ecf9600835181bd2d0e3b99be8e9ffb5ce72317bf7081dc50f",
+      "bytes": 7710,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-timeline/trip-timeline-verification.json"
+    },
+    {
+      "path": "browser-interface/trip-interface-report.json",
+      "sha256": "ffba1d6113a1169dbd6af23c472bb0b6c4178e0dd115196e13373d228922b2f1",
+      "bytes": 9701,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-interface/trip-interface-report.json"
+    },
+    {
+      "path": "browser-navigation/navigation-phone-browser-report.json",
+      "sha256": "edd20bd6e698c1a52eccbb3b8ee59d0656e74b0420cee0827d5f60a5a712512a",
+      "bytes": 7199,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-navigation/navigation-phone-browser-report.json"
+    },
+    {
+      "path": "browser-navigation-accessibility/navigation-accessibility-report.json",
+      "sha256": "9063ac7cbeaaa7093f91d9642fb6b5e7ed47c211fe7f23266b1229333854ddb3",
+      "bytes": 137977,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-navigation-accessibility/navigation-accessibility-report.json"
+    },
+    {
+      "path": "browser-map-attribution/map-attribution-report.json",
+      "sha256": "94f747e1e99798f4b68b26d951db16974d48afd77f9455e9d9bae1abb259295c",
+      "bytes": 5466,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-map-attribution/map-attribution-report.json"
+    },
+    {
+      "path": "browser-gps/gps-browser-report.json",
+      "sha256": "25a10f4ce5eb4c723130525ccaa79cd6063f3106b30c38d4df4de60ab4078b2f",
+      "bytes": 5352,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-gps/gps-browser-report.json"
+    },
+    {
+      "path": "browser-updates/app-updates-verification.json",
+      "sha256": "35638ec9a22fa22d9d327a4700df6e9e19e4002c02cf0873bbed9b663d922073",
+      "bytes": 7703,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-updates/app-updates-verification.json"
+    },
+    {
+      "path": "browser-storage-access/storage-access-browser-report.json",
+      "sha256": "ad5901638710547db3f8919b816d07e76ca47cc0c81b7ff392c1bdc08fd825d8",
+      "bytes": 5625,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-storage-access/storage-access-browser-report.json"
+    },
+    {
+      "path": "browser-shell-coherence/shell-coherence-browser-report.json",
+      "sha256": "4d82c312c97768959259b66ef5f5c507c20e19145ba2037055786a5db488165b",
+      "bytes": 4607,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-shell-coherence/shell-coherence-browser-report.json"
+    },
+    {
+      "path": "browser-sample-history/sample-storage-browser-report.json",
+      "sha256": "45d5489ddac3cc9dbce83025884b70ad98d5fdffc6f466876aa37308c3f4a486",
+      "bytes": 22666,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-sample-history/sample-storage-browser-report.json"
+    },
+    {
+      "path": "browser-saved-meal-policy/saved-meal-policy-report.json",
+      "sha256": "2a2ba461841a21336633db8ae59032fa6ad3d985081315fcb24910d6ee82a0a2",
+      "bytes": 19224,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-saved-meal-policy/saved-meal-policy-report.json"
+    },
+    {
+      "path": "browser-road-history-integrity/road-history-integrity-browser-report.json",
+      "sha256": "8e600b34120294afb17230c9c0c5e4d687debc66102898b9690c55b8430b1a8f",
+      "bytes": 27746,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-road-history-integrity/road-history-integrity-browser-report.json"
+    },
+    {
+      "path": "browser-planner-capacity/planner-capacity-report.json",
+      "sha256": "38f624b62a5ac804a34d98d2967d72261d70acf0cb031da8ecf977797cc0421a",
+      "bytes": 34079,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-planner-capacity/planner-capacity-report.json"
+    },
+    {
+      "path": "browser-next-stop-context/next-stop-context-browser-report.json",
+      "sha256": "6b150f8c06547fdabd1c63969bd9f055d1cc3ebc6f650a1a0a780bcaaf9d68d1",
+      "bytes": 16668,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-next-stop-context/next-stop-context-browser-report.json"
+    },
+    {
+      "path": "browser-installed-repair/installed-repair-browser-report.json",
+      "sha256": "7b7b3dad0d315f52e001fbfb8433b2f0d3763443b862c0dfaa96f2a6316ffca7",
+      "bytes": 21323,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-installed-repair/installed-repair-browser-report.json"
+    },
+    {
+      "path": "browser-meal-batch/meal-batch-browser-report.json",
+      "sha256": "51e1e2a995b340fd44a11c21f3869d87c4fae63d8b52b322315e431b8fa9edae",
+      "bytes": 97635,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-meal-batch/meal-batch-browser-report.json"
+    },
+    {
+      "path": "browser-meal-recovery/meal-failure-recovery-report.json",
+      "sha256": "947a188f46ec7a921f8139aa3060f8d16a7d9cb711e9e9f8c8108c9232c5f8ea",
+      "bytes": 9335,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-meal-recovery/meal-failure-recovery-report.json"
+    },
+    {
+      "path": "browser-easy-country/easy-country-report.json",
+      "sha256": "d6512bfe97ac78c7ee445ca3250eafde1b09ebd0e054a8c4efe9412bdf36a448",
+      "bytes": 6843,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-country/easy-country-report.json"
+    },
+    {
+      "path": "browser-trip-readiness/trip-readiness-report.json",
+      "sha256": "fd3c6333901d7f4f52e862b75571a3e550b422f5598745e8875da7b583bf3be6",
+      "bytes": 9102,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-readiness/trip-readiness-report.json"
+    },
+    {
+      "path": "browser-easy-defaults/easy-defaults-report.json",
+      "sha256": "c4b3879e9c61bd34a64968c076384006452e295298cbe473c0909c8d9edab264",
+      "bytes": 44112,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-easy-defaults/easy-defaults-report.json"
+    },
+    {
+      "path": "browser-decision-cards/decision-cards-report.json",
+      "sha256": "bc46151a4023ef53368a333a90418474428e0e13e0c34b0de37248323af65f46",
+      "bytes": 8702,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-decision-cards/decision-cards-report.json"
+    },
+    {
+      "path": "browser-decision-cards-joint/decision-cards-joint-report.json",
+      "sha256": "3763fe651d85df5ce1e65d0bf1cd19342dda9bc4f05284ccb976e73900206116",
+      "bytes": 6950,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-decision-cards-joint/decision-cards-joint-report.json"
+    },
+    {
+      "path": "browser-gps-history/report.json",
+      "sha256": "9309344767e74dfb0e686e6327e351fff17637be57c3e5ace3115453d5895a89",
+      "bytes": 13457,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-gps-history/report.json"
+    },
+    {
+      "path": "browser-installed-version/installed-version-browser-report.json",
+      "sha256": "984506591c79aaa2bcd0d20aa1dd81da4c4f2970ad5730354ded9b77014ed7e3",
+      "bytes": 1208888,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-installed-version/installed-version-browser-report.json"
+    },
+    {
+      "path": "browser-source-field-errors/report.json",
+      "sha256": "7505db8c75241fb6e623c3109502efc1eae03479989301a98850de6c378adcb2",
+      "bytes": 5776,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-source-field-errors/report.json"
+    },
+    {
+      "path": "browser-stop-checks/report.json",
+      "sha256": "dc448478a5410575c28386c7e160f2e4582ceb882aae6f666d7f45378b027900",
+      "bytes": 7870,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-stop-checks/report.json"
+    },
+    {
+      "path": "browser-replacement-confirmed/hotel-replacement-report.json",
+      "sha256": "43a49811ed33f3d57309a984da7433ab92cd6ce5309081bff6272fc471a866f0",
+      "bytes": 322836,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-confirmed/hotel-replacement-report.json"
+    },
+    {
+      "path": "browser-replacement-petrol-reading/joint-replacement-report.json",
+      "sha256": "357298e38b7703e495bac1ec8a2dce1e9bd45a0dafbd10622f1baca21a186490",
+      "bytes": 697179,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-petrol-reading/joint-replacement-report.json"
+    },
+    {
+      "path": "browser-replacement-ev-reading/joint-replacement-report.json",
+      "sha256": "f9f0d82604ee5cc7a758c291edf3bfa5fc2f0b0e1fe1dd798af9f751c53ad1d6",
+      "bytes": 1163109,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-ev-reading/joint-replacement-report.json"
+    },
+    {
+      "path": "browser-replacement-requalification/hotel-requalification-report.json",
+      "sha256": "e71bf0dd0285115810730c1a60ca674d4d471f4dc19596826ac7708ac421a075",
+      "bytes": 188461,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-replacement-requalification/hotel-requalification-report.json"
+    },
+    {
+      "path": "browser-ev-backup/ev-backup-browser-report.json",
+      "sha256": "12ab274f42c58baea751d819bd7213698da4cb50f13e4a3c09385004e791ba5b",
+      "bytes": 10857,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev-backup/ev-backup-browser-report.json"
+    },
+    {
+      "path": "browser-ev-backup-app/ev-backup-app-browser-report.json",
+      "sha256": "e4f0a91db986f1863946dbac62c67d9d518463b7144961eff1cf5c80c5fa602e",
+      "bytes": 23855,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-ev-backup-app/ev-backup-app-browser-report.json"
+    },
+    {
+      "path": "browser-scheduled-easy/scheduled-easy-trip-report.json",
+      "sha256": "6499185ea50b943e7e873df22d1392df932fdafa4b40261317e681eee1e5e726",
+      "bytes": 61481,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-scheduled-easy/scheduled-easy-trip-report.json"
+    },
+    {
+      "path": "browser-trip-simplicity/trip-simplicity-report.json",
+      "sha256": "83923904fefd1fb1bb10479916d2cf465539a08f51c4fd8c2fb3eead409ca5d1",
+      "bytes": 5447,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-simplicity/trip-simplicity-report.json"
+    },
+    {
+      "path": "browser-milo-motion/report.json",
+      "sha256": "ba94c1c7b8f719b93d26fe5ca8d9cf09172c13192264b71fd7e9dd17e48de023",
+      "bytes": 3909,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-milo-motion/report.json"
+    },
+    {
+      "path": "browser-just-in-time/report.json",
+      "sha256": "ff275913a8b4235b6aec94382c8ad9fbc88405d82d5a442006fa16c380f6210b",
+      "bytes": 6660,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-just-in-time/report.json"
+    },
+    {
+      "path": "browser-input-latency/input-latency-report.json",
+      "sha256": "6642cea494f40dfb1aee4bf61727f4434464e12fa9ced9354aa9e28db8e3f0f9",
+      "bytes": 121497,
+      "kind": "original-browser-report",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-input-latency/input-latency-report.json"
+    },
+    {
+      "path": "remote-runtime-manifest.json",
+      "sha256": "888cce24e9f11380491f49c10c5cd979ece7b2090eecaa1b5c2d0b923fe6c06e",
+      "bytes": 28474,
+      "kind": "original-recorded-remote-runtime-manifest",
+      "originalPath": "work/production-hosting-20261103/remote-manifest-fd5fe81.json"
+    },
+    {
+      "path": "browser-trip-simplicity/setup-en-390.png",
+      "sha256": "08bc9b5598f0a8827d24455f4dec2a32ebf2b11962199d9d69e7168c4cef49ef",
+      "bytes": 60959,
+      "kind": "selected-synthetic-ui-screenshot",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-simplicity/setup-en-390.png"
+    },
+    {
+      "path": "browser-trip-simplicity/ready-en-390.png",
+      "sha256": "0af1e28450c0574db4fef604eabdfcf00870637028a658b27421c9abca8c7fc6",
+      "bytes": 58740,
+      "kind": "selected-synthetic-ui-screenshot",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-trip-simplicity/ready-en-390.png"
+    },
+    {
+      "path": "browser-input-latency/dense-edited.png",
+      "sha256": "c5112418118bc11f1e25bfe5161395e44f3d5b536b20fe964736d4866469fd52",
+      "bytes": 123231,
+      "kind": "selected-synthetic-ui-screenshot",
+      "originalPath": "work/release-gates/full-aq19Ll/browser-input-latency/dense-edited.png"
+    }
+  ],
+  "artifactCountExcludingThisIndex": 103,
+  "retainedArtifactBytesExcludingThisIndex": 7008652,
+  "omitted": [
+    "Build workspace and full screenshot tree.",
+    "Private environment/state metadata or secret archives.",
+    "Personal route captures and account screenshots."
+  ],
+  "publicationCheck": {
+    "allCopiedOriginalsByteIdentical": true,
+    "privateEndpointOrSecretPatternsFound": false,
+    "templateHashesArePublicExamplesNotPrivateEnvironmentHashes": true
+  },
+  "limitations": [
+    "All browser suppliers/sensors/navigation receivers are controlled TEST ONLY fixtures.",
+    "Selected screenshots are synthetic UI evidence with map tiles blocked; they do not prove live roads or receiving navigation apps.",
+    "Current account approvals and genuine IGN address lookup are separate root evidence; no road/meal/price/Google rating follows from this automated pass.",
+    "758 source fingerprints include tests/tooling/configuration, distinct from270 built runtime files and277 recorded hosted files."
+  ]
+}

@@ -1,0 +1,9 @@
+PASS Authentic current release installs coherently
+PASS Current waiting update is discoverable and actionable EN/FR320/390
+PASS Current multi-tab update activates naturally and retains saved trip
+PASS Authentic full historical release controls the app
+PASS Current release waits without reloading historical tabs
+PASS Authentic historical new-tab navigation mixes current document with old cached application
+PASS One remaining historical tab correctly holds activation
+PASS Closing all old tabs naturally adopts current release and retains saved trip
+PASS No paid suppliers, GPS, pageerrors or current-source drift

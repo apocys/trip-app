@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "testOnly": true,
+  "scope": "Synthetic provider interaction/layout acceptance. No authentic Google/tolls or physical phone/navigation acceptance.",
+  "checks": [
+    {
+      "name": "Nested venue details suspend the parent surface and restore choices and focus without refetch",
+      "result": "pass"
+    },
+    {
+      "name": "Trip-specific half tank, declared assumptions and approximate range through actual controls",
+      "result": "pass"
+    },
+    {
+      "name": "Fitted north/south road endpoints remain visible below the step header and above the collapsed sheet",
+      "result": "pass"
+    },
+    {
+      "name": "One active choice surface and diet-based explanation with three options, not fake Google ranking",
+      "result": "pass"
+    },
+    {
+      "name": "Personal favourite and four-star rating persist separately; meaningful additional choices remain available",
+      "result": "pass"
+    },
+    {
+      "name": "Ready shows navigation without scrolling, reviews unknown tolls and opens exact ordered handoff in one dialog",
+      "result": "pass"
+    },
+    {
+      "name": "EN/FR short, normal and unfolded phone widths keep navigation touch target visible without overflow",
+      "result": "pass"
+    },
+    {
+      "name": "Measured enlarged text keeps Ready action reachable in one scrollable flow",
+      "result": "pass"
+    },
+    {
+      "name": "Reduced-height keyboard-layout simulation keeps the precise address field editable",
+      "result": "pass"
+    },
+    {
+      "name": "Changing an exact address returns to setup and withdraws stale readiness",
+      "result": "pass"
+    },
+    {
+      "name": "Reset clears current departure inventory from the visible prompt",
+      "result": "pass"
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "public/departure-energy.mjs": "7eca152d86d8854e43d97fd0d97fde59b811863b44f014a34a6f98d0f5d341c3",
+    "public/personal-stops.mjs": "e6c65b19bf38e99edd04ee339b55d07de0867878744afd5b9f56b411ef08f4d8",
+    "public/personal-stops-ui.mjs": "f40d4c976627782bd71eae6804cccd166c34f7d7faebd6abcbff5c05fb017c8d",
+    "public/motorway-areas-ui.mjs": "d33c7878094305ddd0da5597db51b4e4cb0e31078a383baa6b76d98e2c1495e0",
+    "public/fuel-detour-ui.mjs": "8e1d8af64e4db2e905aa914dafaba558127330eeffbeec26ec23b1d1ef6314f5",
+    "public/fuel-reachability.mjs": "bd2a313cc355eab459ce22d47d288b73077bdd51452ee598df11b94595cecec3",
+    "public/trip-cost-summary.mjs": "da679153ebe510587e5ba999930ec9ba8ea3f41da027ac1f5299fa58615fc769",
+    "public/live-planner.mjs": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+    "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+    "scripts/trip-simplicity-browser-check.mjs": "5aab6ee9445e9b4aa7fe897814fa88fe0a0939b6befab8aa8b1df9658ca03c27"
+  },
+  "sourceHashesAfter": {
+    "public/trip-questions.mjs": "36b859136337cd5105f518820880d0b44ee4c88fd2c6ebbd2d307e19ca7f6af3",
+    "public/trip-session.mjs": "50e1102938e494b38e179623f18b92a1966fd591e20225448eb0d54bbc548427",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "public/map.mjs": "ec7b027a3ce4f0e9dbe740ff58044cd76c370f05e0d288b8ea186161a7686bca",
+    "public/index.html": "8d3a93a6b8f114dd4408f683337dc1a5a3d532f79433b2502b21636f664baf41",
+    "public/trip-flow.mjs": "203f3f0e584605e24f4731642506a73428d02acd5ba50640abcc79cab2777752",
+    "public/trip-flow.css": "3ff11a4c518dcc6c74c85dd0a6f4be89735b9be2756fe3e3b0714ef6165bfd25",
+    "public/departure-energy-ui.mjs": "16adcead6827de3dd73aed2c4fc28893d27a699c1b9836736cea12acb8bae3ef",
+    "public/departure-energy.mjs": "7eca152d86d8854e43d97fd0d97fde59b811863b44f014a34a6f98d0f5d341c3",
+    "public/personal-stops.mjs": "e6c65b19bf38e99edd04ee339b55d07de0867878744afd5b9f56b411ef08f4d8",
+    "public/personal-stops-ui.mjs": "f40d4c976627782bd71eae6804cccd166c34f7d7faebd6abcbff5c05fb017c8d",
+    "public/motorway-areas-ui.mjs": "d33c7878094305ddd0da5597db51b4e4cb0e31078a383baa6b76d98e2c1495e0",
+    "public/fuel-detour-ui.mjs": "8e1d8af64e4db2e905aa914dafaba558127330eeffbeec26ec23b1d1ef6314f5",
+    "public/fuel-reachability.mjs": "bd2a313cc355eab459ce22d47d288b73077bdd51452ee598df11b94595cecec3",
+    "public/trip-cost-summary.mjs": "da679153ebe510587e5ba999930ec9ba8ea3f41da027ac1f5299fa58615fc769",
+    "public/live-planner.mjs": "11aca4956a2853424825ee20aaa46486bf87238ace544b557c52d030a55946dd",
+    "server/live-trip.mjs": "71751c8a7e5593029080a4062790b5932fdcbddff667749966812f73df88dc83",
+    "scripts/trip-simplicity-browser-check.mjs": "5aab6ee9445e9b4aa7fe897814fa88fe0a0939b6befab8aa8b1df9658ca03c27"
+  }
+}

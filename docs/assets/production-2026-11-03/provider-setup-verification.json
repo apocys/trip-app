@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-03T15:30:08.039456+00:00",
+  "scope": "Observed account setup, not live provider or production acceptance",
+  "google": {
+    "ownerApproved": "Restricted setup only; additional EEA agreement awaiting answer",
+    "projectId": "miloroute-app",
+    "projectName": "Miloroute",
+    "existingBillingAccountLinked": true,
+    "monthlyAlert": {
+      "saved": true,
+      "amount": 5,
+      "currency": "EUR",
+      "period": "calendar-month",
+      "projects": [
+        "miloroute-app"
+      ],
+      "services": "all",
+      "actualSpendThresholdPercent": [
+        50,
+        90,
+        100
+      ],
+      "billingAdminsAndUsers": true,
+      "projectOwners": true,
+      "spendCap": false
+    },
+    "eeaTermsAccepted": false,
+    "requiredApisEnabled": false,
+    "browserKeyCreated": false,
+    "realVenueComponentAccepted": false
+  },
+  "tomtom": {
+    "correctAccountAuthenticated": true,
+    "accountPlanShown": "Freemium",
+    "existingKeyBillingType": "Evaluation",
+    "existingKeyStoredPrivately": true,
+    "classicRoutingProductListed": true,
+    "routingQpsShown": 5,
+    "keyExpiryShown": "N/A",
+    "routingEnabled": false,
+    "open": [
+      "Applicable plan and commercial scope",
+      "Shared caching and saved geometry retention",
+      "Applicable copyright/logo requirements",
+      "Actual in-app route acceptance"
+    ]
+  },
+  "tollguru": {
+    "ownerApproved": "Terms and free setup, no paid subscription",
+    "termsAccepted": true,
+    "profileCompleted": true,
+    "trialFormPrepared": true,
+    "trialOffer": "14 days, no card required",
+    "trialStarted": false,
+    "requiredPhoneField": "Awaiting owner entry",
+    "apiKeyObtained": false,
+    "paidSubscriptionPurchased": false
+  },
+  "nuitee": {
+    "ownerApproved": "Free account and terms through Google",
+    "googleBasicProfileEmailConsentCompleted": true,
+    "authenticatedDashboardVerified": false,
+    "passwordCreatedOrChanged": false,
+    "walletFunded": false,
+    "reservationMade": false,
+    "observedFailure": "Returns to registration or sign-in; Firebase popup-closed error and browser storage I/O errors recorded privately; cause not established"
+  },
+  "overpass": {
+    "ownerDecision": "Prepare integration only",
+    "integrationImplemented": true,
+    "subscriptionPurchased": false,
+    "commercialSourceActivated": false
+  },
+  "chargeprice": {
+    "commercialAccessAccepted": false
+  },
+  "productionReady": false,
+  "fullProductReady": false
+}
