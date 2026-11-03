@@ -79,14 +79,19 @@ on service restart. Do not use an API-only insertion as durable deployment, and
 do not alter other sites, run privileged containers, mount the host root, change
 SSH host keys or use an unrestricted root experiment runner to bypass access.
 
-`Caddyfile` in this directory is the complete single-host addition. An
-administrator must:
+`caddy-route.json` is the authoritative single-host route. The accompanying
+`Caddyfile` describes its primary handlers, but a plain Caddyfile append does not
+preserve the owned subroute's error handler. An administrator must use the normal
+reviewed JSON/API persistence workflow, including `--resume` or an authoritative
+JSON config, without changing other sites. This requires normal proxy change
+authority; the application does not alter the root service. The operator must:
 
 1. Take a mode-0600 backup and record the SHA-256 of the current root-owned file.
 2. Verify no existing `miloroute.spawnkit.ai` site or active conflicting route.
-3. Build a candidate by appending only this site, retaining every existing byte.
-4. Validate the **whole candidate** with `caddy validate --config CANDIDATE
-   --adapter caddyfile`.
+3. Build a candidate containing the exact reviewed JSON route, retaining all
+   other site configuration. Do not silently drop its `subroute.errors` field.
+4. Validate the **whole candidate** with `caddy validate --config CANDIDATE` and
+   verify the service's persistent config source is the reviewed one.
 5. Under the normal shared-proxy deployment lock, compare the current SHA-256
    with the recorded value immediately before an atomic file replacement. Abort
    if another deployment has changed it. Preserve owner, group and mode.
@@ -130,6 +135,33 @@ retry. It verifies the full route afterward without logging other sites' config.
 Each HTTP request is bounded to three seconds and 512 KiB of metadata. The
 reviewed route uses Caddy 2.6's `skip_log` handler to suppress exact-address access
 logs even though the shared HTTPS server logs other hosts.
+
+Access-log suppression alone is insufficient: Caddy's server error logger also
+includes request URIs. The owned subroute therefore consumes handler errors with
+static, non-cacheable JSON responses before they reach that logger. It preserves
+the original status. One exact exception corrects Caddy 2.6's nested body-limit
+error: only status 502 with a message ending in `: HTTP 413: http: request body
+too large` maps to 413. An unrelated connection failure stays 502. No URI,
+header, provider message or error placeholder is rendered in the response.
+
+Route upgrades are deliberate operator actions, not reconciliation. Keep the
+same owned ID and version its complete definition by source commit and SHA-256.
+For the initial error-privacy upgrade, the prior digest is
+`f606355b40d57d9cf34dfb5378c466137d5d8c728454a905995f8ce1b483093e` and
+the reviewed replacement is
+`840ff50b7e686bd9834d781bdf288adc0b85d615398776db9b1b3905c606beea`.
+Stop the proxy timer and its oneshot and remove the private enable marker. In
+**one fresh GET of the route array**, retain its ETag and verify its owned object
+equals the exact archived prior object, its ID occurs only once, and the derived
+array index is that object. These checks and `If-Match` must use the same read;
+never validate an old object and subsequently fetch a newer ETag. An approved
+operator may issue one `PATCH /config/apps/http/servers/srv0/routes/INDEX` to
+that derived index with that snapshot's `If-Match` and only the reviewed
+replacement. Using the concrete path also avoids a separate ID lookup. Abort on conflict or
+HTTP 412 without retrying or overwriting other configuration. Verify the complete
+replacement and unchanged other-route/root-file fingerprints before enabling
+the new release's marker and timer. The ordinary reconciler still accepts only
+its exact current route and never upgrades an existing route automatically.
 
 Removing `managed.enabled` disables further insertion. To deliberately remove
 the host, remove that marker and stop/disable the timer **before** an authorized

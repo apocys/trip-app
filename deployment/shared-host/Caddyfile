@@ -1,5 +1,7 @@
-# Append this single host to the shared Caddyfile using an administrator-approved
-# compare-and-swap. Do not replace the shared file or import other sites' snippets.
+# Primary-handler reference only. caddy-route.json is authoritative: it also
+# catches errors inside the owned subroute so request URIs do not reach the
+# shared error logger. A plain Caddyfile append does not preserve that safeguard.
+# Administrator persistence must retain the complete reviewed JSON route.
 miloroute.spawnkit.ai {
   # This host runs Caddy 2.6: the directive was renamed log_skip in 2.8.
   skip_log

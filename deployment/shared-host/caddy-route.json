@@ -158,7 +158,52 @@
             }
           ]
         }
-      ]
+      ],
+      "errors": {
+        "routes": [
+          {
+            "match": [
+              {
+                "expression": "{http.error.status_code} == 502 && {http.error.message}.endsWith(': HTTP 413: http: request body too large')"
+              }
+            ],
+            "handle": [
+              {
+                "handler": "static_response",
+                "status_code": 413,
+                "headers": {
+                  "Cache-Control": [
+                    "no-store"
+                  ],
+                  "Content-Type": [
+                    "application/json; charset=utf-8"
+                  ]
+                },
+                "body": "{\"error\":{\"code\":\"BODY_TOO_LARGE\",\"message\":\"Request is too large.\"}}"
+              }
+            ],
+            "terminal": true
+          },
+          {
+            "handle": [
+              {
+                "handler": "static_response",
+                "status_code": "{http.error.status_code}",
+                "headers": {
+                  "Cache-Control": [
+                    "no-store"
+                  ],
+                  "Content-Type": [
+                    "application/json; charset=utf-8"
+                  ]
+                },
+                "body": "{\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The travel service is temporarily unavailable.\"}}"
+              }
+            ],
+            "terminal": true
+          }
+        ]
+      }
     }
   ],
   "terminal": true

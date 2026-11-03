@@ -28,6 +28,14 @@ test('reviewed route is exact-host, uses the owned id and rejects any body chang
  assert.throws(()=>validateManagedRoute(altered),/reviewed/);
  assert.equal(classifyRoutes([other],route),'absent');assert.equal(classifyRoutes([route,other],route),'present');
 });
+test('owned subroute consumes errors with static no-store responses and preserves unrelated original statuses',()=>{
+ assert.equal(route.errors,undefined,'error handling must remain inside the owned route, not a shared server');
+ const errors=route.handle[0].errors.routes;assert.equal(errors.length,2);
+ assert.equal(errors[0].match[0].expression,"{http.error.status_code} == 502 && {http.error.message}.endsWith(': HTTP 413: http: request body too large')");
+ assert.equal(errors[0].handle[0].status_code,413);assert.equal(errors[1].handle[0].status_code,'{http.error.status_code}');assert.equal(errors[1].match,undefined);
+ for(const branch of errors){const response=branch.handle[0];assert.equal(branch.terminal,true);assert.equal(response.handler,'static_response');assert.deepEqual(response.headers['Cache-Control'],['no-store']);assert.deepEqual(response.headers['Content-Type'],['application/json; charset=utf-8']);assert.equal(response.body.includes('{http.'),false);assert.deepEqual(Object.keys(JSON.parse(response.body).error),['code','message']);}
+ const unsafe=structuredClone(route);unsafe.handle[0].errors.routes[1].handle[0].body='{http.error.message}';assert.throws(()=>validateManagedRoute(unsafe),/reviewed/);
+});
 test('one scoped CAS insertion preserves every pre-existing route and verifies its full identity',async()=>{
  const f=fake(),result=await reconcileProxy({route,enabled:async()=>true,request:f.request});
  assert.equal(result.status,'inserted');assert.equal(result.productionDurable,false);
