@@ -4,6 +4,7 @@ import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
 import {RESTAURANT_ODS_SOURCE} from '../public/restaurant-source.mjs';
 import {RESTAURANT_ODS_ENDPOINT,restaurantOdsUrl,parseRestaurantOds} from './restaurant-ods.mjs';
+import {overpassChAuthentication} from './overpass-ch.mjs';
 
 export const RESTAURANT_ENDPOINT = 'https://overpass-api.de/api/interpreter';
 export const RESTAURANT_SOURCE = Object.freeze({ name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', attribution: '© OpenStreetMap contributors · ODbL' });
@@ -32,10 +33,12 @@ export function restaurantConfiguration(env = process.env) {
   if(!['overpass','ods-france'].includes(format))throw new Error('TRIP_RESTAURANT_FORMAT must be overpass or ods-france.');
   const configured = typeof env.TRIP_RESTAURANT_ENDPOINT === 'string' && Boolean(env.TRIP_RESTAURANT_ENDPOINT.trim());
   if(format==='ods-france'){
+    overpassChAuthentication(env,RESTAURANT_ODS_ENDPOINT,format);
     if(configured)throw new Error('The ODS France preview uses its fixed dataset endpoint; do not configure TRIP_RESTAURANT_ENDPOINT.');
     return {format,endpoint:RESTAURANT_ODS_ENDPOINT,configured:false,mode:'development-ods-france',enabled:!production&&env.TRIP_RESTAURANTS_ENABLED!=='false'};
   }
   const endpoint = serviceUrl(configured ? env.TRIP_RESTAURANT_ENDPOINT.trim() : RESTAURANT_ENDPOINT);
+  overpassChAuthentication(env,endpoint.href,format);
   const publicHosts = ['overpass.kumi.systems', 'overpass.private.coffee', 'overpass.osm.ch', 'overpass.nchc.org.tw', 'overpass.openstreetmap.ru', 'overpass.openstreetmap.fr', 'overpass.osm.jp', 'overpass.osm.rambler.ru', 'overpass.osm.vi-di.fr', 'maps.mail.ru'];
   if (production && configured && (endpoint.hostname === 'overpass-api.de' || endpoint.hostname.endsWith('.overpass-api.de') || publicHosts.some(host=>endpoint.hostname===host||endpoint.hostname.endsWith('.'+host)))) {
     throw new Error('Shared public Overpass servers cannot be configured as a production restaurant backend.');
@@ -140,6 +143,7 @@ function parseBatchPlaces(payload,queries){
 export function createRestaurantProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), timeoutMs = LIMITS.timeoutMs,
   intervalMs = LIMITS.intervalMs, lanes = sharedLane, dailyRequestLimit = LIMITS.dailyRequests, dailyByteLimit = LIMITS.dailyBytes, budget = null } = {}) {
   const config = restaurantConfiguration(env);
+  const authentication=overpassChAuthentication(env,config.endpoint,config.format);
   const production = env.NODE_ENV === 'production';
   const source=config.format==='ods-france'?RESTAURANT_ODS_SOURCE:RESTAURANT_SOURCE;
   const budgetReady = typeof budget?.reserve === 'function';
@@ -152,13 +156,13 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
   const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
-  const queryKey = request => `${config.format}:${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
+  const queryKey = request => `${authentication.scope}:${config.format}:${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
   const listingBase=()=>({candidates:[],dataMode:'reported-places',source,coverage:'limited',truncated:false,fetchedAt:null,osmBaseAt:null,fromCache:false});
   async function readSource(attempt,queries,batched,onDispatch=()=>{}){
     let url=config.endpoint;
     /** @type {RequestInit} */
     let init;
-    const headers={accept:'application/json','user-agent':'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)'};
+    const headers={...authentication.headers,accept:'application/json','user-agent':'Miloroute-Restaurant-Preview/0.1 (+https://github.com/apocys/trip-app)'};
     if(config.format==='ods-france'){
       url=restaurantOdsUrl(queries);init={method:'GET',redirect:'error',signal:attempt.signal,headers};
     }else{

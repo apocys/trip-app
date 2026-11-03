@@ -3,6 +3,7 @@ import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
 import { restaurantConfiguration, RESTAURANT_SOURCE } from './restaurants.mjs';
 import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
+import {overpassChAuthentication} from './overpass-ch.mjs';
 
 const LIMITS = Object.freeze({ radiusMeters: 15000, timeoutMs: 7000, intervalMs: 2000, responseBytes: 131072, dailyRequests: 20, cacheMs: 900000 });
 const sharedLane = { active: false, lastStart: -Infinity, day: '', requests: 0, cache: new Map(), pending: new Map() };
@@ -82,6 +83,7 @@ function groups(payload) {
 export function createMotorwayAreasProvider({ env = process.env, fetchImpl = globalThis.fetch, now = () => Date.now(), lanes = sharedLane, budget = null } = {}) {
   // This adapter speaks Overpass QL. The optional France meal catalogue has no motorway-area protocol.
   const config = restaurantConfiguration({...env,TRIP_RESTAURANT_FORMAT:'overpass'});
+  const authentication=overpassChAuthentication(env,config.endpoint,'overpass');
   const production = env.NODE_ENV === 'production', optedIn = env.TRIP_MOTORWAY_AREAS_ENABLED === 'true';
   const budgetReady = typeof budget?.reserve === 'function';
   const enabled = config.enabled && (!production || optedIn && budgetReady);
@@ -92,7 +94,7 @@ export function createMotorwayAreasProvider({ env = process.env, fetchImpl = glo
   async function query(input, options = {}) {
     checkRequest(options); const request = validateMotorwayAreasQuery(input), empty = base();
     if (!enabled) return { ...empty, status: 'disabled' };
-    const key = `${config.endpoint}:${request.coordinates.join(',')}`, clock = now(), cached = lanes.cache.get(key);
+    const key = `${authentication.scope}:${config.endpoint}:${request.coordinates.join(',')}`, clock = now(), cached = lanes.cache.get(key);
     if (cached && clock >= Date.parse(cached.fetchedAt) && clock < Date.parse(cached.expiresAt)) return structuredClone({ ...cached, fromCache: true });
     if (cached) lanes.cache.delete(key);
     const busy = { ...empty, status: 'busy', retryAfterMs: Math.max(100, LIMITS.intervalMs - (clock - lanes.lastStart)) };
@@ -111,7 +113,7 @@ export function createMotorwayAreasProvider({ env = process.env, fetchImpl = glo
           const text = `[out:json][timeout:5];nwr["highway"~"^(services|rest_area)$"]["name"](around:15000,${lat},${lon})->.areas;.areas out body center 20;.areas out count;nwr(around.areas:500)["amenity"~"^(restaurant|fast_food|cafe)$"]["name"]->.food;.food out body center 120;.food out count;`;
           lanes.lastStart = now(); attempt.check();
           const response = await attempt.wait(fetchImpl(config.endpoint, { method: 'POST', redirect: 'error', signal: attempt.signal,
-            headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Motorway-Preview/0.1 (+https://github.com/apocys/trip-app)' }, body: new URLSearchParams({ data: text }).toString() }));
+            headers: { ...authentication.headers, accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'Miloroute-Motorway-Preview/0.1 (+https://github.com/apocys/trip-app)' }, body: new URLSearchParams({ data: text }).toString() }));
           return groups(await attempt.readJson(response, LIMITS.responseBytes));
         });
         lifetime.check(); const food = parsed.food.map(row => place(row, request, false)).filter(Boolean);

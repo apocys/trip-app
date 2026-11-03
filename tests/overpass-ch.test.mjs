@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {createRestaurantProvider,restaurantConfiguration} from '../server/restaurants.mjs';
+import {createMotorwayAreasProvider} from '../server/motorway-areas.mjs';
+import {createProviderBudget,initializeProviderBudget} from '../server/provider-budget.mjs';
+
+const ENDPOINT='https://api.overpass.ch/v1/interpreter',KEY='TEST_ONLY_private_overpass_key_12345',START=Date.parse('2026-11-03T12:00:00Z');
+const production={NODE_ENV:'production',TRIP_RESTAURANT_ENDPOINT:ENDPOINT,TRIP_OVERPASS_CH_KEY:KEY,TRIP_RESTAURANTS_ENABLED:'true',TRIP_RESTAURANT_SOURCE_APPROVED:'true',TRIP_MOTORWAY_AREAS_ENABLED:'true'};
+const request={coordinates:[2.35,48.85],radiusMeters:1000},motorway={...request,radiusMeters:15000};
+const count=rows=>({type:'count',id:0,tags:{nodes:String(rows.length),ways:'0',relations:'0',total:String(rows.length)}});
+const node=(id,coordinates,tags={amenity:'restaurant',name:'TEST ONLY Restaurant'})=>({type:'node',id,lon:coordinates[0],lat:coordinates[1],tags});
+function response(init){const query=new URLSearchParams(init.body).get('data');if(query.includes('->.areas')){const area=node(101,request.coordinates,{highway:'services',name:'TEST ONLY Aire'}),food=node(102,request.coordinates);return Response.json({elements:[area,count([area]),food,count([food])]});}const samples=[...query.matchAll(/around:\d+,([^,]+),([^)]+)/g)],rows=samples.flatMap((sample,index)=>{const value=node(index+1,[Number(sample[2]),Number(sample[1])]);return query.includes('out count')?[value,count([value])]:[value];});return Response.json({elements:rows,osm3s:{timestamp_osm_base:'2026-11-03T11:59:00Z'}});}
+const permit=()=>({reserve:async()=>true});
+
+test('Overpass.ch key is accepted only for the fixed header-authenticated Overpass endpoint',()=>{
+ const config=restaurantConfiguration(production);assert.equal(config.enabled,true);assert.equal(config.endpoint,ENDPOINT);assert.doesNotMatch(JSON.stringify(config),new RegExp(KEY));
+ for(const changes of [{TRIP_OVERPASS_CH_KEY:undefined},{TRIP_OVERPASS_CH_KEY:''},{TRIP_OVERPASS_CH_KEY:'bad\nheader'},{TRIP_RESTAURANT_ENDPOINT:'https://other.example/v1/interpreter'},{TRIP_RESTAURANT_ENDPOINT:'https://api.overpass.ch.evil.example/v1/interpreter'},{TRIP_RESTAURANT_ENDPOINT:'https://api.overpass.ch:444/v1/interpreter'},{TRIP_RESTAURANT_ENDPOINT:'https://api.overpass.ch/v1/KEY/interpreter'},{TRIP_RESTAURANT_ENDPOINT:'https://api.overpass.ch/v1/interpreter/'},{TRIP_RESTAURANT_ENDPOINT:ENDPOINT+'?key='+KEY},{TRIP_RESTAURANT_ENDPOINT:'https://user:password@api.overpass.ch/v1/interpreter'},{TRIP_RESTAURANT_ENDPOINT:'http://api.overpass.ch/v1/interpreter'},{TRIP_RESTAURANT_FORMAT:'ods-france',TRIP_RESTAURANT_ENDPOINT:undefined}])assert.throws(()=>restaurantConfiguration({...production,...changes}),error=>!String(error.message).includes(KEY));
+ assert.throws(()=>restaurantConfiguration({TRIP_OVERPASS_CH_KEY:KEY}),'a key must never be sent to the default public reference host');
+});
+
+test('the account key does not enable either source without existing production approvals and budget',async()=>{
+ for(const changes of [{TRIP_RESTAURANTS_ENABLED:'false'},{TRIP_RESTAURANT_SOURCE_APPROVED:'false'}]){const env={...production,...changes},never=async()=>assert.fail('disabled source must not dispatch');assert.equal((await createRestaurantProvider({env,lanes:{},budget:permit(),fetchImpl:never}).query(request)).status,'disabled');assert.equal((await createMotorwayAreasProvider({env,lanes:{},budget:permit(),fetchImpl:never}).query(motorway)).status,'disabled');}
+ assert.equal((await createRestaurantProvider({env:production,lanes:{},fetchImpl:async()=>assert.fail('no budget')}).query(request)).status,'disabled');
+ assert.equal((await createMotorwayAreasProvider({env:{...production,TRIP_MOTORWAY_AREAS_ENABLED:'false'},lanes:{},budget:permit(),fetchImpl:async()=>assert.fail('no motorway opt-in')}).query(motorway)).status,'disabled');
+});
+
+test('restaurant and aire searches send the private header only to the fixed source without changing source facts',async()=>{
+ for(const [create,input]of [[createRestaurantProvider,request],[createMotorwayAreasProvider,motorway]]){let calls=0;const source=create({env:production,lanes:{},budget:permit(),now:()=>START,fetchImpl:async(url,init)=>{calls++;assert.equal(url,ENDPOINT);assert.equal(init.method,'POST');assert.equal(init.redirect,'error');assert.equal(init.headers['X-API-Key'],KEY);assert.ok(init.signal);assert.equal(new URL(url).search,'');return response(init);}}),result=await source.query(input);assert.equal(result.status,'ready');assert.equal(calls,1);assert.equal(result.candidates[0].rating,null);assert.equal(result.candidates[0].openingStatus,'unknown');assert.equal(result.candidates[0].dietarySuitability,'unknown');assert.equal(result.candidates[0].entranceVerified,false);assert.doesNotMatch(JSON.stringify([result,source.capabilities()]),new RegExp(KEY));}
+});
+
+test('eighteen meal areas retain one physical attempt and share the durable restaurant cap with aires',async t=>{
+ const directory=await mkdtemp(path.join(tmpdir(),'miloroute-overpass-ch-'));await mkdir(path.join(directory,'state'),{mode:0o700});const filename=path.join(directory,'state/budget.json');assert.equal(await initializeProviderBudget(filename,{fairness:true}),true);let clock=START,calls=0;const env={...production,TRIP_PROVIDER_BUDGET_FILE:filename,TRIP_RESTAURANTS_DAILY_LIMIT:'999',TRIP_RESTAURANTS_MONTHLY_LIMIT:'1000'},budget=createProviderBudget({env,now:()=>clock});t.after(async()=>{await budget.close();await rm(directory,{recursive:true,force:true});});const lanes={},fetchImpl=async(url,init)=>{calls++;assert.equal(url,ENDPOINT);assert.equal(init.headers['X-API-Key'],KEY);return response(init);};
+ const source=createRestaurantProvider({env,budget,lanes,now:()=>clock,fetchImpl}),areas=Array.from({length:18},(_,index)=>({...request,coordinates:[2.35+index*.00001,48.85]})),result=await source.queryMany(areas,{principal:'TEST ONLY Overpass account'});assert.equal(result.supplierAttempts,1);assert.equal(result.results.length,18);assert.ok(result.results.every(row=>row.status==='ready'));assert.equal(lanes.requests,1);assert.equal(lanes.bytes,131072);assert.equal((await budget.status()).providers.restaurants.dailyLimit,38);assert.equal((await budget.status()).providers.restaurants.dailyUsed,1);
+ const aire=createMotorwayAreasProvider({env,budget,lanes:{},now:()=>clock,fetchImpl});assert.equal((await aire.query(motorway,{principal:'TEST ONLY Overpass account'})).status,'ready');assert.equal((await budget.status()).providers.restaurants.dailyUsed,2);assert.equal(calls,2);clock+=1000;assert.equal((await source.queryMany(areas,{principal:'TEST ONLY Overpass account'})).supplierAttempts,0);assert.equal(calls,2);assert.doesNotMatch(JSON.stringify([...lanes.cache.keys(),...lanes.pending.keys()]),new RegExp(KEY));
+});
+
+test('rotated credentials cannot reuse another account cache or coalesced work',async()=>{
+ for(const [create,input]of [[createRestaurantProvider,request],[createMotorwayAreasProvider,motorway]]){let clock=START,calls=0;const lanes={},fetchImpl=async(_url,init)=>{calls++;assert.ok([KEY,KEY+'2'].includes(init.headers['X-API-Key']));return response(init);};const first=create({env:production,budget:permit(),lanes,now:()=>clock,fetchImpl});assert.equal((await first.query(input)).status,'ready');clock+=2000;const second=create({env:{...production,TRIP_OVERPASS_CH_KEY:KEY+'2'},budget:permit(),lanes,now:()=>clock,fetchImpl});assert.equal((await second.query(input)).fromCache,false);assert.equal(calls,2);assert.doesNotMatch(JSON.stringify([...lanes.cache.keys(),...lanes.pending.keys()]),new RegExp(KEY));}
+ for(const [create,input]of [[createRestaurantProvider,request],[createMotorwayAreasProvider,motorway]]){let started,release,calls=0;const ready=new Promise(resolve=>{started=resolve;}),held=new Promise(resolve=>{release=resolve;}),lanes={},fetchImpl=async(_url,init)=>{calls++;started();await held;return response(init);},first=create({env:production,budget:permit(),lanes,now:()=>START,fetchImpl}),second=create({env:{...production,TRIP_OVERPASS_CH_KEY:KEY+'2'},budget:permit(),lanes,now:()=>START,fetchImpl});const pending=first.query(input);await ready;try{const separate=await second.query(input);assert.equal(separate.status,'busy');assert.equal(calls,1);assert.doesNotMatch(JSON.stringify([...lanes.pending.keys()]),new RegExp(KEY));}finally{release();}assert.equal((await pending).status,'ready');}
+});
+
+test('managed restaurant timeout aborts the original attempt without a replacement request',async()=>{
+ let calls=0,signal;const source=createRestaurantProvider({env:production,budget:permit(),lanes:{},timeoutMs:5,fetchImpl:async(_url,init)=>{calls++;signal=init.signal;assert.equal(init.headers['X-API-Key'],KEY);return new Promise(()=>{});}}),result=await source.query(request);assert.equal(result.status,'unavailable');assert.equal(signal.aborted,true);assert.equal(calls,1);assert.deepEqual(result.candidates,[]);
+});
+
+test('managed authentication preserves redirect rejection, 128KiB failures and bounded cancellation without a retry',async()=>{
+ for(const [create,input]of [[createRestaurantProvider,request],[createMotorwayAreasProvider,motorway]])for(const mode of ['redirect','size','cancel']){let calls=0;const controller=new AbortController(),source=create({env:production,budget:permit(),lanes:{},fetchImpl:async(_url,init)=>{calls++;assert.equal(init.headers['X-API-Key'],KEY);assert.equal(init.redirect,'error');if(mode==='redirect')return new Response(null,{status:302,headers:{location:'https://other.example/interpreter'}});if(mode==='size')return new Response('{}',{headers:{'content-length':'131073'}});controller.abort();throw Error(KEY);}});if(mode==='cancel')await assert.rejects(source.query(input,{signal:controller.signal}),{name:'AbortError'});else{const result=await source.query(input);assert.equal(result.status,'unavailable');assert.deepEqual(result.candidates,[]);assert.doesNotMatch(JSON.stringify(result),new RegExp(KEY));}assert.equal(calls,1);}
+});

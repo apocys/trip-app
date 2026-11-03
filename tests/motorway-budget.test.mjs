@@ -15,10 +15,10 @@ const request={coordinates:[2,48],radiusMeters:15000},caller={principal:'TEST ON
 const empty=()=>({elements:Array.from({length:2},()=>({type:'count',id:0,tags:{nodes:'0',ways:'0',relations:'0',total:'0'}}))});
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-async function fixture(t,daily='2'){
+async function fixture(t,daily='2',initialClock=START){
  const directory=await mkdtemp(path.join(tmpdir(),'miloroute-motorway-budget-')),filename=path.join(directory,'budget.json');
- t.after(()=>rm(directory,{recursive:true,force:true}));assert.equal(await initializeProviderBudget(filename,{fairness:true,now:()=>START}),true);
- const env={...production,TRIP_PROVIDER_BUDGET_FILE:filename,TRIP_RESTAURANTS_DAILY_LIMIT:daily,TRIP_RESTAURANTS_MONTHLY_LIMIT:daily};let clock=START;
+ t.after(()=>rm(directory,{recursive:true,force:true}));assert.equal(await initializeProviderBudget(filename,{fairness:true,now:()=>initialClock}),true);
+ const env={...production,TRIP_PROVIDER_BUDGET_FILE:filename,TRIP_RESTAURANTS_DAILY_LIMIT:daily,TRIP_RESTAURANTS_MONTHLY_LIMIT:daily};let clock=initialClock;
  const now=()=>clock,budget=()=>{const guard=createProviderBudget({env,now});t.after(()=>guard.close());return guard;};
  return {env,filename,now,budget,advance:ms=>{clock+=ms;},source:fetchImpl=>createMotorwayAreasProvider({env,now,budget:budget(),lanes:{},fetchImpl})};
 }
@@ -91,7 +91,8 @@ test('a rejected durable admission cannot dispatch motorway work',async()=>{
 });
 function preflight(env){return new Promise((resolve,reject)=>execFile(process.execPath,['--input-type=module','--eval',"let calls=0;globalThis.fetch=async()=>{calls++;throw Error('TEST ONLY forbidden upstream');};await import('./scripts/provider-preflight.mjs');if(calls)process.exitCode=97;"],{cwd:process.cwd(),env:{PATH:process.env.PATH,NODE_ENV:'production',...env},timeout:10000},(error,stdout,stderr)=>{if(error&&!Number.isInteger(error.code)){reject(error);return;}resolve({code:error?.code??0,body:JSON.parse(stdout),stderr});}));}
 test('configuration-only motorway preflight reports opt-in and fails closed on missing or exhausted admission',async t=>{
- const f=await fixture(t,'1'),disabled=await preflight({});assert.equal(disabled.code,0);assert.equal(disabled.body.motorwayAreas.enabled,false);assert.equal(disabled.body.motorwayAreas.disabledReason,'not-enabled');
+ // The child preflight uses the real clock, so its ledger must use the same UTC period.
+ const f=await fixture(t,'1',Date.now()),disabled=await preflight({});assert.equal(disabled.code,0);assert.equal(disabled.body.motorwayAreas.enabled,false);assert.equal(disabled.body.motorwayAreas.disabledReason,'not-enabled');
  const missing=await preflight(production);assert.equal(missing.code,1);assert.equal(missing.body.upstreamHealth,'not-probed');
  const ready=await preflight(f.env);assert.equal(ready.code,0);assert.equal(ready.body.motorwayAreas.persistentBudgetControlled,true);assert.equal(ready.body.motorwayAreas.productionReady,false);assert.equal(ready.body.budget.providers.restaurants.dailyUsed,0);assert.doesNotMatch(JSON.stringify(ready.body.motorwayAreas),/budget\.json|source\.example/);
  assert.equal(await f.budget().reserve('restaurants',caller),true);assert.equal((await preflight(f.env)).code,1);
