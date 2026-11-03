@@ -57,7 +57,7 @@ body[data-trip-interface=easy][data-choice-review=area][data-view=breaks] .simpl
 }
 
 /* The first decision is the road. Optional questions keep their own small surface. */
-body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel :is(#trip-preferences,#guided-trip-controls,.pin-actions,.location-source,#departure-energy-prompt){display:none}
+body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel :is(#trip-preferences,#guided-trip-controls,.pin-actions,#departure-energy-prompt){display:none}
 body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel #trip-preferences[open]{display:block}
 body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] #trip-flow-navigation{display:none}
 body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel>.panel-heading{display:none!important}
