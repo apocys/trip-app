@@ -164,7 +164,7 @@
           {
             "match": [
               {
-                "expression": "{http.error.status_code} == 502 && {http.error.message}.endsWith(': HTTP 413: http: request body too large')"
+                "expression": "{http.error.status_code} == 413 || ({http.error.status_code} == 502 && {http.error.message}.endsWith(': HTTP 413: http: request body too large'))"
               }
             ],
             "handle": [

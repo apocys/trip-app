@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 
 export const MANAGED_HOST='miloroute.spawnkit.ai';
 export const MANAGED_ID='miloroute-staging-route-v1';
-export const ROUTE_DIGEST='840ff50b7e686bd9834d781bdf288adc0b85d615398776db9b1b3905c606beea';
+export const ROUTE_DIGEST='bb1c12365d5b35977f338a14cd180840a501df536f39d7f7b99c6885e7d9d533';
 const ROUTES='/config/apps/http/servers/srv0/routes';
 const ENABLED_TEXT='miloroute-staging-v1\n';
 

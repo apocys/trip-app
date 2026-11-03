@@ -141,7 +141,8 @@ includes request URIs. The owned subroute therefore consumes handler errors with
 static, non-cacheable JSON responses before they reach that logger. It preserves
 the original status. One exact exception corrects Caddy 2.6's nested body-limit
 error: only status 502 with a message ending in `: HTTP 413: http: request body
-too large` maps to 413. An unrelated connection failure stays 502. No URI,
+too large` maps to 413. Original 413 errors, including oversized chunked bodies,
+also use `BODY_TOO_LARGE`; an unrelated connection failure stays 502. No URI,
 header, provider message or error placeholder is rendered in the response.
 
 Route upgrades are deliberate operator actions, not reconciliation. Keep the
@@ -150,6 +151,8 @@ For the initial error-privacy upgrade, the prior digest is
 `f606355b40d57d9cf34dfb5378c466137d5d8c728454a905995f8ce1b483093e` and
 the reviewed replacement is
 `840ff50b7e686bd9834d781bdf288adc0b85d615398776db9b1b3905c606beea`.
+The follow-up original-413 correction transitions that exact `840ff50b...` object
+to `bb1c12365d5b35977f338a14cd180840a501df536f39d7f7b99c6885e7d9d533`.
 Stop the proxy timer and its oneshot and remove the private enable marker. In
 **one fresh GET of the route array**, retain its ETag and verify its owned object
 equals the exact archived prior object, its ID occurs only once, and the derived
