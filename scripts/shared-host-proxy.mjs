@@ -40,7 +40,7 @@ export function loopbackJson({port,pathname,method='GET',body=undefined,etag=und
  if(![2019,34193].includes(port)||!pathname.startsWith('/'))return Promise.reject(new Error('Invalid local administration request.'));
  return new Promise((resolve,reject)=>{
   const bytes=body===undefined?null:Buffer.from(JSON.stringify(body));
-  const request=requestImpl({hostname:'127.0.0.1',port,path:pathname,method,headers:{...(bytes?{'Content-Type':'application/json','Content-Length':bytes.length}:{}),...(etag?{'If-Match':etag}:{})}},response=>{
+  const request=requestImpl({hostname:'127.0.0.1',port,path:pathname,method,agent:false,headers:{...(bytes?{'Content-Type':'application/json','Content-Length':bytes.length}:{}),...(etag?{'If-Match':etag}:{})}},response=>{
    let total=0;const chunks=[];
    response.on('data',chunk=>{total+=chunk.length;if(total>512*1024){response.destroy(new Error('Local metadata exceeds its bound.'));return;}chunks.push(chunk);});
    response.on('error',reject);

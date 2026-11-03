@@ -78,10 +78,12 @@ test('proxy symlink CLI emits a structured disabled receipt without accessing th
  const result=JSON.parse(execFileSync(process.execPath,[alias,root],{encoding:'utf8'}));assert.equal(result.status,'disabled');assert.equal(result.productionDurable,false);
 });
 test('fixed-loopback HTTP client reads Caddy2.6 ETag trailers and preserves If-Match',async t=>{
- const server=http.createServer((request,response)=>{assert.equal(request.url,'/test');assert.equal(request.headers['if-match'],etag);response.writeHead(200,{'Content-Type':'application/json','Trailer':'ETag'});response.write('{"ok":true}');response.addTrailers({'ETag':etag});response.end();});
+ let connections=0;
+ const server=http.createServer((request,response)=>{assert.equal(request.url,'/test');assert.equal(request.headers['if-match'],etag);assert.equal(request.headers.connection,'close');response.writeHead(200,{'Content-Type':'application/json','Trailer':'ETag'});response.write('{"ok":true}');response.addTrailers({'ETag':etag});response.end();});server.on('connection',()=>connections++);
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});t.after(()=>new Promise(resolve=>server.close(resolve)));
- const requestImpl=(options,callback)=>http.request({...options,port:server.address().port},callback);
+ const requestImpl=(options,callback)=>{assert.equal(options.agent,false);return http.request({...options,port:server.address().port},callback);};
  const result=await loopbackJson({port:2019,pathname:'/test',etag},{requestImpl});assert.equal(result.status,200);assert.equal(result.etag,etag);assert.deepEqual(result.json,{ok:true});
+ await loopbackJson({port:2019,pathname:'/test',etag},{requestImpl});assert.equal(connections,2,'admin requests must not reuse sockets that Caddy closes during reload');
 });
 test('HTTP client rejects alternate ports before contacting them',async()=>{await assert.rejects(()=>loopbackJson({port:2020,pathname:'/'}),/Invalid/);});
 test('HTTP metadata is bounded by deadline and bytes, including a response that never ends',async t=>{
