@@ -1,4 +1,5 @@
 import {pathToFileURL} from 'node:url';
+import {realpath} from 'node:fs/promises';
 
 /** Bounded, metadata-only monitoring. This does not call trip providers. */
 export async function checkDeployment(origin,{fetchImpl=fetch,timeoutMs=3000}={}) {
@@ -12,7 +13,8 @@ export async function checkDeployment(origin,{fetchImpl=fetch,timeoutMs=3000}={}
  return result;
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+const invocation=process.argv[1]?await realpath(process.argv[1]).catch(()=>null):null;
+if(invocation&&import.meta.url===pathToFileURL(invocation).href){
  try{const result=await checkDeployment(process.argv[2]);console.log(JSON.stringify(result));if(!result.ready)process.exitCode=1;}
  catch{console.error('Miloroute monitor configuration is invalid.');process.exitCode=1;}
 }

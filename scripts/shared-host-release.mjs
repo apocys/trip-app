@@ -1,6 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {createReadStream} from 'node:fs';
-import {mkdir,lstat,readdir,readFile,copyFile,writeFile,rename,symlink,readlink,rm} from 'node:fs/promises';
+import {mkdir,lstat,readdir,readFile,copyFile,writeFile,rename,symlink,readlink,rm,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -81,7 +81,8 @@ export async function activateRelease(root,id){
  await replaceLink(root,'current',target);return{id,runtimeSha256:manifest.runtimeSha256,previous:current};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+const invocation=process.argv[1]?await realpath(process.argv[1]).catch(()=>null):null;
+if(invocation&&import.meta.url===pathToFileURL(invocation).href){
  try{
   const [command,...args]=process.argv.slice(2);let result;
   if(command==='stage'&&args.length===3)result=await stageRelease(...args);

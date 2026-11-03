@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,readlink,symlink,rm,stat} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {stageRelease,activateRelease,verifyRelease} from '../scripts/shared-host-release.mjs';
 import {checkDeployment} from '../scripts/shared-host-check.mjs';
 
@@ -62,4 +64,14 @@ test('health monitor rejects non-loopback origins and records transport failure 
  await assert.rejects(()=>checkDeployment('https://public.example'),/loopback/);
  const result=await checkDeployment('http://127.0.0.1:34193',{fetchImpl:async()=>{throw new Error('private upstream URL');}});
  assert.equal(result.liveness,0);assert.equal(result.readiness,0);assert.equal(JSON.stringify(result).includes('private'),false);
+});
+test('release verifier executes through a symlink instead of silently skipping its main entry',async t=>{
+ const{source,root}=await fixture(t),release=await stageRelease(source,root,commit),alias=path.join(root,'release-cli.mjs');
+ await symlink(fileURLToPath(new URL('../scripts/shared-host-release.mjs',import.meta.url)),alias);
+ const result=JSON.parse(execFileSync(process.execPath,[alias,'verify',release.release],{encoding:'utf8'}));assert.equal(result.runtimeSha256,release.runtimeSha256);
+});
+test('health monitor symlink invocation validates arguments and returns failure for a non-loopback origin',async t=>{
+ const{root}=await fixture(t);await mkdir(root);const alias=path.join(root,'check-cli.mjs');
+ await symlink(fileURLToPath(new URL('../scripts/shared-host-check.mjs',import.meta.url)),alias);
+ const result=spawnSync(process.execPath,[alias,'https://not-local.invalid'],{encoding:'utf8'});assert.equal(result.status,1);assert.match(result.stderr,/configuration is invalid/);
 });

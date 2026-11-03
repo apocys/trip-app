@@ -4,6 +4,8 @@ import {readFile,mkdtemp,mkdir,writeFile,chmod,symlink,rm} from 'node:fs/promise
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {validateManagedRoute,classifyRoutes,reconcileProxy,managedEnabled,loopbackJson,MANAGED_HOST} from '../scripts/shared-host-proxy.mjs';
 
 const route=JSON.parse(await readFile(new URL('../deployment/shared-host/caddy-route.json',import.meta.url),'utf8'));
@@ -69,6 +71,11 @@ test('managed enable flag defaults off, requires owned0600 regular file and exac
  assert.equal(await managedEnabled(root),false);const filename=path.join(root,'shared/managed.enabled');await writeFile(filename,'miloroute-staging-v1\n',{mode:0o600});assert.equal(await managedEnabled(root),true);
  await chmod(filename,0o644);await assert.rejects(()=>managedEnabled(root),/private/);await chmod(filename,0o600);await writeFile(filename,'true');assert.equal(await managedEnabled(root),false);
  await rm(filename);await symlink('/etc/hosts',filename);await assert.rejects(()=>managedEnabled(root),/private/);
+});
+test('proxy symlink CLI emits a structured disabled receipt without accessing the admin API',async t=>{
+ const root=await mkdtemp(path.join(os.tmpdir(),'miloroute-proxy-cli-'));t.after(()=>rm(root,{recursive:true,force:true}));await mkdir(path.join(root,'shared'));
+ const alias=path.join(root,'proxy-cli.mjs');await symlink(fileURLToPath(new URL('../scripts/shared-host-proxy.mjs',import.meta.url)),alias);
+ const result=JSON.parse(execFileSync(process.execPath,[alias,root],{encoding:'utf8'}));assert.equal(result.status,'disabled');assert.equal(result.productionDurable,false);
 });
 test('fixed-loopback HTTP client reads Caddy2.6 ETag trailers and preserves If-Match',async t=>{
  const server=http.createServer((request,response)=>{assert.equal(request.url,'/test');assert.equal(request.headers['if-match'],etag);response.writeHead(200,{'Content-Type':'application/json','Trailer':'ETag'});response.write('{"ok":true}');response.addTrailers({'ETag':etag});response.end();});

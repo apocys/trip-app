@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {createHash} from 'node:crypto';
-import {readFile,lstat} from 'node:fs/promises';
+import {readFile,lstat,realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {isDeepStrictEqual} from 'node:util';
 import {pathToFileURL} from 'node:url';
@@ -87,7 +87,8 @@ export async function reconcileProxy({route,enabled,request=loopbackJson}){
  return{status:isDeepStrictEqual(remaining,before.json)?'inserted':'inserted-concurrent-change',productionDurable:false};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+const invocation=process.argv[1]?await realpath(process.argv[1]).catch(()=>null):null;
+if(invocation&&import.meta.url===pathToFileURL(invocation).href){
  try{
   if(process.argv.length!==3||!path.isAbsolute(process.argv[2]))throw new Error('An absolute app root is required.');
   const route=JSON.parse(await readFile(new URL('../deployment/shared-host/caddy-route.json',import.meta.url),'utf8'));
