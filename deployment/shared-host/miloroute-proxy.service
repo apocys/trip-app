@@ -1,0 +1,18 @@
+[Unit]
+Description=Restore only the approved Miloroute staging host route
+After=miloroute.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/miloroute/current
+ExecStart=/opt/node-v22/bin/node scripts/shared-host-proxy.mjs %h/miloroute
+TimeoutStartSec=30
+UMask=0077
+NoNewPrivileges=true
+MemoryMax=96M
+TasksMax=16
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=miloroute-proxy
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=4

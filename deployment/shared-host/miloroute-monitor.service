@@ -1,0 +1,17 @@
+[Unit]
+Description=Check Miloroute liveness and deployment readiness
+After=miloroute.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/miloroute/current
+ExecStart=/opt/node-v22/bin/node scripts/shared-host-check.mjs http://127.0.0.1:34193
+UMask=0077
+NoNewPrivileges=true
+MemoryMax=96M
+TasksMax=16
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=miloroute-monitor
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=4

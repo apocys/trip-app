@@ -1,0 +1,165 @@
+{
+  "@id": "miloroute-staging-route-v1",
+  "match": [
+    {
+      "host": [
+        "miloroute.spawnkit.ai"
+      ]
+    }
+  ],
+  "handle": [
+    {
+      "handler": "subroute",
+      "routes": [
+        {
+          "handle": [
+            {
+              "handler": "vars",
+              "skip_log": true
+            },
+            {
+              "handler": "headers",
+              "response": {
+                "deferred": true,
+                "delete": [
+                  "Server"
+                ],
+                "set": {
+                  "Permissions-Policy": [
+                    "geolocation=(self), camera=(), microphone=()"
+                  ],
+                  "Referrer-Policy": [
+                    "strict-origin-when-cross-origin"
+                  ],
+                  "Strict-Transport-Security": [
+                    "max-age=31536000"
+                  ],
+                  "X-Content-Type-Options": [
+                    "nosniff"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "request_body",
+              "max_size": 65536
+            }
+          ],
+          "match": [
+            {
+              "expression": "{http.request.orig_uri}.matches('^/api/itinerary-comparison([?].*)?$')"
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "request_body",
+              "max_size": 262144
+            }
+          ],
+          "match": [
+            {
+              "expression": "{http.request.orig_uri}.matches('^/api/itinerary-search([?].*)?$')"
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "request_body",
+              "max_size": 65536
+            }
+          ],
+          "match": [
+            {
+              "expression": "{http.request.orig_uri}.matches('^/api/planning-reviews/(register|prepare)([?].*)?$')"
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "request_body",
+              "max_size": 16384
+            }
+          ],
+          "match": [
+            {
+              "expression": "!{http.request.orig_uri}.matches('^/api/(itinerary-(comparison|search)|planning-reviews/(register|prepare))([?].*)?$')"
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "encodings": {
+                "gzip": {},
+                "zstd": {}
+              },
+              "handler": "encode",
+              "prefer": [
+                "zstd",
+                "gzip"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "static_response",
+              "status_code": 404
+            }
+          ],
+          "match": [
+            {
+              "path": [
+                "/.git*",
+                "/*/.git*",
+                "/.env*",
+                "/*/.env*",
+                "/.ssh*",
+                "/*/.ssh*",
+                "/deployment/*",
+                "/server/*",
+                "/scripts/*",
+                "/release.json"
+              ]
+            }
+          ]
+        },
+        {
+          "handle": [
+            {
+              "handler": "reverse_proxy",
+              "headers": {
+                "request": {
+                  "set": {
+                    "X-Miloroute-Client-Ip": [
+                      "{http.request.remote.host}"
+                    ]
+                  }
+                }
+              },
+              "transport": {
+                "protocol": "http",
+                "response_header_timeout": 35000000000
+              },
+              "upstreams": [
+                {
+                  "dial": "127.0.0.1:34193"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal": true
+}

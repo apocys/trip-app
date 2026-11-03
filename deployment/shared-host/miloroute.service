@@ -1,0 +1,30 @@
+[Unit]
+Description=Miloroute trip planning
+After=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/miloroute/current
+EnvironmentFile=%h/miloroute/shared/production.env
+Environment=NODE_OPTIONS=--max-old-space-size=192
+ExecStart=/opt/node-v22/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=true
+MemoryHigh=256M
+MemoryMax=384M
+TasksMax=64
+LimitNOFILE=4096
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=miloroute
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=20
+
+[Install]
+WantedBy=default.target

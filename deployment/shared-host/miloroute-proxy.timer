@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover the approved Miloroute staging host after proxy reloads
+
+[Timer]
+OnBootSec=20s
+OnUnitActiveSec=30s
+RandomizedDelaySec=5s
+AccuracySec=1s
+Unit=miloroute-proxy.service
+
+[Install]
+WantedBy=timers.target

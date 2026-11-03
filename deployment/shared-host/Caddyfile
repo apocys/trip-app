@@ -1,0 +1,39 @@
+# Append this single host to the shared Caddyfile using an administrator-approved
+# compare-and-swap. Do not replace the shared file or import other sites' snippets.
+miloroute.spawnkit.ai {
+  # This host runs Caddy 2.6: the directive was renamed log_skip in 2.8.
+  skip_log
+  encode zstd gzip
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+    -Server
+  }
+  @private path /.git* /*/.git* /.env* /*/.env* /.ssh* /*/.ssh* /deployment/* /server/* /scripts/* /release.json
+  respond @private 404
+  @itinerary expression `{http.request.orig_uri}.matches('^/api/itinerary-comparison([?].*)?$')`
+  @search expression `{http.request.orig_uri}.matches('^/api/itinerary-search([?].*)?$')`
+  @reviews expression `{http.request.orig_uri}.matches('^/api/planning-reviews/(register|prepare)([?].*)?$')`
+  @standard expression `!{http.request.orig_uri}.matches('^/api/(itinerary-(comparison|search)|planning-reviews/(register|prepare))([?].*)?$')`
+  request_body @itinerary {
+    max_size 65536
+  }
+  request_body @search {
+    max_size 262144
+  }
+  request_body @reviews {
+    max_size 65536
+  }
+  request_body @standard {
+    max_size 16384
+  }
+  reverse_proxy 127.0.0.1:34193 {
+    header_up X-Miloroute-Client-IP {remote_host}
+    transport http {
+      response_header_timeout 35s
+    }
+  }
+  # Do not add access logging: request URLs can contain precise locations.
+}
