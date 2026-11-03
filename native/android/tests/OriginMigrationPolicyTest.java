@@ -15,6 +15,9 @@ public final class OriginMigrationPolicyTest {
         String other="https://holding-phillips-nut-beverage.trycloudflare.com";
         check(OriginMigrationPolicy.pendingSources(new String[]{old,other},target,key->key.equals(OriginMigrationPolicy.reviewKey(old,target)))[0].equals(other));
         check(!OriginMigrationPolicy.mayAcknowledge(1));check(OriginMigrationPolicy.mayAcknowledge(0));
+        check(OriginMigrationPolicy.internalDocument("data:text/html;charset=utf-8;base64,",true));
+        check(!OriginMigrationPolicy.internalDocument("data:text/html;charset=utf-8;base64,",false));
+        for(String value:new String[]{"data:text/html,evil","data:text/html;charset=utf-8;base64,ZXZpbA==","https://evil.test","about:blank",null})check(!OriginMigrationPolicy.internalDocument(value,true));
         System.out.println("OriginMigrationPolicy: "+checks+" checks passed");
     }
 }

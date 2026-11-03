@@ -25,6 +25,7 @@ final class OriginMigrationPolicy {
         ArrayList<String> pending=new ArrayList<>();for(String source:sources)if(!reviewed.test(reviewKey(source,target)))pending.add(source);return pending.toArray(new String[0]);
     }
     static int maximum(String key){for(int i=0;i<KEYS.length;i++)if(KEYS[i].equals(key))return LIMITS[i];return -1;}
+    static boolean internalDocument(String url,boolean mainFrame){return mainFrame&&"data:text/html;charset=utf-8;base64,".equals(url);}
     static String assetPath(String value,String target) {
         try {
             URI uri=new URI(value),origin=new URI(target);String path=uri.getRawPath(),prefix="/__miloroute_recovery__/";

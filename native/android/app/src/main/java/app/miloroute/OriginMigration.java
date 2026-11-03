@@ -107,13 +107,16 @@ final class OriginMigration {
             private boolean delivered;
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
+                // WebView uses this exact internal empty data request to commit loadDataWithBaseURL.
+                // Let its native document loader proceed; no HTTP request or arbitrary data URL is allowed.
+                if(OriginMigrationPolicy.internalDocument(request.getUrl().toString(),request.isForMainFrame()))return null;
                 String path=schema?OriginMigrationPolicy.assetPath(request.getUrl().toString(),target):null;
                 if(path!=null)try{return new WebResourceResponse("text/javascript","UTF-8",activity.getAssets().open(path));}catch(Exception ignored){}
                 return new WebResourceResponse("text/plain","UTF-8",403,"Blocked",java.util.Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(new byte[0]));
             }
             @Override public void onPageFinished(WebView view,String url){
                 if(delivered||!active(operation))return;delivered=true;
-                js(operation,"({origin:location.origin,capability:typeof window.MilorouteNative})",value->{
+                js(operation,"({origin:window.origin,capability:typeof window.MilorouteNative})",value->{
                     if(!origin.equals(value.optString("origin"))||!"undefined".equals(value.optString("capability"))){fail(operation);return;}
                     if(schema)awaitSchema(operation,android.os.SystemClock.elapsedRealtime()+8000,ready);else ready.run();
                 });
@@ -146,7 +149,7 @@ final class OriginMigration {
     }
     private void snapshot(int operation,String origin,JsonResult complete) {
         JSONArray keys=new JSONArray(java.util.Arrays.asList(OriginMigrationPolicy.KEYS));
-        js(operation,"(()=>{const keys="+keys+",values={};for(const key of keys)values[key]=localStorage.getItem(key);window.__milorouteRecoveryValues=values;return {origin:location.origin,lengths:Object.fromEntries(keys.map(key=>[key,values[key]===null?-1:values[key].length]))}})()",metadata->{
+        js(operation,"(()=>{const keys="+keys+",values={};for(const key of keys)values[key]=localStorage.getItem(key);window.__milorouteRecoveryValues=values;return {origin:window.origin,lengths:Object.fromEntries(keys.map(key=>[key,values[key]===null?-1:values[key].length]))}})()",metadata->{
             if(!origin.equals(metadata.getString("origin")))throw new IllegalStateException();JSONObject lengths=metadata.getJSONObject("lengths"),values=new JSONObject();
             for(String key:OriginMigrationPolicy.KEYS){int length=lengths.getInt(key);if(length< -1||length>OriginMigrationPolicy.maximum(key))throw new IllegalStateException();if(length>0)total+=length;}
             if(total>MAX_TOTAL)throw new IllegalStateException();readKey(operation,lengths,values,0,complete);
