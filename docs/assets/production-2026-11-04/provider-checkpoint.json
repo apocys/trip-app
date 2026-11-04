@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-04",
+  "sourceRevision": "fd5fe8156c6c3c1a98740377a275f53830542591",
+  "status": "free-account-registered-production-incomplete",
+  "productionReady": false,
+  "fullProductReady": false,
+  "ownerSteering": {
+    "tollguruTrialStatus": "on-hold",
+    "macUnlockedOnly": true,
+    "phoneReadinessConfirmedThisRun": false
+  },
+  "tollguru": {
+    "status": "on-hold-by-explicit-owner-request",
+    "trialStarted": false,
+    "keyObtained": false,
+    "formReopenedOrEdited": false,
+    "providerRequests": 0,
+    "paidPlanSelected": false
+  },
+  "nuitee": {
+    "status": "authenticated-free-account-sandbox-only",
+    "freeGoogleRegistrationCompleted": true,
+    "approvedRegistrationTermsAccepted": true,
+    "authenticatedDashboardVerified": true,
+    "normalReloadRetainedAuthenticatedDashboard": true,
+    "hotelsApiPathOnly": true,
+    "prelaunchConsumerSearchAndExternalHandoffDisclosed": true,
+    "apiReservationsDisclosedAsNotPlanned": true,
+    "sandboxKeyObservedAndStoredPrivately": true,
+    "privateCredentialFileAndParentModesVerified": true,
+    "sandboxProvesProductionPrices": false,
+    "productionKeyTabInspected": true,
+    "productionKeyStatus": "payment-method-gated-and-not-obtained",
+    "productionRevealRequiresEmailVerification": true,
+    "productionKeyObtained": false,
+    "supplierSearchOnlyPermissionApproved": false,
+    "paymentMethodAdded": false,
+    "walletFunded": false,
+    "paidPlanSelected": false,
+    "reservationOrPayment": false,
+    "hotelRateOrDetailProviderRequests": 0,
+    "appSupplierConfigurationChanged": false,
+    "liveHotelRatesAccepted": false,
+    "passwordEnteredOrChanged": false
+  },
+  "phone": {
+    "queried": false,
+    "inputActions": 0,
+    "installationOrReset": false,
+    "nativeAcceptanceRemainsOpen": true
+  },
+  "executableSourceChanged": false,
+  "hostingConfigurationChanged": false,
+  "laneAcceptance": {
+    "permanentHosting": false,
+    "realProviderAccountsComplete": false,
+    "productionMealsAndMotorwayAreas": false,
+    "freshReleaseAndOrdinaryPhoneComplete": false
+  },
+  "publicationStatus": "sanitized-status-counts-booleans-no-credential-values-or-hashes-private-paths-account-captures-or-personal-data"
+}

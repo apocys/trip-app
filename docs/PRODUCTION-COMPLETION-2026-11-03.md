@@ -1,5 +1,7 @@
 # Production completion — 3 November 2026
 
+**4 November supersession:** [Current provider checkpoint](PROVIDER-CHECKPOINT-2026-11-04.md) records successful free Nuitée registration/sandbox access, with production payment/verification and search-only rights still blocked. **TollGuru is explicitly on hold; only the Mac unlock was reported and no phone work occurred.** The dated 3 November history below is preserved, including its then-unresolved login and phone next steps; those are not current instructions. Production and all four delivery lanes remain incomplete.
+
 The requested scope remains all four items: permanent hosting, real provider accounts, production meals and motorway areas, and a fresh release plus ordinary Z Fold acceptance. Engineering and account activation are separate. **Production is not accepted.**
 
 ## Current checkpoint
