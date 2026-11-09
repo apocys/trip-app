@@ -29,7 +29,8 @@ try{
   await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   await context.addInitScript(({accuracy,coords})=>{const state={gps:0,permissions:0};/** @type {any} */(window).__gpsHistoryQA=state;Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition(success){state.gps++;success({coords:{longitude:coords[0],latitude:coords[1],accuracy}});},watchPosition(){state.gps++;},clearWatch(){}}});Object.defineProperty(navigator,'permissions',{configurable:true,value:{query(){state.permissions++;return Promise.resolve({state:'prompt'});}}});},{accuracy:Number(accuracy),coords});
   await page.goto(base);if(language==='fr')await page.click('#language-switch');await showTripCustomization(page,{origin:{label:'Corrected address'},destination});
-  await page.click('#use-location');await page.waitForFunction(()=>document.querySelector('#location-origin')?.['value']);
+  // Customize already supplied an address. Finish GPS/reverse lookup before another input cancels it.
+  await page.click('#use-location');await page.waitForFunction(()=>document.querySelector('#use-location')?.getAttribute('aria-busy')==='false'&&document.querySelector('.route-map__gps'));
   assert.deepEqual(await page.evaluate(()=>/** @type {any} */(window).__gpsHistoryQA),{gps:1,permissions:0});
   await page.fill('#location-destination','Lyon');await page.click('[data-lookup-point="destination"]');await page.locator('#destination-matches .location-match').click();
   await page.click('.plan-submit');if(await page.locator('body').getAttribute('data-trip-interface')==='easy')await showTripStage(page,'choose');await page.locator('[data-road-id]').waitFor();assert.deepEqual(calls.routes.at(-1).origin.coordinates,coords);assert.deepEqual(Object.keys(calls.routes.at(-1).origin).sort(),['coordinates','label']);
