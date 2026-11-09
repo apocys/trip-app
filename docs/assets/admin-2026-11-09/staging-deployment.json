@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "sourceCommit": "37a5cf3f672f3eb60e86ef0b261e5fd6c34f7809",
+  "runtimeSha256": "5eff23aa417985f03f6d4229259f135dd766b482d10643154d2d22a937698c78",
+  "runtimeFiles": 282,
+  "releaseSchema": 2,
+  "acceptedGateVerified": true,
+  "bothReleaseSchemasVerified": true,
+  "hashedBootstrapVerified": true,
+  "backupCopiesMatch": true,
+  "envChangedOnlyThreeAdminFields": true,
+  "baseProviderValuesPreserved": true,
+  "activated": true,
+  "serviceStarted": true,
+  "ledgerBytesPreserved": true,
+  "baseFlagsUnchanged": true,
+  "initialOwnerSettingsUnchanged": true,
+  "authBootstrapUnchanged": true,
+  "providerRequestsMade": 0,
+  "providerConfigurationFormWrites": false,
+  "proxyOrRootChanges": false,
+  "legacyRollbackAttempted": false,
+  "productionReady": false,
+  "fullProductReady": false,
+  "http": {
+    "publicHealth": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": null
+    },
+    "readiness": {
+      "status": 503,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "adminPage": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "text/html; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": "noindex, nofollow"
+    },
+    "adminModule": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "text/javascript; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": "noindex, nofollow"
+    },
+    "adminStyles": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "text/css; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": "noindex, nofollow"
+    },
+    "unauthAdminStatus": {
+      "status": 401,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "unauthAdminSession": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": null
+    },
+    "privateEnv": {
+      "status": 404,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "privateAdmin": {
+      "status": 404,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "publicProviders": {
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "application/json; charset=utf-8",
+      "referrerPolicy": "strict-origin-when-cross-origin",
+      "robots": null
+    }
+  },
+  "service": {
+    "NRestarts": "0",
+    "MemoryCurrent": "21442560",
+    "TasksCurrent": "11",
+    "MemoryHigh": "268435456",
+    "MemoryMax": "402653184",
+    "TasksMax": "64",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "completedAt": "2026-11-09T20:30:34.779239+00:00",
+  "lastPhase": "read-only-host-acceptance-passed",
+  "scope": "Controlled staging artifact deployment only. Interactive owner-login acceptance is recorded separately. No supplier or phone certification.",
+  "ownerPlaintextAccessedOrTransferredByDeployer": false,
+  "providerAccountOrPhoneChanges": false
+}

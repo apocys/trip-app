@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "checkedAt": "2026-11-09T20:33:23.912Z",
+  "url": "https://miloroute.spawnkit.ai/admin",
+  "scope": "Actual hosted owner login and read-only dashboard/form inspection through the browser UI. Local synthetic tests cover config mutations; this hosted check makes none.",
+  "ownerLoginVerified": true,
+  "realKpisVisible": true,
+  "providerCardsVisible": 9,
+  "apiKeyFields": 6,
+  "allKeyFieldsEmpty": true,
+  "exactKeyNameObserved": "TRIP_TOMTOM_KEY",
+  "requestedActivationAndPrerequisitesVisible": true,
+  "usageLimitsAndSetupLinkVisible": true,
+  "saveAndApplyVisible": true,
+  "noPendingChangesObserved": true,
+  "referrerMeta": "no-referrer",
+  "configurationFormWrites": 0,
+  "providerRequestsInitiatedByActions": 0,
+  "phoneActions": 0,
+  "rawHostedScreenshotsPublished": false,
+  "productionReady": false
+}

@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-11-09T19:04:25.436Z",
+  "scope": "TEST ONLY local ordinary admin runtime and synthetic credentials/counters; no real provider, production, physical phone or deployment acceptance.",
+  "visualOnly": false,
+  "checks": [
+    {
+      "name": "Private login and denied access",
+      "result": "pass",
+      "evidence": "Status is unavailable without a session; a wrong password produces bounded human feedback and clears the input."
+    },
+    {
+      "name": "Genuine status, unknown metrics and responsive cards",
+      "result": "pass",
+      "evidence": "Actual local runtime/controller supplies nine providers and truthful incomplete production state. FR320/390 and ENdesktop display without horizontal overflow; saved keys are not displayed."
+    },
+    {
+      "name": "Untrusted labels render as inert text",
+      "result": "pass",
+      "evidence": "A controlled status-response injection is displayed literally; no HTML element or script is created. This is a separate UI safety fixture."
+    },
+    {
+      "name": "Optional managed keys, held credentials and revoked intent",
+      "result": "pass",
+      "evidence": "Controlled DTO fixtures keep a working operator-managed source distinct from an optional or held Overpass.ch key, avoid repeat-Apply advice and let revoked saved intent be withdrawn without claiming activation."
+    },
+    {
+      "name": "Write-only key replacement and save versus apply",
+      "result": "pass",
+      "evidence": "A synthetic key is saved privately and removed from fields; no response/DOM echoes it, the provider stays disabled and Apply becomes available."
+    },
+    {
+      "name": "Explicit coherent runtime apply with spent counters preserved",
+      "result": "pass",
+      "evidence": "Apply reconstructs the ordinary local services, retains the authenticated session, marks the saved revision active and preserves both private ledgers byte-for-byte."
+    },
+    {
+      "name": "Network error preserves an honest saved state",
+      "result": "pass",
+      "evidence": "An interrupted save displays a bounded error; a refresh shows the server’s actual configuration rather than optimistic activation."
+    },
+    {
+      "name": "Keyboard hotel configuration stays distinct from activation",
+      "result": "pass",
+      "evidence": "An explicit sandbox choice and app limits save using the keyboard; no hotel supplier is enabled or queried."
+    },
+    {
+      "name": "An existing consumer worker cannot cache admin pages or data",
+      "result": "pass",
+      "evidence": "After verifying the admin page registers no worker itself, the test deliberately installs the real consumer worker. The controlled admin page still reaches the network and no admin asset/API response enters its cache."
+    },
+    {
+      "name": "Session resumption, retryable logout and no browser persistence",
+      "result": "pass",
+      "evidence": "Reload resumes only via the HttpOnly cookie; inputs remain empty. Failed network logout is explicitly unconfirmed and retains a retry action; confirmed retry removes authority. Browser storage and Cache Storage contain no admin credential/session data."
+    }
+  ],
+  "screenshots": [
+    "admin-overview-fr-320.png",
+    "admin-overview-fr-390.png",
+    "admin-overview-en-1440.png",
+    "admin-large-layout-en1440.png",
+    "admin-provider-fr390.png",
+    "admin-applied-fr390.png"
+  ],
+  "sourceHashes": {
+    "public/admin.html": "be0ba6065ed1c6294cebfd0e56ec205bb28f24916e7c9fc3c3e38dae717e99e2",
+    "public/admin.mjs": "299991ed11ba5108a8a3e848a6b13be018f4c68b3a729c710ee3689455e6d885",
+    "public/admin.css": "ad6332b82c83148d8600d6eadba4433680d446c22ecf3ff853520d88928aa2df",
+    "server/admin-control.mjs": "874e3dc86c4d230eb4f347d04d125111d62b6ba6cdb712e8b89ca9e3766d0d1c",
+    "server/app.mjs": "5b41ad3272c156c8377198baa8ca0e0c4b31979c834d7c27a123e1f836cd6e4e",
+    "server/index.mjs": "455a062c3f1ad7f5aaac2bd3deacdd4c6d94beb0b705b5e5533a034bcbfd88cd",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "scripts/admin-browser-check.mjs": "7dd2d72e491be3de47cd252db625d61018509cc1538c5dc37bfa5e6ddd3385c7"
+  },
+  "verifiedSourceHashes": {
+    "public/admin.html": "be0ba6065ed1c6294cebfd0e56ec205bb28f24916e7c9fc3c3e38dae717e99e2",
+    "public/admin.mjs": "299991ed11ba5108a8a3e848a6b13be018f4c68b3a729c710ee3689455e6d885",
+    "public/admin.css": "ad6332b82c83148d8600d6eadba4433680d446c22ecf3ff853520d88928aa2df",
+    "server/admin-control.mjs": "874e3dc86c4d230eb4f347d04d125111d62b6ba6cdb712e8b89ca9e3766d0d1c",
+    "server/app.mjs": "5b41ad3272c156c8377198baa8ca0e0c4b31979c834d7c27a123e1f836cd6e4e",
+    "server/index.mjs": "455a062c3f1ad7f5aaac2bd3deacdd4c6d94beb0b705b5e5533a034bcbfd88cd",
+    "public/sw.js": "6029ee340bcb8f7df35cb6018e9c9e1d921b83184b59dcce7e95cc00f8ba1011",
+    "public/app.js": "a542b3a19687e60ad87c84b26905d6639ae65309f050e073ebf6a27b1c530510",
+    "scripts/admin-browser-check.mjs": "7dd2d72e491be3de47cd252db625d61018509cc1538c5dc37bfa5e6ddd3385c7"
+  },
+  "errors": [],
+  "external": [],
+  "providerRequests": 0,
+  "productionReady": false
+}
