@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,readlink,symlink,rm,stat} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,readlink,symlink,rm,stat,rename} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,7 +13,7 @@ async function fixture(t){
  const temp=await mkdtemp(path.join(os.tmpdir(),'miloroute-host-'));t.after(()=>rm(temp,{recursive:true,force:true}));
  const source=path.join(temp,'source'),root=path.join(temp,'app');await mkdir(source);
  for(const folder of ['public','shared','server','scripts','deployment/shared-host'])await mkdir(path.join(source,folder),{recursive:true});
- for(const [name,content]of Object.entries({'package.json':'{}','public/index.html':'first','shared/example.mjs':'export const x=1;','server/index.mjs':'','scripts/init-provider-budget.mjs':'','scripts/init-google-venue-admissions.mjs':'','scripts/provider-preflight.mjs':'','scripts/shared-host-check.mjs':'','scripts/shared-host-release.mjs':'','scripts/shared-host-proxy.mjs':'','deployment/shared-host/caddy-route.json':'{}'}))await writeFile(path.join(source,name),content);
+ for(const [name,content]of Object.entries({'package.json':'{}','public/index.html':'first','shared/example.mjs':'export const x=1;','server/index.mjs':'','scripts/init-provider-budget.mjs':'','scripts/init-google-venue-admissions.mjs':'','scripts/provider-preflight.mjs':'','scripts/shared-host-check.mjs':'','scripts/shared-host-release.mjs':'','scripts/shared-host-proxy.mjs':'','scripts/admin-setup.mjs':'','deployment/shared-host/caddy-route.json':'{}'}))await writeFile(path.join(source,name),content);
  await writeFile(path.join(source,'.env'),'DO_NOT_PACKAGE');return{source,root};
 }
 const commit='a'.repeat(40);
@@ -35,6 +36,23 @@ test('activate and rollback preserve private ledgers and provider mappings byte 
  await activateRelease(root,first.id);
  assert.equal(await readFile(budget,'utf8'),'{"usage":12}');assert.equal(await readFile(mapping,'utf8'),'{"exact":"venue"}');
  assert.equal(await readlink(path.join(root,'current')),`releases/${first.id}`);
+});
+test('new owner-panel release can activate over and roll back to a six-script legacy release',async t=>{
+ const{source,root}=await fixture(t),staged=await stageRelease(source,root,commit);
+ const legacy=JSON.parse(await readFile(path.join(staged.release,'release.json'),'utf8'));
+ await rm(path.join(staged.release,'scripts/admin-setup.mjs'));delete legacy.files['scripts/admin-setup.mjs'];legacy.schema=1;
+ legacy.runtimeSha256=createHash('sha256').update(JSON.stringify(legacy.files)).digest('hex');
+ const legacyId=`${commit.slice(0,12)}-${legacy.runtimeSha256.slice(0,16)}`,legacyDir=path.join(root,'releases',legacyId);
+ await writeFile(path.join(staged.release,'release.json'),JSON.stringify(legacy));await rename(staged.release,legacyDir);
+ assert.equal((await verifyRelease(legacyDir)).runtimeSha256,legacy.runtimeSha256);
+ await activateRelease(root,legacyId);const current=await stageRelease(source,root,'b'.repeat(40));
+ assert.equal(current.schema,2);assert.ok(current.files['scripts/admin-setup.mjs']);
+ await activateRelease(root,current.id);assert.equal(await readlink(path.join(root,'previous')),`releases/${legacyId}`);
+ await assert.rejects(()=>activateRelease(root,legacyId),/Legacy runtime ignores owner settings/);
+ assert.equal(await readlink(path.join(root,'current')),`releases/${current.id}`);
+ await activateRelease(root,legacyId,{allowLegacyBaseConfigRollback:true});assert.equal(await readlink(path.join(root,'current')),`releases/${legacyId}`);
+ const bad=JSON.parse(await readFile(path.join(current.release,'release.json'),'utf8'));bad.schema=3;
+ await writeFile(path.join(current.release,'release.json'),JSON.stringify(bad));await assert.rejects(()=>verifyRelease(current.release));
 });
 test('symlinked and hidden runtime inputs, unsafe links and tampered release files are rejected',async t=>{
  const{source,root}=await fixture(t);await symlink(path.join(source,'.env'),path.join(source,'public/leak'));

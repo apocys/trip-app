@@ -65,7 +65,8 @@ async function loadPlaces(routeId) {
   return Array.isArray(places) ? places.filter(place => !place.routeIds || place.routeIds.includes(routeId)) : [];
 }
 
-export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = createChargingProvider(), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}),httpDeadlineMs=28000,planningDeadlineMs=90000 } = {}) {
+export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider = createFuelProvider(), placesProvider = loadPlaces, geographyProvider = /** @type {{geocode:(value:any,options?:any)=>Promise<any>, route:(value:any,options?:any)=>Promise<any>, reverse?:(value:any,options?:any)=>Promise<any>, capabilities?:()=>any}|null} */ (null), chargingProvider = /** @type {ReturnType<typeof createChargingProvider>|null} */ (null), env = process.env, now = () => Date.now(), apiLimit = env.NODE_ENV === 'production' ? 60 : 240, liveServices = /** @type {ReturnType<typeof createLiveTripServices>|null} */ (null),vehicleCatalog=createEvVehicleCatalog({env,now}),httpDeadlineMs=28000,planningDeadlineMs=90000,adminControl=/** @type {any} */(null),onAdminApply=/** @type {((settings:any)=>Promise<void>)|undefined} */(undefined) } = {}) {
+  chargingProvider ??= createChargingProvider({dynamicEnabled:env.TRIP_DYNAMIC_CHARGING_ENABLED!=='false'});
   liveServices ??= createLiveTripServices({env,now,vehicleCatalog});
   const motorwayAreas = createMotorwayAreasProvider({env,now,budget:liveServices.budget});
   geographyProvider ??= createGeographyProvider({env,now,budget:liveServices.budget});
@@ -76,12 +77,14 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
   const googleVenues=createGoogleVenues({env,now,publicDir});
   const production = env.NODE_ENV === 'production';
   const imageOrigins=approvedHotelImageOrigins(env);
-  const publicBudget=async()=>{const state=await liveServices.budget.status(),fairness=state.fairness?.required!==true||state.fairness.ready===true;return {enabled:state.enabled&&fairness,reason:state.reason,providers:Object.fromEntries(Object.entries(state.providers??{}).map(([name,value])=>[name,{enabled:value.enabled&&fairness}]))};};
+  const budgetProjection=state=>{const fairness=state.fairness?.required!==true||state.fairness.ready===true;return {enabled:state.enabled&&fairness,reason:state.reason,providers:Object.fromEntries(Object.entries(state.providers??{}).map(([name,value])=>[name,{enabled:value.enabled&&fairness}]))};};
+  const publicBudget=async()=>budgetProjection(await liveServices.budget.status());
+  const metrics={startedAt:now(),apiRequests:0,serverErrors:0,totalResponseMs:0};
   // Both public introspection routes share the actual ledger-read capacity.
   let readinessPending=false;
-  const readiness = async() => {
+  const readiness = async(budgetOverride=/** @type {any} */(null)) => {
     const capabilities = geographyProvider.capabilities?.() ?? { geocoding: 'unknown', reverseGeocoding: 'unknown', routing: 'unknown' };
-    const budget=await publicBudget();
+    const budget=budgetOverride??await publicBudget();
     const gates = { configuredRouting: capabilities.routing === 'configured', routingBudget: capabilities.routingProvider!=='tomtom'||budget.providers.routing?.enabled===true, addressUsage: capabilities.geocoding === 'enabled' && (!production || env.TRIP_IGN_USAGE_APPROVED === 'true'), visualRights: env.TRIP_VISUAL_RIGHTS_APPROVED === 'true', privacyReview: env.TRIP_PRIVACY_APPROVED === 'true' };
     return { status: Object.values(gates).every(Boolean) ? 'ready' : 'not-ready', deploymentScope: 'road-planner-with-external-navigation', gates, capabilities, productionReady: false, fullProductReady: false, remaining: ['hotel-inventory-and-booking', 'toll-and-energy-cost-provider', 'whole-trip-stop-energy-optimizer', 'external-navigation-device-validation', 'native-device-release-validation'], upstreamHealth: 'not-probed' };
   };
@@ -122,6 +125,37 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
         return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
       }
       const url = new URL(req.url, 'http://127.0.0.1');
+      if(url.pathname==='/api/admin'||url.pathname.startsWith('/api/admin/')){
+        if(!adminControl)return fail(res,404,'NOT_FOUND','This endpoint is not available.');
+        const handled=await adminControl.handle(req,res,{
+          readBody:(limit=BODY_LIMIT)=>body(req,limit,options),
+          json:(status,value)=>json(res,status,value),
+          fail:(status,code,message)=>fail(res,status,code,message),
+          snapshot:async()=>{
+            const budget=await liveServices.budget.status();
+            const googleAdmissions=await googleVenues.adminStatus(options);
+            checkRequest(options);
+            return {readiness:await readiness(budgetProjection(budget)),budget,googleAdmissions,
+              capabilities:{...liveServices.capabilities(),motorwayAreas:motorwayAreas.capabilities(),googleVenues:googleVenues.capabilities(),routing:geographyProvider.capabilities?.()},
+              metrics:{uptimeSeconds:Math.max(0,Math.floor((now()-metrics.startedAt)/1000)),apiRequests:metrics.apiRequests,serverErrors:metrics.serverErrors,meanResponseMs:metrics.apiRequests?Math.round(metrics.totalResponseMs/metrics.apiRequests*100)/100:null}};
+          },onApply:onAdminApply
+        });
+        if(!handled)return fail(res,404,'NOT_FOUND','This endpoint is not available.');
+        return;
+      }
+      const adminAssets=new Map([['/admin','admin.html'],['/admin/','admin.html'],['/admin.html','admin.html'],['/admin.mjs','admin.mjs'],['/admin.css','admin.css']]);
+      if(adminAssets.has(rawPath)){
+        if(!adminControl||url.search)return fail(res,404,'NOT_FOUND','This page is not available.');
+        if(!['GET','HEAD'].includes(req.method))return fail(res,405,'METHOD_NOT_ALLOWED','Use GET for this page.');
+        const filename=adminAssets.get(rawPath),root=await realpath(publicDir),resolved=await realpath(path.join(root,filename));
+        if(!resolved.startsWith(root+path.sep))return fail(res,403,'PATH_NOT_ALLOWED','This path is not available.');
+        const file=await readFile(resolved);checkRequest(options);
+        res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Robots-Tag','noindex, nofollow');
+        res.writeHead(200,{'Content-Type':MIME[path.extname(filename)],'Cache-Control':'no-store','Content-Length':file.length});res.end(req.method==='HEAD'?undefined:file);return;
+      }
+      if(url.pathname.startsWith('/api/')&&!['/api/health','/api/providers','/api/readiness'].includes(url.pathname)){
+        const started=performance.now();res.once('finish',()=>{metrics.apiRequests++;metrics.totalResponseMs+=Math.max(0,performance.now()-started);if(res.statusCode>=500)metrics.serverErrors++;});
+      }
       if (url.pathname.startsWith('/api/') && url.pathname!=='/api/health') {
         const origin = req.headers.origin;
         if (req.headers['sec-fetch-site'] === 'cross-site' || (origin && origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`)) return fail(res, 403, 'ORIGIN_NOT_ALLOWED', 'This origin cannot use the API.');
@@ -358,6 +392,8 @@ export function createApp({ publicDir = path.join(ROOT, 'public'), fuelProvider 
       try { resolved = await realpath(candidate); }
       catch { return fail(res, 404, 'NOT_FOUND', 'This page is not available.'); }
       if (!resolved.startsWith(`${root}${path.sep}`) || !(await stat(resolved)).isFile()) return fail(res, 403, 'PATH_NOT_ALLOWED', 'This path is not available.');
+      // Encoded, case-insensitive and symlink aliases cannot bypass the admin route.
+      if(['admin.html','admin.mjs','admin.css'].includes(path.basename(resolved).toLowerCase()))return fail(res,404,'NOT_FOUND','This page is not available.');
       const mime = MIME[path.extname(resolved)];
       if (!mime) return fail(res, 404, 'NOT_FOUND', 'This file is not available.');
       const file = await readFile(resolved);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Administration · Miloroute</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#admin-main" data-copy="skip">Aller au contenu</a>
+  <header class="admin-header">
+    <a class="wordmark" href="/" aria-label="Miloroute"><img src="/assets/mark.svg" width="36" height="36" alt=""><span>miloroute<span class="brand-dot">.</span></span></a>
+    <div class="header-actions"><span class="owner-label" data-copy="owner">Administration</span><button id="admin-language" type="button" aria-label="Switch to English">EN</button><button id="admin-logout" type="button" hidden data-copy="logout">Déconnexion</button></div>
+  </header>
+  <main id="admin-main">
+    <p id="admin-loading" class="initial-state" role="status" data-copy="checking">Vérification de l’accès…</p>
+    <section id="admin-login" class="login-card" hidden aria-labelledby="login-title">
+      <span class="section-icon" data-icon="lock"></span>
+      <h1 id="login-title" data-copy="loginTitle">Votre espace de pilotage</h1>
+      <p class="muted" data-copy="loginIntro">Gérez les services et leurs clés dans cet espace privé.</p>
+      <form id="admin-login-form">
+        <label for="admin-password" data-copy="password">Mot de passe administrateur</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+        <button class="primary" type="submit" data-copy="login">Se connecter</button>
+      </form>
+      <p id="admin-login-status" class="notice" role="status" hidden></p>
+      <p class="small muted" data-copy="bootstrap">L’accès est créé séparément par l’exploitant du serveur.</p>
+    </section>
+    <section id="admin-dashboard" hidden aria-labelledby="dashboard-title">
+      <div class="dashboard-heading"><div><p class="eyebrow" data-copy="overview">VUE D’ENSEMBLE</p><h1 id="dashboard-title" data-copy="title">Les services de votre app</h1><p class="muted" data-copy="intro">Les clés restent privées. Vous choisissez ce qui est actif.</p></div><button id="admin-refresh" class="secondary" type="button"><span data-icon="route"></span><span data-copy="refresh">Actualiser</span></button></div>
+      <p id="admin-status" class="notice" role="status" tabindex="-1" hidden></p>
+      <section id="admin-kpis" class="kpi-grid" aria-label="Indicateurs du service"></section>
+      <p class="metrics-note small muted" data-copy="metricsNote">Les compteurs mesurent les admissions de cette app, pas la facture du fournisseur. Les autres consommateurs d’une clé ne sont pas inclus.</p>
+      <section id="admin-apply-panel" class="apply-panel" aria-labelledby="apply-title">
+        <div><h2 id="apply-title" data-copy="applyTitle">Configuration</h2><p id="admin-apply-state"></p><p class="small muted" data-copy="applyHelp">Enregistrer prépare la modification. Appliquer relance les services : les recherches en cours s’arrêtent et les trajets peuvent nécessiter une nouvelle vérification. Les admissions déjà comptées sont conservées.</p></div><button id="admin-apply" class="primary" type="button" data-copy="apply">Appliquer les modifications</button>
+      </section>
+      <section aria-labelledby="providers-title"><div class="section-heading"><h2 id="providers-title" data-copy="providers">Fournisseurs et clés</h2><span id="admin-readiness" class="status-badge"></span></div><p class="muted section-note" data-copy="providerHelp">Une clé enregistrée n’active pas un service. Les prérequis restent vérifiés par le serveur.</p><div id="admin-providers" class="provider-grid"></div></section>
+      <details class="audit-panel"><summary data-copy="audit">Dernières modifications</summary><ol id="admin-audit"></ol></details>
+    </section>
+  </main>
+  <footer class="admin-footer"><a href="/" data-copy="back">Ouvrir Miloroute</a><span data-copy="footer">Configuration privée · aucun appel fournisseur déclenché par ce panneau</span></footer>
+</body>
+</html>

@@ -94,5 +94,5 @@ export function createGoogleVenues({env=process.env,now=Date.now,publicDir=PUBLI
    return {browserKey:saved.browserKey,placeId:saved.mapped.placeId,venue:structuredClone(saved.venue),expiresAt:saved.expiresAt};
   }catch{checkRequest(options);return null;}
  }
- return {capabilities,prepare,consume,close:()=>admissions.close()};
+ return {capabilities,prepare,consume,adminStatus:options=>admissions.preflight(options),close:()=>admissions.close()};
 }

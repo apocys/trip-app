@@ -44,7 +44,7 @@ node scripts/shared-host-release.mjs stage /reviewed/source /private/candidate F
 node scripts/shared-host-release.mjs verify /private/candidate/releases/RELEASE_ID
 ```
 
-The helper includes only `package.json`, `public/`, `shared/`, `server/`, six
+The helper includes only `package.json`, `public/`, `shared/`, `server/`, seven
 operator scripts and the reviewed `deployment/shared-host/caddy-route.json`.
 It rejects hidden files and symlinks. It copies no `.env`,
 credentials, Git metadata, tests, screenshots or node_modules. Transfer that
@@ -200,3 +200,11 @@ Acceptance needs both restart tests: app restart with unchanged ledgers and
 proxy configuration persistence. Do not restart the shared proxy merely to test
 Miloroute while other projects are active; static configuration plus an
 administrator-approved maintenance check can establish that gate.
+
+## Owner administration
+
+The optional `/admin` panel uses a separate private bootstrap under `shared/admin`. Follow [the owner-panel guide](../../docs/ADMIN-PANEL.md) before setting `TRIP_ADMIN_STATE_DIR` and the exact HTTPS `TRIP_ADMIN_ORIGIN` in `shared/production.env`. Credentials and settings stay outside immutable releases; existing admission ledgers are never reinitialized. Apply drains and reconstructs only this app. It does not change shared proxy configuration, supplier rights or account billing.
+
+New owner-panel releases use release manifest schema 2 (seven operator scripts). The new verifier also accepts the exact legacy schema-1 runtime fingerprint so activation and rollback can retain an older release. Use the **new candidate release's** `scripts/shared-host-release.mjs` to verify and activate both sides; the historical six-script verifier cannot validate the new schema. Keep the new verified helper available even if `current` is rolled back.
+
+Artifact verification does not make an old runtime understand new owner settings. The default activator rejects schema-2 to schema-1 rollback before changing either symlink. An operator must first stop the app and reconcile the intended effective flags/keys into the legacy private base environment; only then may `activate-legacy-reviewed PRIVATE_APP_ROOT RELEASE_ID` acknowledge that reviewed configuration boundary. Do not use the override as an automatic failure fallback after owners have saved settings.

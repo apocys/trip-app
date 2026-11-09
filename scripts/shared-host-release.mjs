@@ -5,7 +5,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const roots=['public','shared','server'];
-const operatorScripts=['init-provider-budget.mjs','init-google-venue-admissions.mjs','provider-preflight.mjs','shared-host-check.mjs','shared-host-release.mjs','shared-host-proxy.mjs'];
+const legacyOperatorScripts=['init-provider-budget.mjs','init-google-venue-admissions.mjs','provider-preflight.mjs','shared-host-check.mjs','shared-host-release.mjs','shared-host-proxy.mjs'];
+const operatorScripts=[...legacyOperatorScripts,'admin-setup.mjs'];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function hashFile(filename){const hash=createHash('sha256');for await(const bytes of createReadStream(filename))hash.update(bytes);return hash.digest('hex');}
 async function statOrNull(filename){try{return await lstat(filename);}catch(error){if(error.code==='ENOENT')return null;throw error;}}
@@ -24,18 +25,19 @@ async function filesBelow(root,relative){
  for(const name of names){if(name.startsWith('.'))throw new Error('Hidden release inputs are prohibited.');result.push(...await filesBelow(root,path.join(relative,name)));}
  return result;
 }
-export async function runtimeFiles(source){
+export async function runtimeFiles(source,schema=2){
+ if(![1,2].includes(schema))throw new Error('Unsupported release schema.');
  const result=['package.json'];
  for(const root of roots)result.push(...await filesBelow(source,root));
- for(const script of operatorScripts){const filename=path.join('scripts',script);if(!(await lstat(path.join(source,filename))).isFile())throw new Error('Operator script is not a regular file.');result.push(filename);}
+ for(const script of schema===1?legacyOperatorScripts:operatorScripts){const filename=path.join('scripts',script);if(!(await lstat(path.join(source,filename))).isFile())throw new Error('Operator script is not a regular file.');result.push(filename);}
  result.push('deployment/shared-host/caddy-route.json');
  for(const filename of result){const stats=await lstat(path.join(source,filename));if(!stats.isFile()||stats.isSymbolicLink())throw new Error('Release inputs must be regular files.');if(/^(server|shared)\//.test(filename)&&!filename.endsWith('.mjs')&&!filename.endsWith('.md'))throw new Error('Provider state and configuration are prohibited in runtime source directories.');}
  return result.sort();
 }
-async function manifestFor(source,commit){
+async function manifestFor(source,commit,schema=2){
  if(!/^[a-f0-9]{40}$/.test(commit))throw new Error('A full source commit is required.');
- const files={};for(const filename of await runtimeFiles(source))files[filename]=await hashFile(path.join(source,filename));
- return{schema:1,commit,runtimeSha256:sha(JSON.stringify(files)),files};
+ const files={};for(const filename of await runtimeFiles(source,schema))files[filename]=await hashFile(path.join(source,filename));
+ return{schema,commit,runtimeSha256:sha(JSON.stringify(files)),files};
 }
 async function directories(root){
  await privateDirectory(root);for(const sub of ['releases','shared','shared/state'])await privateDirectory(path.join(root,sub));
@@ -43,8 +45,9 @@ async function directories(root){
 export async function verifyRelease(release){
  const stats=await lstat(release);if(!stats.isDirectory()||stats.isSymbolicLink())throw new Error('Release must be a real directory.');
  const manifest=JSON.parse(await readFile(path.join(release,'release.json'),'utf8'));
- const actual=await manifestFor(release,manifest.commit);
- if(manifest.schema!==1||manifest.runtimeSha256!==actual.runtimeSha256||JSON.stringify(manifest.files)!==JSON.stringify(actual.files))throw new Error('Release fingerprint mismatch.');
+ if(![1,2].includes(manifest.schema))throw new Error('Unsupported release schema.');
+ const actual=await manifestFor(release,manifest.commit,manifest.schema);
+ if(manifest.runtimeSha256!==actual.runtimeSha256||JSON.stringify(manifest.files)!==JSON.stringify(actual.files))throw new Error('Release fingerprint mismatch.');
  return manifest;
 }
 /** Copy only the runtime allowlist. Shared provider state is never copied or reset. */
@@ -73,11 +76,15 @@ async function managedLink(root,name){
 }
 async function replaceLink(root,name,target){const temporary=path.join(root,`.${name}-${randomUUID()}`);try{await symlink(target,temporary);await rename(temporary,path.join(root,name));}finally{await rm(temporary,{force:true});}}
 /** Activation changes release links only. Stop/start and readiness checks remain explicit. */
-export async function activateRelease(root,id){
+export async function activateRelease(root,id,{allowLegacyBaseConfigRollback=false}={}){
  root=path.resolve(root);if(!/^[a-f0-9]{12}-[a-f0-9]{16}$/.test(id))throw new Error('Invalid release identity.');
  await directories(root);const target=`releases/${id}`,manifest=await verifyRelease(path.join(root,target));
  const current=await managedLink(root,'current');await managedLink(root,'previous');
- if(current&&current!==target){await verifyRelease(path.join(root,current));await replaceLink(root,'previous',current);}
+ if(current&&current!==target){
+  const active=await verifyRelease(path.join(root,current));
+  if(active.schema===2&&manifest.schema===1&&!allowLegacyBaseConfigRollback)throw new Error('Legacy runtime ignores owner settings. Reconcile the effective base configuration before an explicitly reviewed legacy rollback.');
+  await replaceLink(root,'previous',current);
+ }
  await replaceLink(root,'current',target);return{id,runtimeSha256:manifest.runtimeSha256,previous:current};
 }
 
@@ -88,7 +95,8 @@ if(invocation&&import.meta.url===pathToFileURL(invocation).href){
   if(command==='stage'&&args.length===3)result=await stageRelease(...args);
   else if(command==='verify'&&args.length===1)result=await verifyRelease(args[0]);
   else if(command==='activate'&&args.length===2)result=await activateRelease(...args);
-  else throw new Error('Usage: stage SOURCE PRIVATE_APP_ROOT FULL_COMMIT | verify RELEASE | activate PRIVATE_APP_ROOT RELEASE_ID');
+  else if(command==='activate-legacy-reviewed'&&args.length===2)result=await activateRelease(args[0],args[1],{allowLegacyBaseConfigRollback:true});
+  else throw new Error('Usage: stage SOURCE PRIVATE_APP_ROOT FULL_COMMIT | verify RELEASE | activate PRIVATE_APP_ROOT RELEASE_ID | activate-legacy-reviewed PRIVATE_APP_ROOT RELEASE_ID');
   console.log(JSON.stringify(result,null,2));
  }catch(error){console.error(error.message);process.exitCode=1;}
 }
