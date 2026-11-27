@@ -192,6 +192,9 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   }
   const originalExpiry=cached=>Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs;
   const fresh=(cached,clock)=>cached&&clock>=cached.at&&clock-cached.at<LIMITS.cacheMs&&Date.parse(cached.data.fetchedAt)<=clock&&originalExpiry(cached)>clock;
+  // Network work hints preserve the admission clock for legacy entries. Local
+  // snapshots also have a fixed dataset expiry tied to the original observation.
+  const singleCacheHit=(cached,clock)=>local?fresh(cached,clock):cached&&clock>=cached.at&&clock-cached.at<LIMITS.cacheMs;
   function batchState(inputs){
     const queries=validateRestaurantBatch(inputs),unique=new Map(queries.map(request=>[queryKey(request),request])),warm=new Map(),cold=[];
     const clock=now();for(const [key,request] of [...unique.entries()].sort(([a],[b])=>a.localeCompare(b))){const cached=lanes.cache.get(key);if(fresh(cached,clock))warm.set(key,cached);else cold.push({key,request});}
@@ -253,7 +256,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     const request=validateRestaurantQuery(input),base={expiresAt:null,nextAdmissionDelayMs:0};
     if(!enabled)return {kind:'disabled',...base};
     const key=queryKey(request),clock=now(),cached=lanes.cache.get(key);
-    if(fresh(cached,clock))return {kind:'cache',expiresAt:new Date(Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs).toISOString(),nextAdmissionDelayMs:0};
+    if(singleCacheHit(cached,clock))return {kind:'cache',expiresAt:new Date(Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs).toISOString(),nextAdmissionDelayMs:0};
     const pending=lanes.pending.get(key);
     if(pending)return {kind:pending.controller.signal.aborted||pending.finished?'busy':'join',expiresAt:null,nextAdmissionDelayMs:pending.controller.signal.aborted||pending.finished?null:0};
     if(lanes.active||lanes.pending.size)return {kind:'busy',expiresAt:null,nextAdmissionDelayMs:null};
@@ -268,7 +271,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     if (!enabled) return { ...base, status: 'disabled' };
     const key = queryKey(request);
     const cached = lanes.cache.get(key);
-    if (fresh(cached,now())) return structuredClone({ ...base, ...cached.data, fromCache: true });
+    if (singleCacheHit(cached,now())) return structuredClone({ ...base, ...cached.data, fromCache: true });
     if (cached) lanes.cache.delete(key);
     if (!lanes.pending.has(key) && (lanes.active || now() - lanes.lastStart < spacing)) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
     return requests.run(key, options, async lifetime => {
