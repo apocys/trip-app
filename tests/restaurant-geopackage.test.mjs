@@ -106,3 +106,21 @@ test('local-only reads can exceed 38 while persisted operator limits and per-tra
   assert.equal((await createMotorwayAreasProvider({...options,lanes:{}}).query({coordinates:query.coordinates,radiusMeters:15000},{principal:'new'})).status,'budget-exhausted');
   assert.equal(fetched,0); await networkBudget.close();
 });
+
+test('individual and batch meal observations expire within the snapshot lifetime', async t => {
+  const path = await fixture(t);
+  const expires = Date.parse('2026-12-04T05:00:00Z');
+  for (const batched of [false, true]) {
+    let clock = expires - 900000;
+    const provider = createRestaurantProvider({env:envFor(path), lanes:{}, now:()=>clock, budget:{reserve:async()=>true}});
+    const read = async area => batched ? (await provider.queryMany([area])).results[0] : provider.query(area);
+    assert.equal((await read(query)).status,'ready');
+    clock = expires - 1;
+    assert.equal((await read(query)).fromCache,true);
+    assert.equal((await read({...query,radiusMeters:2000})).status,'unavailable');
+    clock = expires;
+    assert.notEqual(provider.queryWorkHint(query).kind,'cache');
+    assert.notEqual(provider.queryManyWorkHint([query]).kind,'cache');
+    assert.notEqual((await read(query)).status,'ready');
+  }
+});

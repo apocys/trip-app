@@ -1,5 +1,5 @@
 import {checkRequest, createRequestCoalescer, PlanningLimitError} from './request-lifetime.mjs';
-import {localMealSource, mealSnapshotReady, readMealSnapshot} from './restaurant-geopackage.mjs';
+import {RESTAURANT_OBSERVATION_MS, localMealSource, mealSnapshotReady, readMealSnapshot} from './restaurant-geopackage.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
@@ -9,7 +9,7 @@ import {overpassChAuthentication} from './overpass-ch.mjs';
 
 export const RESTAURANT_ENDPOINT = 'https://overpass-api.de/api/interpreter';
 export const RESTAURANT_SOURCE = Object.freeze({ name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', attribution: '© OpenStreetMap contributors · ODbL' });
-const LIMITS = Object.freeze({ intervalMs: 2000, timeoutMs: 7000, responseBytes: 131072, dailyRequests: 40, dailyBytes: 5000000, cacheEntries: 50, cacheMs: 900000 });
+const LIMITS = Object.freeze({ intervalMs: 2000, timeoutMs: 7000, responseBytes: 131072, dailyRequests: 40, dailyBytes: 5000000, cacheEntries: 50, cacheMs: RESTAURANT_OBSERVATION_MS });
 const sharedLane = { active: false, lastStart: -Infinity, day: '', requests: 0, bytes: 0, cache: new Map(), pending: new Map() };
 const clean = (value, limit = 240) => typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, limit) : '';
 
@@ -229,8 +229,9 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       lanes.active=true;lanes.lastStart=now();let supplierAttempts=0;
       try{
         if(await lifetime.admit('restaurants',production?budget:undefined)!==true)return failed('budget-exhausted');lifetime.check();lanes.requests++;if(!local)lanes.bytes+=LIMITS.responseBytes;
+        const localReadAt=local?now():null;
         const parsed=await lifetime.timeout(timeout,attempt=>readSource(attempt,state.cold.map(row=>row.request),true,()=>{supplierAttempts=1;}));
-        lifetime.check();const fetchedAt=new Date(now()).toISOString(),rows=state.cold.map(({key},index)=>{const result=parsed[index],observed=['ready','no-data'].includes(result.status);return [key,{...listingBase(),...result,fetchedAt:observed?fetchedAt:null,osmBaseAt:observed&&result.osmBaseAt&&Date.parse(result.osmBaseAt)<=Date.parse(fetchedAt)?result.osmBaseAt:null}];});
+        lifetime.check();const fetchedAt=new Date(localReadAt??now()).toISOString(),rows=state.cold.map(({key},index)=>{const result=parsed[index],observed=['ready','no-data'].includes(result.status);return [key,{...listingBase(),...result,fetchedAt:observed?fetchedAt:null,osmBaseAt:observed&&result.osmBaseAt&&Date.parse(result.osmBaseAt)<=Date.parse(fetchedAt)?result.osmBaseAt:null}];});
         const stored=rows.filter(([,data])=>['ready','no-data'].includes(data.status)).map(([key,data])=>[key,structuredClone(data)]);lifetime.check();const at=now();if(at<Date.parse(fetchedAt)||at>=Date.parse(fetchedAt)+LIMITS.cacheMs)throw new Error('restaurant-response-expired');
         // All frames, bytes, observations and lifetime checks pass before any cache entry changes.
         for(const [key,data] of stored){if(!lanes.cache.has(key)&&lanes.cache.size>=LIMITS.cacheEntries)lanes.cache.delete(lanes.cache.keys().next().value);lanes.cache.set(key,{at,data});}
@@ -252,7 +253,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     const request=validateRestaurantQuery(input),base={expiresAt:null,nextAdmissionDelayMs:0};
     if(!enabled)return {kind:'disabled',...base};
     const key=queryKey(request),clock=now(),cached=lanes.cache.get(key);
-    if(cached&&clock-cached.at>=0&&clock-cached.at<LIMITS.cacheMs)return {kind:'cache',expiresAt:new Date(Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs).toISOString(),nextAdmissionDelayMs:0};
+    if(fresh(cached,clock))return {kind:'cache',expiresAt:new Date(Math.min(cached.at,Date.parse(cached.data.fetchedAt))+LIMITS.cacheMs).toISOString(),nextAdmissionDelayMs:0};
     const pending=lanes.pending.get(key);
     if(pending)return {kind:pending.controller.signal.aborted||pending.finished?'busy':'join',expiresAt:null,nextAdmissionDelayMs:pending.controller.signal.aborted||pending.finished?null:0};
     if(lanes.active||lanes.pending.size)return {kind:'busy',expiresAt:null,nextAdmissionDelayMs:null};
@@ -267,7 +268,7 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     if (!enabled) return { ...base, status: 'disabled' };
     const key = queryKey(request);
     const cached = lanes.cache.get(key);
-    if (cached && now() - cached.at >= 0 && now() - cached.at < LIMITS.cacheMs) return structuredClone({ ...base, ...cached.data, fromCache: true });
+    if (fresh(cached,now())) return structuredClone({ ...base, ...cached.data, fromCache: true });
     if (cached) lanes.cache.delete(key);
     if (!lanes.pending.has(key) && (lanes.active || now() - lanes.lastStart < spacing)) return { ...base, status: 'busy', retryAfterMs: Math.max(100, spacing - (now() - lanes.lastStart)) };
     return requests.run(key, options, async lifetime => {
@@ -282,10 +283,12 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
         if (await lifetime.admit('restaurants', production ? budget : undefined) !== true) return { ...base, status: 'budget-exhausted' };
         lifetime.check();
         lanes.requests++; if (!local) lanes.bytes += LIMITS.responseBytes;
+        const localReadAt=local?now():null;
         const result = (await lifetime.timeout(timeout,attempt=>readSource(attempt,[request],false)))[0];
         lifetime.check();
         if(!['ready','no-data'].includes(result.status))return {...base,...result,fetchedAt:null,osmBaseAt:null};
-        const fetchedAt = new Date(now()).toISOString();
+        const fetchedAt = new Date(localReadAt??now()).toISOString();
+        if (localReadAt!==null && (now()<localReadAt || now()-localReadAt>=LIMITS.cacheMs)) return {...base,status:'expired'};
         const data = { ...base, ...result, fetchedAt, osmBaseAt: result.osmBaseAt && Date.parse(result.osmBaseAt) <= Date.parse(fetchedAt) ? result.osmBaseAt : null };
         lifetime.check();
         if (lanes.cache.size >= LIMITS.cacheEntries) lanes.cache.delete(lanes.cache.keys().next().value);

@@ -6,6 +6,7 @@ import {setImmediate as yieldLoop} from 'node:timers/promises';
 const require = createRequire(import.meta.url);
 const DEG = Math.PI / 180;
 const MERCATOR_RADIUS = 6378137;
+export const RESTAURANT_OBSERVATION_MS = 15 * 60 * 1000;
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 // Only this configuration can use a local lookup budget. Neither Overpass
@@ -34,7 +35,7 @@ function openSnapshot(path, now) {
     db.exec('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON;');
     const layer = db.prepare("SELECT last_change FROM gpkg_contents WHERE table_name='sql_statement' AND data_type='features' AND srs_id=3857").get();
     const timestamp = typeof layer?.last_change === 'string' ? Date.parse(layer.last_change) : NaN;
-    if (!Number.isFinite(timestamp) || timestamp > now || now - timestamp >= MAX_AGE) throw Error('restaurant-snapshot-expired');
+    if (!Number.isFinite(timestamp) || timestamp > now || now + RESTAURANT_OBSERVATION_MS > timestamp + MAX_AGE) throw Error('restaurant-snapshot-expired');
     return {db, nearby: db.prepare(NEARBY)};
   } catch (error) {
     db.close();
