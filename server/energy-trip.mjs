@@ -1,3 +1,4 @@
+import {isIgnRouteSource} from '../public/ign-route-source.mjs';
 import {RequestError} from '../shared/planner.mjs';
 import {normalizeEnergyItinerary,optimizeEnergyItinerary} from '../shared/energy-itinerary.mjs';
 import {validateRouteRequest,validCoordinates,ROUTE_SOURCE,TOMTOM_ROUTE_SOURCE} from './geography.mjs';
@@ -207,7 +208,10 @@ export function prepareSourceBoundRoad(input,{now=()=>Date.now(),getRouteEntry=/
     const clock=now();
     if(!Number.isFinite(clock)||typeof getRouteEntry!=='function')fail('Recheck a precise road before estimating energy.');
     const entry=structuredClone(getRouteEntry(input)),result=entry?.result;
-    if(!entry?.request||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=clock||entry.expiresAt>clock+ROAD_TTL||result?.status!=='ready'||result.dataMode!=='provider-reference'||!['reference','configured'].includes(result.providerMode)||!SOURCES.has(result.source?.url)||!fresh(result.fetchedAt,clock))fail('Recheck a current provider road before estimating energy.');
+    const roadSource=result?.routingProvider==='ign'&&result.providerMode==='configured'&&isIgnRouteSource(result.source)
+      ? {name:result.source.name,url:result.source.url,attribution:result.source.attribution}
+      : SOURCES.get(result?.source?.url);
+    if(!entry?.request||!Number.isFinite(entry.expiresAt)||entry.expiresAt<=clock||entry.expiresAt>clock+ROAD_TTL||result?.status!=='ready'||result.dataMode!=='provider-reference'||!['reference','configured'].includes(result.providerMode)||!roadSource||!fresh(result.fetchedAt,clock))fail('Recheck a current provider road before estimating energy.');
     let request;
     try {request=validateRouteRequest(entry.request);}catch {fail('The road must have its original precise request.');}
     if(!points(request).every(point)||!samePoint(result.origin,request.origin)||!samePoint(result.destination,request.destination)||!dense(result.waypoints,0,8)||result.waypoints.length!==(request.waypoints??[]).length||!result.waypoints.every((value,index)=>samePoint(value,request.waypoints[index]))||input.stops.length!==(request.waypoints??[]).length||!input.stops.every((stop,index)=>samePoint(stop.point,request.waypoints[index])))fail('Energy stops must exactly match the road addresses in their original order.');
@@ -222,7 +226,7 @@ export function prepareSourceBoundRoad(input,{now=()=>Date.now(),getRouteEntry=/
       if(!Number.isFinite(responseTime)||entry.expiresAt<=responseTime||!fresh(result.fetchedAt,responseTime))fail('The road expired while estimating energy; recheck the preview.');
       return responseTime;
     };
-    const metadata={roads:selected.map(({route})=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...SOURCES.get(result.source.url)},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference'};
+    const metadata={roads:selected.map(({route})=>({id:route.id,originLabel:request.origin.label,destinationLabel:request.destination.label,stopLabels:input.stops.map(stop=>stop.point.label),distanceMeters:route.distanceMeters,durationSeconds:route.durationSeconds})),routeSource:{...roadSource},roadFetchedAt:result.fetchedAt,roadDataMode:'provider-reference'};
     return {entry,request,selected,checkFresh,metadata};
 }
 

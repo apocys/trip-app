@@ -8,22 +8,20 @@ final class TripSession: ObservableObject {
     let origin: URL?
     @Published var loading = false
     @Published var issue: String?
-    weak var webView: WKWebView?
 
     init() {
         let value = Bundle.main.object(forInfoDictionaryKey: "MilorouteAppOrigin") as? String ?? ""
         let domains = Bundle.main.object(forInfoDictionaryKey: "WKAppBoundDomains") as? [String] ?? []
         origin = NativeURLPolicy.configuredOrigin(value, boundDomains: domains)
         if origin == nil { issue = "Your trip service is not configured" }
+        else { loading = true }
     }
 
     func trusts(_ url: URL?) -> Bool { NativeURLPolicy.trusts(url, origin: origin) }
 
-    func reload() {
-        guard let origin else { return }
-        issue = nil
+    func retry() {
         loading = true
-        webView?.load(URLRequest(url: origin))
+        issue = nil
     }
 }
 
@@ -49,15 +47,20 @@ struct TripWebView: UIViewRepresentable {
         view.allowsBackForwardNavigationGestures = true
         view.scrollView.contentInsetAdjustmentBehavior = .automatic
         view.isOpaque = false
-        session.webView = view
         context.coordinator.webView = view
-        session.reload()
+        if let origin = session.origin { view.load(URLRequest(url: origin)) }
         return view
     }
     func updateUIView(_ uiView: WKWebView, context: Context) {
+        let blocked = session.issue != nil || session.loading
+        if blocked && uiView.isUserInteractionEnabled { uiView.endEditing(true) }
+        uiView.isUserInteractionEnabled = !blocked
+        uiView.isHidden = blocked
         context.coordinator.applyTextSize()
     }
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
+        uiView.navigationDelegate = nil
+        uiView.uiDelegate = nil
         uiView.stopLoading()
         uiView.configuration.userContentController.removeScriptMessageHandler(forName: "miloroute", contentWorld: .page)
         coordinator.stopLocationWatch(code: "cancelled", message: "Driving location cancelled")
@@ -190,6 +193,18 @@ struct TripWebView: UIViewRepresentable {
             decisionHandler(.cancel)
             if navigationAction.navigationType == .linkActivated { openExternal(url) }
         }
+        func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse,
+                     decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+            if navigationResponse.isForMainFrame,
+               let response = navigationResponse.response as? HTTPURLResponse, response.statusCode >= 400 {
+                session.loading = false
+                session.issue = "Cannot reach your trip service"
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
+
         func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                      for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
             if navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url { openExternal(url) }

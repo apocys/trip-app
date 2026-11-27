@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
 import { checkRequest, createRequestCoalescer, PlanningLimitError } from './request-lifetime.mjs';
+import { IGN_ROUTE_SOURCE } from '../public/ign-route-source.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
-import { normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
+import { normalizeIgnGuidance, normalizeOsrmGuidance, normalizeTomtomGuidance } from './guidance.mjs';
 
 // Origins and paths are code-owned. Client input never selects a URL or profile.
 export const GEOCODE_ENDPOINT = 'https://data.geopf.fr/geocodage/search';
 export const REVERSE_ENDPOINT = 'https://data.geopf.fr/geocodage/reverse';
+export const IGN_ROUTE_ENDPOINT = 'https://data.geopf.fr/navigation/itineraire';
 export const TOMTOM_ROUTE_ENDPOINT = 'https://api.tomtom.com/routing/1/calculateRoute/';
 export const TOMTOM_ROUTE_SOURCE = Object.freeze({ name: 'TomTom Routing', url: 'https://www.tomtom.com/legal/copyrights/', attribution: '© TomTom', termsUrl: 'https://docs.tomtom.com/legal/terms-and-conditions' });
 export const ROUTE_ENDPOINT = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
@@ -52,7 +54,8 @@ export function validateReverseQuery(lon, lat) {
 /** Only operator configuration can select this destination; it is never client input. */
 export function routingConfiguration(env = process.env) {
   const provider=env.TRIP_ROUTING_PROVIDER??'osrm';
-  if(!['osrm','tomtom'].includes(provider))throw new Error('TRIP_ROUTING_PROVIDER must be osrm or tomtom.');
+  if (!['osrm', 'tomtom', 'ign'].includes(provider)) throw new Error('TRIP_ROUTING_PROVIDER must be ign, osrm or tomtom.');
+  if (provider === 'ign') return { endpoint: IGN_ROUTE_ENDPOINT, provider, configured: true, mode: 'configured', enabled: true };
   if(provider==='tomtom'){
     const key=typeof env.TRIP_TOMTOM_KEY==='string'?env.TRIP_TOMTOM_KEY.trim():'';
     const validKey=/^[A-Za-z0-9_-]{8,256}$/.test(key);
@@ -96,6 +99,106 @@ export function validateRouteRequest(input) {
     return {origin,destination,waypoints:Array.from(input.waypoints,(value,index)=>point(value,`waypoints.${index}`))};
   }
   return {origin,destination};
+}
+
+function separationMeters(a, b) {
+  const longitude = (a[0] - b[0]) * Math.cos((a[1] + b[1]) * Math.PI / 360);
+  return 111195 * Math.hypot(longitude, a[1] - b[1]);
+}
+
+function ignSnap(value) {
+  if (typeof value !== 'string' || !/^-?\d{1,3}(?:\.\d+)?, *-?\d{1,2}(?:\.\d+)?$/.test(value)) throw new Error('provider-snap');
+  const point = value.split(',').map(Number);
+  if (!validCoordinates(point)) throw new Error('provider-snap');
+  return point;
+}
+
+// Simplify bounded blocks in a local metre projection. Keep the ordered
+// stop and instruction vertices, and bound lateral error through every bend.
+function simplifyIgnShape(points, pinned, toleranceMeters) {
+  const shape = [points[0]];
+  const append = (from, to) => {
+    const start = points[from], end = points[to];
+    const eastScale = Math.cos((start[1] + end[1]) * Math.PI / 360) * 111195;
+    const east = (end[0] - start[0]) * eastScale, north = (end[1] - start[1]) * 111195;
+    const squared = east * east + north * north;
+    let furthest = -1, maximum = toleranceMeters * toleranceMeters;
+    for (let i = from + 1; i < to; i++) {
+      const x = (points[i][0] - start[0]) * eastScale, y = (points[i][1] - start[1]) * 111195;
+      const fraction = squared ? Math.max(0, Math.min(1, (x * east + y * north) / squared)) : 0;
+      const error = (x - fraction * east) ** 2 + (y - fraction * north) ** 2;
+      if (error > maximum) { maximum = error; furthest = i; }
+    }
+    if (furthest === -1) shape.push(end);
+    else { append(from, furthest); append(furthest, to); }
+  };
+  let from = 0;
+  for (let i = 1; i < points.length; i++) {
+    if (i - from === 64 || pinned.has(points[i].join(',')) || i === points.length - 1) {
+      append(from, i);
+      from = i;
+    }
+  }
+  return shape;
+}
+
+function normalizeIgnRoute(payload, requested) {
+  const coordinates = payload?.geometry?.coordinates;
+  const metric = (value, max) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= max;
+  if (payload?.resource !== 'bdtopo-osrm' || payload.crs !== 'EPSG:4326' || payload.profile !== 'car' ||
+      payload.optimization !== 'fastest' || payload.distanceUnit !== 'meter' || payload.timeUnit !== 'second' ||
+      payload.geometry?.type !== 'LineString' || !Array.isArray(coordinates) || coordinates.length < 2 ||
+      coordinates.length > 200000 || !coordinates.every(validCoordinates) || !metric(payload.distance, 50000000) ||
+      !metric(payload.duration, 10000000) || !Array.isArray(payload.portions) || payload.portions.length !== requested.length - 1 ||
+      typeof payload.resourceVersion !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(payload.resourceVersion)) throw new Error('provider-format');
+
+  const start = ignSnap(payload.start);
+  const end = ignSnap(payload.end);
+  const snaps = [start];
+  const legs = payload.portions.map(portion => {
+    if (separationMeters(ignSnap(portion.start), snaps.at(-1)) > 2 ||
+        !metric(portion.distance, 50000000) || !metric(portion.duration, 10000000)) throw new Error('provider-leg-format');
+    snaps.push(ignSnap(portion.end));
+    return { distanceMeters: Math.round(portion.distance), durationSeconds: Math.round(portion.duration) };
+  });
+  const distanceMeters = Math.round(payload.distance), durationSeconds = Math.round(payload.duration);
+  if (separationMeters(start, coordinates[0]) > 2 || separationMeters(end, coordinates.at(-1)) > 2 ||
+      separationMeters(snaps.at(-1), end) > 2 ||
+      Math.abs(legs.reduce((sum, leg) => sum + leg.distanceMeters, 0) - distanceMeters) > legs.length ||
+      Math.abs(legs.reduce((sum, leg) => sum + leg.durationSeconds, 0) - durationSeconds) > legs.length) throw new Error('provider-leg-format');
+  const snappedPoints = snaps.map((point, i) => ({ coordinates: point, distanceMeters: Math.round(separationMeters(point, requested[i])) }));
+  if (snappedPoints.some(point => point.distanceMeters > 1000)) return { status: 'no-route', routes: [] };
+
+  // IGN sends full-resolution shapes. Keep every stop in order. Only thin long
+  // shapes to fit the existing 20,000-point client/storage contract.
+  const pinned = new Set();
+  let nextStop = 1;
+  for (const point of coordinates) {
+    while (nextStop < snaps.length && separationMeters(point, snaps[nextStop]) <= 2) {
+      pinned.add(point.join(','));
+      nextStop++;
+    }
+  }
+  if (nextStop !== snaps.length) throw new Error('provider-shape');
+  let shape = coordinates;
+  if (shape.length > 20000) {
+    for (const leg of payload.portions) {
+      if (!Array.isArray(leg.steps) || leg.steps.length > 2000) continue;
+      for (const step of leg.steps) {
+        const point = step?.geometry?.coordinates?.[0];
+        if (validCoordinates(point)) pinned.add(point.join(','));
+      }
+    }
+    shape = simplifyIgnShape(coordinates, pinned, 3);
+    if (shape.length > 20000) shape = simplifyIgnShape(coordinates, pinned, 10);
+    if (shape.length > 20000) throw new Error('provider-shape');
+  }
+  return {
+    status: 'ready', snappedPoints, source: { ...IGN_ROUTE_SOURCE, attribution: `${IGN_ROUTE_SOURCE.attribution} · ${payload.resourceVersion}` },
+    routes: [{ id: `route-${idFor(JSON.stringify(shape))}`, distanceMeters, durationSeconds, legs,
+      geometry: { type: 'LineString', coordinates: shape }, guidance: normalizeIgnGuidance(payload, shape),
+      tolls: { status: 'unknown', costCents: null }, fuelCostCents: null, chargingCostCents: null }]
+  };
 }
 
 async function boundedJson(fetchImpl, url, timeoutMs, byteLimit, lifetime) {
@@ -181,6 +284,21 @@ export function createGeographyProvider({ env=process.env, budget=/** @type {{re
   async function route(value, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
     checkRequest(options);
     const { origin, destination, waypoints=[] } = validateRouteRequest(value);
+    if (routing.provider === 'ign') {
+      const points = [origin, ...waypoints, destination].map(point => point.coordinates);
+      const url = new URL(IGN_ROUTE_ENDPOINT);
+      url.search = new URLSearchParams({
+        resource: 'bdtopo-osrm', profile: 'car', optimization: 'fastest', start: points[0].join(','),
+        end: points.at(-1).join(','), getSteps: 'true', getBbox: 'false', geometryFormat: 'geojson',
+        distanceUnit: 'meter', timeUnit: 'second', crs: 'EPSG:4326'
+      }).toString();
+      if (waypoints.length) url.searchParams.set('intermediates', points.slice(1, -1).map(point => point.join(',')).join('|'));
+      return lookup('route', url.href, {
+        origin, destination, waypoints, routes: [], source: IGN_ROUTE_SOURCE, traffic: 'unknown',
+        dataMode: 'provider-reference', providerMode: 'configured', routingProvider: 'ign',
+        disclosure: 'Coordinates are sent to IGN Géoplateforme for a driving estimate. Traffic, tolls and arrival time are unconfirmed.'
+      }, url.href, payload => normalizeIgnRoute(payload, points), enabled && routingEnabled, null, options);
+    }
     if(routing.provider==='tomtom')return tomtomRoute(origin,destination,waypoints,options);
     const points=[origin,...waypoints,destination];
     const pair=points.map(point=>point.coordinates.join(',')).join(';');

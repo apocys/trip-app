@@ -1,3 +1,4 @@
+import {isIgnRouteSource} from './ign-route-source.mjs';
 import { normalizeTripStops } from './trip-stops.mjs';
 import { assessDrivingStretches } from './driving-stretches.mjs';
 
@@ -9,6 +10,7 @@ export function tripRoadTimingBasis(snapshot) {
   if(!route||result.status!=='ready'||result.dataMode!=='provider-reference')return 'unknown';
   if(['https://www.tomtom.com/legal/copyrights/','https://www.tomtom.com/copyright'].includes(result.source?.url)&&result.routingProvider==='tomtom'&&result.traffic==='provider-estimate'&&route.traffic?.status==='provider-estimate')return 'departure-now';
   if(['https://routing.openstreetmap.de/about.html','https://project-osrm.org/'].includes(result.source?.url)&&result.traffic==='unknown'&&result.routingProvider!=='tomtom')return 'no-traffic';
+  if(result.routingProvider==='ign'&&result.providerMode==='configured'&&isIgnRouteSource(result.source)&&result.traffic==='unknown')return 'no-traffic';
   return 'unknown';
 }
 

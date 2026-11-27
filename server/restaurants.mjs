@@ -1,8 +1,9 @@
 import {checkRequest, createRequestCoalescer, PlanningLimitError} from './request-lifetime.mjs';
+import {localMealSource, mealSnapshotReady, readMealSnapshot} from './restaurant-geopackage.mjs';
 import { isIP } from 'node:net';
 import { RequestError } from '../shared/planner.mjs';
 import { validCoordinates } from './geography.mjs';
-import {RESTAURANT_ODS_SOURCE} from '../public/restaurant-source.mjs';
+import {RESTAURANT_ODS_SOURCE, RESTAURANT_GEODATAMINE_SOURCE} from '../public/restaurant-source.mjs';
 import {RESTAURANT_ODS_ENDPOINT,restaurantOdsUrl,parseRestaurantOds} from './restaurant-ods.mjs';
 import {overpassChAuthentication} from './overpass-ch.mjs';
 
@@ -30,8 +31,16 @@ function serviceUrl(raw) {
 export function restaurantConfiguration(env = process.env) {
   const production = env.NODE_ENV === 'production';
   const format=env.TRIP_RESTAURANT_FORMAT===undefined||env.TRIP_RESTAURANT_FORMAT===''?'overpass':env.TRIP_RESTAURANT_FORMAT;
-  if(!['overpass','ods-france'].includes(format))throw new Error('TRIP_RESTAURANT_FORMAT must be overpass or ods-france.');
+  if(!['overpass','ods-france','geodatamine-france'].includes(format))throw new Error('TRIP_RESTAURANT_FORMAT must be overpass, ods-france or geodatamine-france.');
   const configured = typeof env.TRIP_RESTAURANT_ENDPOINT === 'string' && Boolean(env.TRIP_RESTAURANT_ENDPOINT.trim());
+  if (format === 'geodatamine-france') {
+    const snapshot = env.TRIP_RESTAURANT_GEOPACKAGE;
+    if (!localMealSource(env)) {
+      throw new Error('GéoDataMine requires an absolute TRIP_RESTAURANT_GEOPACKAGE path without an Overpass endpoint or key.');
+    }
+    return {format, snapshot, endpoint: RESTAURANT_GEODATAMINE_SOURCE.url, configured:true, mode:'local-france',
+      enabled: production ? env.TRIP_RESTAURANTS_ENABLED === 'true' && env.TRIP_RESTAURANT_SOURCE_APPROVED === 'true' : env.TRIP_RESTAURANTS_ENABLED !== 'false'};
+  }
   if(format==='ods-france'){
     overpassChAuthentication(env,RESTAURANT_ODS_ENDPOINT,format);
     if(configured)throw new Error('The ODS France preview uses its fixed dataset endpoint; do not configure TRIP_RESTAURANT_ENDPOINT.');
@@ -145,20 +154,28 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
   const config = restaurantConfiguration(env);
   const authentication=overpassChAuthentication(env,config.endpoint,config.format);
   const production = env.NODE_ENV === 'production';
-  const source=config.format==='ods-france'?RESTAURANT_ODS_SOURCE:RESTAURANT_SOURCE;
+  const local = config.format === 'geodatamine-france';
+  const source = local ? RESTAURANT_GEODATAMINE_SOURCE : config.format === 'ods-france' ? RESTAURANT_ODS_SOURCE : RESTAURANT_SOURCE;
   const budgetReady = typeof budget?.reserve === 'function';
   const enabled = config.enabled && (!production || budgetReady);
   const timeout = Number.isFinite(timeoutMs) ? Math.max(1, Math.min(LIMITS.timeoutMs, timeoutMs)) : LIMITS.timeoutMs;
   const spacing = Number.isFinite(intervalMs) ? Math.max(LIMITS.intervalMs, intervalMs) : LIMITS.intervalMs;
-  const maxRequests = Number.isFinite(dailyRequestLimit) ? Math.max(0, Math.min(LIMITS.dailyRequests, Math.floor(dailyRequestLimit))) : LIMITS.dailyRequests;
+  const networkMaxRequests = Number.isFinite(dailyRequestLimit) ? Math.max(0, Math.min(LIMITS.dailyRequests, Math.floor(dailyRequestLimit))) : LIMITS.dailyRequests;
+  // Local queries spend the configured persistent allowance in production.
+  // No network bytes are reserved. Pacing, single-flight and cache limits remain.
+  const maxRequests = local ? null : networkMaxRequests;
   const maxBytes = Number.isFinite(dailyByteLimit) ? Math.max(0, Math.min(LIMITS.dailyBytes, Math.floor(dailyByteLimit))) : LIMITS.dailyBytes;
   lanes.cache ??= new Map(); lanes.pending ??= new Map();
   lanes.active ??= false; lanes.lastStart ??= -Infinity;
   lanes.day ??= ''; lanes.requests ??= 0; lanes.bytes ??= 0;
   const requests = createRequestCoalescer({pending: lanes.pending, maxPending: 1, clone: structuredClone});
-  const queryKey = request => `${authentication.scope}:${config.format}:${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
+  const queryKey = request => `${config.snapshot ?? authentication.scope}:${config.format}:${config.endpoint}:${request.radiusMeters}:${request.coordinates.join(',')}`;
   const listingBase=()=>({candidates:[],dataMode:'reported-places',source,coverage:'limited',truncated:false,fetchedAt:null,osmBaseAt:null,fromCache:false});
   async function readSource(attempt,queries,batched,onDispatch=()=>{}){
+    if (local) {
+      attempt.check(); onDispatch();
+      return readMealSnapshot(config.snapshot, queries, now(), parsePlaces, attempt.check);
+    }
     let url=config.endpoint;
     /** @type {RequestInit} */
     let init;
@@ -208,10 +225,10 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     if(!pending&&(lanes.active||now()-lanes.lastStart<spacing))return finish(new Map(failed('busy').rows));
     const reply=await requests.run(state.key,options,async lifetime=>{
       lifetime.check();const day=new Date(now()).toISOString().slice(0,10);if(lanes.day!==day){lanes.day=day;lanes.requests=0;lanes.bytes=0;}
-      if(lanes.requests>=maxRequests||lanes.bytes+LIMITS.responseBytes>maxBytes)return failed('budget-exhausted');
+      if(!local&&(lanes.requests>=maxRequests||lanes.bytes+LIMITS.responseBytes>maxBytes))return failed('budget-exhausted');
       lanes.active=true;lanes.lastStart=now();let supplierAttempts=0;
       try{
-        if(await lifetime.admit('restaurants',production?budget:undefined)!==true)return failed('budget-exhausted');lifetime.check();lanes.requests++;lanes.bytes+=LIMITS.responseBytes;
+        if(await lifetime.admit('restaurants',production?budget:undefined)!==true)return failed('budget-exhausted');lifetime.check();lanes.requests++;if(!local)lanes.bytes+=LIMITS.responseBytes;
         const parsed=await lifetime.timeout(timeout,attempt=>readSource(attempt,state.cold.map(row=>row.request),true,()=>{supplierAttempts=1;}));
         lifetime.check();const fetchedAt=new Date(now()).toISOString(),rows=state.cold.map(({key},index)=>{const result=parsed[index],observed=['ready','no-data'].includes(result.status);return [key,{...listingBase(),...result,fetchedAt:observed?fetchedAt:null,osmBaseAt:observed&&result.osmBaseAt&&Date.parse(result.osmBaseAt)<=Date.parse(fetchedAt)?result.osmBaseAt:null}];});
         const stored=rows.filter(([,data])=>['ready','no-data'].includes(data.status)).map(([key,data])=>[key,structuredClone(data)]);lifetime.check();const at=now();if(at<Date.parse(fetchedAt)||at>=Date.parse(fetchedAt)+LIMITS.cacheMs)throw new Error('restaurant-response-expired');
@@ -223,10 +240,10 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
     return finish(new Map(reply.rows.map(([key,row])=>[key,row])),reply.supplierAttempts,joined);
   }
   function capabilities() {
-    return { enabled, mode: config.mode, source, dataMode: 'reported-places', coverage: 'limited',
+    return { enabled: enabled && (!local || mealSnapshotReady(config.snapshot, now())), mode: config.mode, source, dataMode: 'reported-places', coverage: 'limited',
       processLocalLimits: true, persistentBudgetRequired: production, persistentBudgetControlled: production && budgetReady,
       limitScope: production ? 'single-host persistent attempts; process-local pacing and response limits' : 'process-local development reference limits', minimumIntervalMs: spacing,
-      maxDailyRequests: maxRequests, maxDailyResponseBytes: maxBytes, maxResponseBytes: LIMITS.responseBytes,
+      maxDailyRequests: maxRequests, maxDailyResponseBytes: local ? null : maxBytes, maxResponseBytes: local ? null : LIMITS.responseBytes,
       cacheRetentionMs: LIMITS.cacheMs,
       maxCandidates: 12, radiusOptions: [500, 1000, 2000], ratings: false, prices: false, availability: false, entrancesVerified: false };
   }
@@ -258,13 +275,13 @@ export function createRestaurantProvider({ env = process.env, fetchImpl = global
       const day = new Date(now()).toISOString().slice(0, 10);
       if (lanes.day !== day) { lanes.day = day; lanes.requests = 0; lanes.bytes = 0; }
       // Reserve the maximum response before dispatch. Failed/cancelled attempts remain spent.
-      if (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes) return { ...base, status: 'budget-exhausted' };
+      if (!local && (lanes.requests >= maxRequests || lanes.bytes + LIMITS.responseBytes > maxBytes)) return { ...base, status: 'budget-exhausted' };
       lanes.active = true; lanes.lastStart = now();
       try {
         // Reserve inside the shared lane before dispatch; no timeout can launch a late unbudgeted fetch.
         if (await lifetime.admit('restaurants', production ? budget : undefined) !== true) return { ...base, status: 'budget-exhausted' };
         lifetime.check();
-        lanes.requests++; lanes.bytes += LIMITS.responseBytes;
+        lanes.requests++; if (!local) lanes.bytes += LIMITS.responseBytes;
         const result = (await lifetime.timeout(timeout,attempt=>readSource(attempt,[request],false)))[0];
         lifetime.check();
         if(!['ready','no-data'].includes(result.status))return {...base,...result,fetchedAt:null,osmBaseAt:null};

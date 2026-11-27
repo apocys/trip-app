@@ -93,3 +93,23 @@ test('health monitor symlink invocation validates arguments and returns failure 
  await symlink(fileURLToPath(new URL('../scripts/shared-host-check.mjs',import.meta.url)),alias);
  const result=spawnSync(process.execPath,[alias,'https://not-local.invalid'],{encoding:'utf8'});assert.equal(result.status,1);assert.match(result.stderr,/configuration is invalid/);
 });
+
+test('release activation rejects a valid candidate stored under the wrong identity',async t=>{
+ const {source,root}=await fixture(t),first=await stageRelease(source,root,commit);
+ await activateRelease(root,first.id);
+ const second=await stageRelease(source,root,'b'.repeat(40));
+ const wrongId='c'.repeat(12)+'-'+second.id.split('-')[1];
+ await rename(second.release,path.join(root,'releases',wrongId));
+ await assert.rejects(()=>activateRelease(root,wrongId),/identity/);
+ assert.equal(await readlink(path.join(root,'current')),`releases/${first.id}`);
+});
+
+test('release verification rejects extra operator files and root symlinks',async t=>{
+ const {source,root}=await fixture(t),release=await stageRelease(source,root,commit);
+ const extra=path.join(release.release,'scripts','unreviewed.mjs');
+ await writeFile(extra,'');
+ await assert.rejects(()=>verifyRelease(release.release),/unexpected/);
+ await rm(extra);
+ await symlink(source,path.join(release.release,'extra'));
+ await assert.rejects(()=>verifyRelease(release.release),/symbolic/);
+});

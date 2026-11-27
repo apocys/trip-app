@@ -125,3 +125,34 @@ final class PlannerTextAccessibilityUITests: XCTestCase {
         try await checkpoint("map-complete")
     }
 }
+
+// Ordinary app configured with Tests/fixture-server.mjs on a loopback TLS origin.
+@MainActor
+final class RecoveryAccessibilityUITests: XCTestCase {
+    func testServiceFailureAndAccessibleRetry() {
+        continueAfterFailure = false
+        let device = XCUIDevice.shared
+        let originalOrientation = device.orientation
+        defer { device.orientation = originalOrientation }
+        device.orientation = .landscapeLeft
+        let app = XCUIApplication(bundleIdentifier: "com.apocys.miloroute")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let link = app.links["Test service recovery"]
+        XCTAssertTrue(link.waitForExistence(timeout: 15))
+        link.tap()
+        let retry = app.buttons["Try again"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertTrue(retry.isHittable)
+        XCTAssertGreaterThanOrEqual(retry.frame.height, 44)
+        XCTAssertTrue(app.frame.contains(retry.frame))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Cannot reach your trip service"].exists)
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = "accessible-ios-recovery"; image.lifetime = .keepAlways; add(image)
+        retry.tap()
+        XCTAssertTrue(link.waitForExistence(timeout: 15), "Retry restores the original trip service")
+        XCTAssertTrue(link.isHittable)
+        XCTAssertFalse(retry.exists)
+    }
+}

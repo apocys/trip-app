@@ -1,5 +1,7 @@
 # Miloroute
 
+The [27 November France release checkpoint](docs/EXPERIENCE-ROADMAP.md) records a live IGN road, timed meal discovery, and the remaining hosted and device checks.
+
 **Friday 16 October release candidate:** start with the [13 October review and ordered release queue](docs/FRIDAY-RELEASE-REVIEW-2026-10-13.md) and [current Hermes handoff](docs/HERMES-HANDOFF.md). Enter From/To, get a road, then answer optional questions when useful. Profile setup is skippable; edited trip declarations survive a tab reload. Production acceptance remains open. Counts and receipts below describe their dated historical versions.
 
 Automated candidate `aab345d`: **3,131 Node tests, 593 browser groups / all 46 suites**, lint, typechecks and build/served parity passed. Live providers, signed phones, hosted operations and uncoached traveller acceptance remain open; no production deployment is claimed.

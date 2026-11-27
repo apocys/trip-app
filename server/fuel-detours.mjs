@@ -1,3 +1,4 @@
+import {isIgnRouteSource} from '../public/ign-route-source.mjs';
 import {TICKET_LIMITS,checkTicketCapacity,publishTickets} from './ticket-capacity.mjs';
 import {checkRequest,PlanningLimitError} from './request-lifetime.mjs';
 import {randomBytes} from 'node:crypto';
@@ -16,7 +17,7 @@ const token=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{32}$/.test(value);
 const samePoint=(a,b)=>a?.label===b?.label&&validCoordinates(a?.coordinates)&&validCoordinates(b?.coordinates)&&a.coordinates.every((value,index)=>value===b.coordinates[index]);
 const points=request=>[request.origin,...(request.waypoints??[]),request.destination];
 const sameCoordinates=(a,b)=>a.every((value,index)=>value===b[index]);
-const roadSource=result=>result?.status==='ready'&&result.dataMode==='provider-reference'&&['reference','configured'].includes(result.providerMode)&&[ROUTE_SOURCE.url,TOMTOM_ROUTE_SOURCE.url,'https://project-osrm.org/'].includes(result.source?.url);
+const roadSource=result=>result?.status==='ready'&&result.dataMode==='provider-reference'&&['reference','configured'].includes(result.providerMode)&&([ROUTE_SOURCE.url,TOMTOM_ROUTE_SOURCE.url,'https://project-osrm.org/'].includes(result.source?.url)||result.providerMode==='configured'&&result.routingProvider==='ign'&&isIgnRouteSource(result.source));
 export const pause=(milliseconds,signal)=>new Promise(resolve=>{
   if(milliseconds<=0||signal?.aborted){resolve(undefined);return;}
   const done=()=>{clearTimeout(timer);signal?.removeEventListener('abort',done);resolve(undefined);};

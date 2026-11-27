@@ -1,5 +1,5 @@
 "Your trip service is not configured" = "Le service de voyage n’est pas configuré";
-"Set MILOROUTE_APP_ORIGIN to your HTTPS service in the build configuration." = "Configurez le service HTTPS dans les paramètres de compilation.";
+"Contact the person who provided this app for a configured version." = "Contactez la personne qui vous a fourni l’app pour obtenir une version configurée.";
 "Try again" = "Réessayer";
 "Preparing your journey" = "Préparation du voyage";
 "Your journey needs a refresh" = "Votre voyage doit être rechargé";

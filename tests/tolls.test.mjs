@@ -80,3 +80,29 @@ test('toll budget denial, HTTP/schema/oversize failures and timeout are safe and
   }) }));
   assert.equal((await p.query(query)).status, 'unavailable');
 });
+
+test('production toll access ends at the supplier cutoff, including during admission and cache reuse', async () => {
+  let clock = at, fetches = 0, admissions = 0;
+  const deadline = '2026-10-01T12:00:01Z';
+  const provider = (until, reserve) => createTollProvider(options({
+    env: { ...env, NODE_ENV: 'production', TRIP_TOLLGURU_ACCESS_UNTIL: until },
+    now: () => clock,
+    budget: { reserve: async () => { admissions++; return reserve(); } },
+    fetchImpl: async () => { fetches++; return response(fixture()); }
+  }));
+  for (const invalid of [undefined, '', '2026-09-31T12:00:01Z', '2026-10-01', '2026-10-01T12:00:00Z']) {
+    const tolls = provider(invalid, () => true);
+    assert.equal(tolls.capabilities().configured, false);
+    assert.equal((await tolls.query(query)).status, 'disabled');
+  }
+  assert.equal(admissions, 0);
+  const tolls = provider(deadline, () => true);
+  assert.equal((await tolls.query(query)).status, 'ready');
+  clock = Date.parse(deadline);
+  assert.equal((await tolls.query(query)).status, 'disabled');
+  assert.equal(tolls.capabilities().configured, false);
+  clock = at;
+  const delayed = provider(deadline, () => { clock = Date.parse(deadline); return true; });
+  assert.equal((await delayed.query(query)).status, 'disabled');
+  assert.equal(fetches, 1);
+});

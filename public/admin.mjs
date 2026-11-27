@@ -27,6 +27,7 @@ const frenchProviderText={
  'Google venue usage is approved':'L’usage des détails Google est validé',
  'Reviewed exact venue mappings are configured':'Les correspondances exactes des lieux ont été vérifiées',
  'A positive per-caller admission limit is configured':'Une limite positive par utilisateur est définie',
+ 'TollGuru access is within the approved time window':'La période d’accès autorisée à TollGuru est en cours',
  'Commercial usage is approved':'L’usage commercial est validé',
  'Exact station mappings are approved':'Les correspondances exactes des bornes sont validées',
  'Vehicle access is approved':'L’accès aux données véhicules est validé',
@@ -94,7 +95,7 @@ export async function startAdmin(doc=document){
   let environment=null;
   if(id==='hotels'){environment=doc.createElement('select');environment.name='environment';for(const [value,label]of [['','keepEnvironment'],['sandbox','sandbox'],['production','production']]){const option=node('option',t(label));option.value=value;environment.append(option);}if(['sandbox','production'].includes(provider.requestedEnvironment)){environment.value=provider.requestedEnvironment;}environment.dataset.original=environment.value;form.append(inputLabel(t('environment'),environment));}
   const limits=[];
-  if(id!=='fuel'&&id!=='charging'&&id!=='geography'){const grid=node('div',undefined,'limits-grid');for(const [kind,label]of [['daily','daily'],['monthly','monthly']]){const input=doc.createElement('input');input.type='number';input.min='1';input.max=id==='restaurants'&&kind==='daily'?'38':id==='google'?'999999':'1000000';input.step='1';input.inputMode='numeric';input.name=kind;input.value=currentLimit(provider,kind);input.defaultValue=input.value;input.dataset.original=input.value;grid.append(inputLabel(t(label),input));limits.push(input);}form.append(grid,node('p',t('limitsHelp'),'small muted'));}
+  if(id!=='fuel'&&id!=='charging'&&id!=='geography'){const grid=node('div',undefined,'limits-grid');for(const [kind,label]of [['daily','daily'],['monthly','monthly']]){const input=doc.createElement('input');input.type='number';input.min='1';input.max=id==='restaurants'&&provider.localSnapshot!==true&&kind==='daily'?'38':id==='google'?'999999':'1000000';input.step='1';input.inputMode='numeric';input.name=kind;input.value=currentLimit(provider,kind);input.defaultValue=input.value;input.dataset.original=input.value;grid.append(inputLabel(t(label),input));limits.push(input);}form.append(grid,node('p',t('limitsHelp'),'small muted'));}
   const feedback=node('p',undefined,'notice');feedback.hidden=true;feedback.setAttribute('role','status');form.append(feedback);
   const actions=node('div',undefined,'provider-actions'),portal=adminPortal(provider.portalUrl);if(portal){const link=node('a',undefined,'portal-link');link.href=portal;link.target='_blank';link.rel='noopener noreferrer';link.append(node('span',t('portal')),glyph('external'));actions.append(link);}
   const save=node('button',t('save'),'primary');save.type='submit';save.disabled=!canToggle&&!credentials.length&&!environment&&!limits.length;actions.append(save);form.append(actions);details.append(form);card.append(details);
@@ -107,11 +108,23 @@ export async function startAdmin(doc=document){
    catch(error){fail(error,feedback);}finally{finishBusy();if(save.isConnected){save.disabled=false;save.textContent=t('save');}}
   });return card;
  }
+ function renderRouting(){
+  const road=status.routeConfiguration;
+  const names={osrm:'OSRM',tomtom:'TomTom',ign:'IGN Géoplateforme'};
+  const french=language==='fr';
+  const provider=names[road?.provider]??(french?'service inconnu':'unknown service');
+  let message;
+  if(road?.mode==='configured'&&road.budgetAvailable!==false)message=french?'Service configuré. Vérifiez-le en calculant un trajet.':'Service configured. Calculate a trip to verify it.';
+  else if(road?.mode==='reference')message=french?'Service de démonstration. Configurez le routage de production sur le serveur.':'Development service. Configure production routing on the server.';
+  else if(road?.budgetAvailable===false&&road?.mode==='configured')message=french?'Vérifiez les limites de requêtes du service.':'Check the provider’s request allowance.';
+  else message=french?'Calcul indisponible. Vérifiez le moteur et son activation sur le serveur.':'Routing unavailable. Check the routing service and its enablement on the server.';
+  $('admin-routing').textContent=(french?'Calcul d’itinéraire':'Route calculation')+' · '+provider+'. '+message;
+ }
  function render(){
   for(const item of doc.querySelectorAll('[data-copy]'))item.textContent=t(item.getAttribute('data-copy'));
   doc.documentElement.lang=language;doc.title='Administration · Miloroute';$('admin-language').textContent=language==='fr'?'EN':'FR';$('admin-language').setAttribute('aria-label',language==='fr'?'Switch to English':'Passer en français');$('admin-refresh').setAttribute('aria-label',t('refresh'));hydrateIcons(doc);
   for(const notice of doc.querySelectorAll('[data-message]'))notice.textContent=t(notice.getAttribute('data-message'));
-  if(!status)return;renderMetrics();const pending=status.restartRequired===true;$('admin-apply-state').textContent=t(pending?'changes':'current');const apply=/** @type {HTMLButtonElement} */($('admin-apply'));apply.disabled=!pending||status.applySupported!==true||busy;if(pending&&status.applySupported!==true)$('admin-apply-state').textContent=t('notSupported');
+  if(!status)return;renderMetrics();renderRouting();const pending=status.restartRequired===true;$('admin-apply-state').textContent=t(pending?'changes':'current');const apply=/** @type {HTMLButtonElement} */($('admin-apply'));apply.disabled=!pending||status.applySupported!==true||busy;if(pending&&status.applySupported!==true)$('admin-apply-state').textContent=t('notSupported');
   const readiness=status.readiness,ready=readiness===true||readiness?.productionReady===true||readiness?.ready===true;$('admin-readiness').textContent=t(ready?'productionReady':'productionOpen');$('admin-readiness').className='status-badge'+(ready?' active':'');
   const providers=Array.isArray(status.providers)?status.providers:[];$('admin-providers').replaceChildren(...providers.map(providerCard));if(!providers.length)$('admin-providers').append(node('p',t('noProviders'),'notice'));
   const audit=Array.isArray(status.audit)?status.audit:Array.isArray(status.audit?.entries)?status.audit.entries:[],items=audit.slice(-8).reverse().map(item=>{const date=new Date(item.at);const at=Number.isFinite(date.getTime())?new Intl.DateTimeFormat(language,{dateStyle:'short',timeStyle:'short'}).format(date):t('unknown');return node('li',`${at} · ${t('savedAction')}${typeof item.providerId==='string'?' · '+item.providerId:''}`);});$('admin-audit').replaceChildren(...(items.length?items:[node('li',t('emptyAudit'))]));

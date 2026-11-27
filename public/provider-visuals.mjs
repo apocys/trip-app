@@ -9,7 +9,7 @@ export function propertyPhoto(registry,placeId,language,t) {
 }
 export function providerBrands(registry,placeId) {
  const logos=registry?.logos?.filter(logo=>logo.placeIds?.includes(placeId))??[];
- return logos.length?`<div class="provider-brands">${logos.map(logo=>`<a class="brand-chip" href="${escape(logo.source)}" target="_blank" rel="noopener noreferrer"><img data-provider-image referrerpolicy="no-referrer" src="${escape(allowedVisualUrl(logo.url)??'')}" alt="${escape(logo.name)}" width="${Number(logo.width)||60}" height="${Number(logo.height)||24}" loading="lazy" decoding="async"><span>${escape(logo.name)}</span></a>`).join('')}</div>`:'';
+ return logos.length?`<div class="provider-brands">${logos.map(logo=>`<span class="brand-chip"><img data-provider-image referrerpolicy="no-referrer" src="${escape(allowedVisualUrl(logo.url)??'')}" alt="" width="${Number(logo.width)||60}" height="${Number(logo.height)||24}" loading="lazy" decoding="async"><span>${escape(logo.name)}</span></span>`).join('')}</div>`:'';
 }
 export function watchVisualFallbacks(root=document) {
  root.addEventListener('error',event=>{const target=event.target;if(target instanceof HTMLImageElement&&target.hasAttribute('data-provider-image')){target.hidden=true;target.parentElement?.classList.add('visual-unavailable');target.parentElement?.querySelector('.photo-fallback')?.removeAttribute('aria-hidden');}},{capture:true});

@@ -1,3 +1,4 @@
+import {isIgnRouteSource} from './ign-route-source.mjs';
 // Raster tiles: IGN Plan IGN v2, WMTS 1.0.0, documented at
 // https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/diffusion/wmts/
 // Geometry belongs to the routing provider; this module never invents a route.
@@ -5,6 +6,7 @@ import {icon} from './icons.mjs';
 import {groupDiscoveryMarkers} from './discovery-layout.mjs';
 const MAX_LATITUDE = 85.05112878;
 const MAX_TILES = 25;
+const TILE_RETRY_DELAYS_MS = [1000, 4000];
 const MIN_ZOOM = 2;
 const MAX_ZOOM = 18;
 
@@ -373,12 +375,56 @@ export function createRouteMap(container, options = {}) {
     return overviewBounds;
   }
   function updateStatus() {
-    const previousText=status.textContent;
-    if (pickTarget) status.textContent = label(pickTarget === 'origin' ? 'mapPickOrigin' : 'mapPickDestination');
-    else if ([...tileNodes.values()].some(node => node.dataset.state === 'error')) status.textContent = label('mapUnavailable');
-    else status.textContent = label([...tileNodes.values()].some(node => node.dataset.state === 'loading') ? 'mapLoading' : 'mapReady');
-    container.classList.toggle('route-map--unavailable', [...tileNodes.values()].some(node => node.dataset.state === 'error'));
-    if(previousText!==status.textContent)schedule();
+    const visible = [...tileNodes.values()];
+    const failed = visible.some(tile => tile.node.dataset.state === 'error');
+    let message;
+    if (pickTarget) message = label(pickTarget === 'origin' ? 'mapPickOrigin' : 'mapPickDestination');
+    else if (failed) message = label('mapUnavailable');
+    else message = label(visible.some(tile => tile.node.dataset.state === 'loading') ? 'mapLoading' : 'mapReady');
+    container.classList.toggle('route-map--unavailable', failed);
+    if (status.textContent !== message) {
+      status.textContent = message;
+      schedule();
+    }
+  }
+
+  function loadTile(key, url, attempt = 0, previousStyle = '') {
+    const node = document.createElement('img');
+    node.alt = '';
+    node.draggable = false;
+    node.decoding = 'async';
+    node.referrerPolicy = 'no-referrer';
+    node.style.cssText = previousStyle;
+    // Keep the warning visible until the replacement image actually loads.
+    node.dataset.state = attempt ? 'error' : 'loading';
+    if (attempt) node.classList.add('route-map__tile--error');
+    const tile = {node, timer: null};
+    const current = () => !destroyed && tileNodes.get(key) === tile;
+    node.addEventListener('load', () => {
+      if (!current()) return;
+      clearTimeout(tile.timer);
+      tile.timer = null;
+      node.dataset.state = 'loaded';
+      node.classList.remove('route-map__tile--error');
+      updateStatus();
+    });
+    node.addEventListener('error', () => {
+      if (!current()) return;
+      node.dataset.state = 'error';
+      node.classList.add('route-map__tile--error');
+      updateStatus();
+      if (attempt < TILE_RETRY_DELAYS_MS.length && tile.timer === null) {
+        tile.timer = setTimeout(() => {
+          if (!current()) return;
+          node.remove();
+          loadTile(key, url, attempt + 1, node.style.cssText);
+        }, TILE_RETRY_DELAYS_MS[attempt]);
+      }
+    });
+    tileNodes.set(key, tile);
+    tilesLayer.append(node);
+    node.src = url;
+    return tile;
   }
   function screenPoint(coordinate, width, height) {
     const point = project(coordinate);
@@ -595,7 +641,7 @@ export function createRouteMap(container, options = {}) {
       'https://routing.openstreetmap.de/about.html':'© OpenStreetMap contributors · OSRM · FOSSGIS',
       'https://project-osrm.org/':'© OpenStreetMap contributors · OSRM'
     };
-    const known=!sample&&context.dataMode==='provider-reference'&&source&&typeof source.url==='string'&&Object.hasOwn(providers,source.url)&&providers[source.url]===source.attribution;
+    const known=!sample&&context.dataMode==='provider-reference'&&source&&typeof source.url==='string'&&(isIgnRouteSource(source)||Object.hasOwn(providers,source.url)&&providers[source.url]===source.attribution);
     const fixMap=known&&['https://routing.openstreetmap.de/about.html','https://project-osrm.org/'].includes(source.url)&&source.fixMapUrl==='https://www.openstreetmap.org/fixthemap'?source.fixMapUrl:null;
     const scope=[sample?label('mapRouteSample'):null,context.historical?label('mapRouteSaved'):null,context.replay?label('mapRouteReplay'):null].filter(Boolean);
     const hidden=!active||!routes.length;
@@ -646,16 +692,15 @@ export function createRouteMap(container, options = {}) {
     for (const tile of tiles) {
       const key = `${tile.zoom}/${tile.column}/${tile.y}`;
       keys.add(key);
-      let node = tileNodes.get(key);
-      if (!node) {
-        node = document.createElement('img'); node.alt = ''; node.draggable = false; node.decoding = 'async'; node.referrerPolicy = 'no-referrer'; node.dataset.state = 'loading';
-        node.addEventListener('load', () => { if (!destroyed) { node.dataset.state = 'loaded'; updateStatus(); } });
-        node.addEventListener('error', () => { if (!destroyed) { node.dataset.state = 'error'; node.classList.add('route-map__tile--error'); updateStatus(); } });
-        node.src = tileUrl(tile); tilesLayer.append(node); tileNodes.set(key, node);
-      }
+      const {node} = tileNodes.get(key) ?? loadTile(key, tileUrl(tile));
       node.style.cssText = `left:${tile.left}px;top:${tile.top}px;width:${tile.size + 0.5}px;height:${tile.size + 0.5}px`;
     }
-    for (const [key, node] of tileNodes) if (!keys.has(key)) { node.remove(); tileNodes.delete(key); }
+    for (const [key, tile] of tileNodes) {
+      if (keys.has(key)) continue;
+      clearTimeout(tile.timer);
+      tile.node.remove();
+      tileNodes.delete(key);
+    }
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const drawingKey=JSON.stringify([routeRevision,active,selectedId,center,zoom,width,height,currentTileSize]);
     if(drawingKey!==routeDrawingKey){
@@ -923,6 +968,6 @@ export function createRouteMap(container, options = {}) {
       schedule();
     },focusDriving,resetDriving,
     setPickTarget(target) { pickTarget = active&&!driving.active&&(target === 'origin' || target === 'destination') ? target : null;if(pickTarget){pendingStopFocus=null;pendingDiscoveryFocus=null;} container.classList.toggle('route-map--picking', Boolean(pickTarget)); schedule(); },
-    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});selectedStopId='';focusedStopId='';pendingStopFocus=null;pendingDiscoveryFocus=null;document.removeEventListener?.('focusin',onStopFocusChange);stopNodes.clear();discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
+    destroy() { destroyed = true;closeDiscoveryGroup({restoreFocus:false});selectedStopId='';focusedStopId='';pendingStopFocus=null;pendingDiscoveryFocus=null;document.removeEventListener?.('focusin',onStopFocusChange);stopNodes.clear();discoveries=[];discoveryNodes.clear();clusterNodes.clear();cancelAnimationFrame(frame); observer.disconnect(); overlayObserver.disconnect(); container.removeEventListener('click', onControl); viewport.removeEventListener('pointerdown', onPointerDown); viewport.removeEventListener('pointermove', onPointerMove); viewport.removeEventListener('pointerup', onPointerUp); viewport.removeEventListener('pointercancel', onPointerUp); viewport.removeEventListener('lostpointercapture', onPointerUp); pointers.clear(); viewport.removeEventListener('keydown', onKey); for (const tile of tileNodes.values()) clearTimeout(tile.timer); tileNodes.clear(); container.replaceChildren(); container.classList.remove('route-map', 'route-map--picking', 'route-map--unavailable','route-map--driving','route-map--following','route-map--perspective'); }
   };
 }

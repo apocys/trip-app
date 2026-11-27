@@ -331,3 +331,76 @@ test('a focused station or stop fits above the joined compact trip sheet and bot
   }finally{dom.restore();}
  }
 });
+
+test('visible tiles recover in place with bounded backoff and ignore obsolete image events', t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const dom = mapDom();
+  try {
+    const map = createRouteMap(dom.container);
+    dom.flush();
+    const tiles = dom.nodes.get('.route-map__tiles');
+    const status = dom.nodes.get('.route-map__status');
+    const initial = [...tiles.children];
+    for (const tile of initial) tile.fire('load');
+    const first = initial[0];
+    const retry = () => tiles.children.find(tile => tile.src === first.src);
+
+    first.fire('error');
+    assert.match(status.textContent, /unavailable/);
+    t.mock.timers.tick(999);
+    assert.equal(retry(), first);
+    t.mock.timers.tick(1);
+    const second = retry();
+    assert.notEqual(second, first);
+    assert.equal(second.style.cssText, first.style.cssText);
+    assert.equal(tiles.children.length, initial.length);
+    assert.ok(initial.slice(1).every(tile => tiles.children.includes(tile)));
+    first.fire('load');
+    assert.match(status.textContent, /unavailable/);
+    second.fire('load');
+    assert.equal(status.textContent, 'Plan IGN map');
+
+    const persistent = initial[1];
+    const current = () => tiles.children.find(tile => tile.src === persistent.src);
+    persistent.fire('error');
+    t.mock.timers.tick(1000);
+    const attempt2 = current();
+    attempt2.fire('error');
+    t.mock.timers.tick(3999);
+    assert.equal(current(), attempt2);
+    t.mock.timers.tick(1);
+    const attempt3 = current();
+    assert.notEqual(attempt3, attempt2);
+    attempt3.fire('error');
+    t.mock.timers.tick(60000);
+    assert.equal(current(), attempt3);
+    assert.match(status.textContent, /unavailable/);
+    map.destroy();
+  } finally { dom.restore(); }
+});
+
+test('eviction and destruction cancel tile retries and ignore late errors', t => {
+  t.mock.timers.enable({apis:['setTimeout']});
+  const dom = mapDom();
+  try {
+    const map = createRouteMap(dom.container);
+    dom.flush();
+    const tiles = dom.nodes.get('.route-map__tiles');
+    const stale = tiles.children[0];
+    stale.fire('error');
+    map.focusUserLocation({label:'Test point', coordinates:[120, 20]});
+    dom.flush();
+    assert.ok(!tiles.children.includes(stale));
+    for (const tile of tiles.children) tile.fire('load');
+    stale.fire('error');
+    const current = [...tiles.children];
+    t.mock.timers.tick(10000);
+    assert.deepEqual(tiles.children, current);
+    assert.equal(dom.nodes.get('.route-map__status').textContent, 'Plan IGN map');
+    current[0].fire('error');
+    map.destroy();
+    const count = dom.created.length;
+    t.mock.timers.tick(10000);
+    assert.equal(dom.created.length, count);
+  } finally { dom.restore(); }
+});

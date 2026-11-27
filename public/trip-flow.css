@@ -75,7 +75,7 @@ body[data-trip-interface=easy][data-question-step=vehicle] .journey-panel #depar
 @media(max-width:800px){
  body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] .journey-panel{top:12px!important;max-height:calc(100% - 24px - var(--app-nav-height,65px))!important}
  body[data-trip-interface=easy][data-planning-mode=precise] .journey-panel{scroll-padding-bottom:20px}
- body[data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] .map-category-bar{display:none}
+ body[data-view=planner][data-trip-interface=easy][data-planning-mode=precise][data-route-ready=false] .map-category-bar{display:none}
 }
 body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) #trip-flow-navigation{display:none}
 body[data-trip-interface=easy]:not([data-vehicle-confirmed=true]) .journey-panel #departure-energy-prompt{display:none!important}
@@ -83,7 +83,7 @@ body[data-trip-interface=easy]:not([data-vehicle-confirmed=true]) .journey-panel
 body[data-trip-interface=easy][data-trip-stage=choose]:not([data-explore-stops=true]) :is(#motorway-discovery,#restaurant-search,#meal-road-search,#trip-stops,#meal-agenda,#trip-schedule,#trip-source-preparation,#trip-cost-summary){display:none!important}
 #simple-stop-actions{display:grid;gap:8px;margin:12px 0}#simple-stop-actions button{min-height:44px;justify-content:center;width:100%}
 body:not([data-trip-stage=choose]) #simple-stop-actions,body[data-trip-interface=customize] #simple-stop-actions{display:none}
-@media(max-width:800px){body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) .journey-panel{top:12px!important;max-height:calc(100% - 24px - var(--app-nav-height,65px))!important}body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) :is(.map-category-bar,.map-milo){display:none}}
+@media(max-width:800px){body[data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) .journey-panel{top:12px!important;max-height:calc(100% - 24px - var(--app-nav-height,65px))!important}body[data-view=planner][data-trip-interface=easy][data-planning-mode=precise]:not([data-route-ready=true]) :is(.map-category-bar,.map-milo){display:none}}
 body[data-trip-interface=easy][data-trip-stage=trip] .map-milo{display:none!important}
 #trip-flow-actions .secondary-button{width:100%;min-height:48px;justify-content:center}
 body[data-trip-interface=easy]:not([data-has-trip-draft=true]) #reset-form{display:none}
@@ -93,3 +93,30 @@ body[data-trip-interface=easy]:has(#trip-questions:not([hidden])) #reset-form{di
 /* Entry errors belong beside the active form; later stages retain their sheet feedback. */
 #trip-entry-feedback{display:none;margin:12px 0}
 body[data-trip-interface=easy][data-planning-mode=precise][data-trip-stage=trip] #trip-entry-feedback:not([hidden]){display:block}
+
+.route-recovery{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.route-recovery p{margin:0;line-height:1.45}
+.route-recovery p:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#route-recovery-links{display:grid}
+#route-recovery-links a{font-size:14px;font-weight:600;color:var(--green);display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere}
+#route-recovery-links .icon{flex-shrink:0}
+
+body[data-explore-category=charging] #breaks-view>:not(.charging-section),
+body[data-explore-category=fuel] #breaks-view>:not(#explore-fuel),
+body[data-explore-category=food] #breaks-view>:not(#explore-food){display:none}
+body:not([data-explore-category=food]) #food-task,
+body[data-planning-mode=sample] #food-route-action,
+body[data-route-ready=true] #food-route-action [data-i18n=foodChooseRoute],
+body:not([data-route-ready=true]) #food-route-action [data-i18n=foodPlanStops]{display:none}
+#food-task h2{margin:0 0 12px}
+#food-route-action{min-height:44px;white-space:normal;text-align:start}
+#area-directory{margin:16px 0}
+#area-directory>summary{display:list-item;cursor:pointer;padding:12px 0;min-height:44px;font-weight:600;color:var(--green)}
+
+.map-category-bar button[aria-current=true]{background:var(--green);color:white}
+body[data-view=breaks] .map-category-bar button{min-height:44px}
+
+@media(max-width:800px){
+ body[data-view=breaks]:not(:has(#trip-sheet.sheet-collapsed)) .map-category-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:4px}
+ body[data-view=breaks]:not(:has(#trip-sheet.sheet-collapsed)) .map-category-bar button{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+}

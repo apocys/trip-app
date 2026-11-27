@@ -22,6 +22,15 @@ function normalizeRequest(input, now) {
   return { route: structuredClone(route), departureAt, paymentMethod };
 }
 
+// A finite operator-set cutoff also covers trials that expire between two calls.
+export function tollAccessCurrent(env, now) {
+  const deadline = env.TRIP_TOLLGURU_ACCESS_UNTIL;
+  if (!deadline) return env.NODE_ENV !== 'production';
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(deadline)) return false;
+  const end = Date.parse(deadline);
+  return Number.isFinite(end) && new Date(end).toISOString() === deadline.replace('Z','.000Z') && now < end;
+}
+
 /** Google precision-5 encoding: GeoJSON is longitude/latitude; deltas encode latitude first. */
 export function encodeTollPolyline(coordinates) {
   let previousLat = 0; let previousLon = 0; let result = '';
@@ -42,14 +51,14 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
   const key = typeof rawKey === 'string' && /^[\x21-\x7e]{8,2048}$/.test(rawKey) ? rawKey : null;
   const enabled = env.TRIP_TOLLS_ENABLED === 'true'; const budgetReady = Boolean(budget && typeof budget.reserve === 'function');
   const cache = new Map(); const pending = new Map(); const requests = createRequestCoalescer({ pending });
-  function capabilities() { return { provider: 'tollguru', configured: Boolean(enabled && key && budgetReady), enabled, credentialConfigured: Boolean(key), budgetControlled: budgetReady,
+  function capabilities() { return { provider: 'tollguru', configured: Boolean(enabled && key && budgetReady && tollAccessCurrent(env,now())), enabled, credentialConfigured: Boolean(key), budgetControlled: budgetReady,
     vehicleType: VEHICLE, paymentMethods: ['cash', 'tag'], quoteKind: 'provider-estimate', billing: 'custom-polyline-pricing', sourceUrl: TOLL_SOURCE }; }
   async function query(input, /** @type {import('./request-lifetime.mjs').RequestOptions} */ options = {}) {
     checkRequest(options);
     const request = normalizeRequest(input, now());
     const base = { provider: 'tollguru', quoteKind: 'provider-estimate', vehicleType: VEHICLE, paymentMethod: request.paymentMethod, departureAt: request.departureAt,
       currency: null, tollCents: null, hasTolls: null, fuelCents: null, observedAt: null, fromCache: false, sourceUrl: TOLL_SOURCE, disclosure: DISCLOSURE };
-    if (!enabled || !budgetReady) return { ...base, status: 'disabled', configured: false };
+    if (!enabled || !budgetReady || !tollAccessCurrent(env,now())) return { ...base, status: 'disabled', configured: false };
     if (!key) return { ...base, status: 'not-configured', configured: false };
     const cacheKey = createHash('sha256').update(JSON.stringify({ coordinates: request.route.coordinates, vehicle: VEHICLE, departureAt: request.departureAt, paymentMethod: request.paymentMethod })).digest('hex');
     const cached = cache.get(cacheKey);
@@ -57,17 +66,22 @@ export function createTollProvider({ env = process.env, fetchImpl = globalThis.f
     return requests.run(cacheKey, options, async lifetime => {
       try {
         lifetime.check();
+        const disabled = { ...base, status: 'disabled', configured: false };
+        if (!tollAccessCurrent(env,now())) return disabled;
         const allowed = await lifetime.admit('tolls', budget); lifetime.check();
+        if (!tollAccessCurrent(env,now())) return disabled;
         if (allowed !== true) return { ...base, status: 'budget-exhausted', configured: true };
         const polyline = encodeTollPolyline(request.route.coordinates);
         const body = JSON.stringify({ mapProvider: 'osm', polyline, vehicle: { type: VEHICLE }, departureTime: request.departureAt, includeParkingFee: false });
         if (Buffer.byteLength(body) > 524288) return { ...base, status: 'invalid-route-size', configured: true };
         const payload = await lifetime.timeout(timeoutMs, async active => {
           active.check();
+          if (!tollAccessCurrent(env,now())) return null;
           const response = await active.wait(fetchImpl(TOLL_ENDPOINT, { method: 'POST', redirect: 'error', signal: active.signal, headers: { 'content-type': 'application/json', accept: 'application/json', 'x-api-key': key }, body }));
           return active.readJson(response, MAX_RESPONSE_BYTES);
         });
         lifetime.check();
+        if (!tollAccessCurrent(env,now())) return disabled;
         if (!payload || payload.status !== 'ok' || !payload.route || typeof payload.route !== 'object' || Array.isArray(payload.route) || payload.routes !== undefined) throw new Error('toll-provider-schema');
         const observedAt = new Date(now()).toISOString();
         if (payload.route.polyline !== undefined && payload.route.polyline !== polyline) return { ...base, status: 'unmatched-route', configured: true, observedAt };

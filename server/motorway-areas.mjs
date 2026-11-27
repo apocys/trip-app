@@ -86,8 +86,8 @@ export function createMotorwayAreasProvider({ env = process.env, fetchImpl = glo
   const authentication=overpassChAuthentication(env,config.endpoint,'overpass');
   const production = env.NODE_ENV === 'production', optedIn = env.TRIP_MOTORWAY_AREAS_ENABLED === 'true';
   const budgetReady = typeof budget?.reserve === 'function';
-  const enabled = config.enabled && (!production || optedIn && budgetReady);
-  const disabledReason = production && !optedIn ? 'not-enabled' : !config.enabled ? 'source-disabled' : production && !budgetReady ? 'persistent-budget-unavailable' : null;
+  const enabled = env.TRIP_RESTAURANT_FORMAT !== 'geodatamine-france' && config.enabled && (!production || optedIn && budgetReady);
+  const disabledReason = env.TRIP_RESTAURANT_FORMAT === 'geodatamine-france' ? 'source-disabled' : production && !optedIn ? 'not-enabled' : !config.enabled ? 'source-disabled' : production && !budgetReady ? 'persistent-budget-unavailable' : null;
   lanes.cache ??= new Map(); lanes.pending ??= new Map(); lanes.active ??= false; lanes.lastStart ??= -Infinity; lanes.day ??= ''; lanes.requests ??= 0;
   const coalescer = createRequestCoalescer({ pending: lanes.pending, maxPending: 1 });
   const base = () => ({ candidates: [], dataMode: 'reported-motorway-areas', source: RESTAURANT_SOURCE, coverage: 'limited', proximityOnly: true, fetchedAt: null, expiresAt: null, fromCache: false, truncated: false });

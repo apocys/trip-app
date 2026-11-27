@@ -181,13 +181,27 @@ Official references: [Caddy API concurrency and route insertion](https://caddyse
 
 ## Backup, restart and rollback
 
-Before a deployment or migration, stop all Miloroute instances, confirm a clean
-shutdown, and copy the complete private `shared/` directory to a new mode-0700
-backup directory. Take a hash inventory privately. Do not publish, print or
-include its credentials, mappings or counters in build artifacts. Start the app
-again after the copy. Retain at least one tested previous release and one
-private state backup; apply a bounded retention policy rather than pruning other
-projects on this nearly full shared host.
+For a deployment or migration, stop every writer to `shared/` and confirm a
+clean shutdown, or use a consistent read-only filesystem snapshot. Run the
+following commands from a reviewed source checkout. The backup helper is an
+operator tool outside the served runtime. Provision both output parents as
+operator-owned directories with mode 0700. Use encrypted storage for these
+private, unencrypted copies and verify that the expected off-host volume is
+mounted before selecting it as the backup destination.
+
+```sh
+snapshot=$(node deployment/shared-host/state-backup.mjs backup /private/app/shared /private/backup-volume/miloroute) || exit 1
+node deployment/shared-host/state-backup.mjs restore-drill "$snapshot" /private/drills
+```
+
+The helper copies credentials, mappings, owner configuration and quota ledgers,
+checks the copies against a private SHA-256 inventory and prints only the new
+directory path. A drill creates another fresh directory and preserves active
+state. Restart the application after the offline copy and check health and
+readiness. Include the exit status in operator monitoring. Schedule the job
+only with an approved snapshot or maintenance window. Retain a tested previous
+release and backup, enforce retention on the dedicated destination and remove
+completed private drill copies after review.
 
 For code rollback, stop the app, verify the previous immutable release and
 activate its ID using the same helper, then start and check liveness/readiness.

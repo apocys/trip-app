@@ -79,6 +79,8 @@ public final class NativeRuntimeChecks extends Instrumentation {
                         .put("port", field("nativePort") != null).put("web", view != null)
                         .put("webVisible", view != null && view.isShown() && view.getWindowVisibility() == View.VISIBLE)
                         .put("windowFocused", view != null && view.hasWindowFocus())
+                        .put("pageAccessible", view != null && view.getImportantForAccessibility() != View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS)
+                        .put("pageFocusable", view != null && view.isFocusable())
                         .put("nativeOverlayVisible", overlay != null && overlay.isShown())
                         .put("nativeRetryVisible", hasRetryButton(overlay))
                         .put("pageProgress", view == null ? 0 : view.getProgress());
@@ -303,6 +305,8 @@ public final class NativeRuntimeChecks extends Instrumentation {
         check(terminal.optBoolean("foreground") && terminal.optBoolean("windowFocused") && terminal.optBoolean("nativeRetryVisible")
                 && terminal.optBoolean("nativeOverlayVisible") && !terminal.optBoolean("pageReady") && !terminal.optBoolean("port"),
                 "terminal failure stays blocking after visible commit and finished-load callbacks");
+        check(!terminal.getBoolean("pageAccessible") && !terminal.getBoolean("pageFocusable"),
+                "native recovery isolates the failed document from screen readers and keyboard navigation");
         output.putString("failureScreenshot", capture("android-native-error.png"));
         terminal.put("testOnly", true).put("statusCode", 404).put("path", "/test-only-missing");
         output.putString("failureReport", terminal.toString());
@@ -331,6 +335,9 @@ public final class NativeRuntimeChecks extends Instrumentation {
         } while (!recovered && SystemClock.elapsedRealtime() < deadline);
         check(recovered, "genuine native Retry returns to the fixture with a fresh ready bridge");
         requireVisibleNativePage();
+        JSONObject restored = state();
+        check(restored.getBoolean("pageAccessible") && restored.getBoolean("pageFocusable"),
+                "successful retry restores the page to keyboard and accessibility navigation");
         JSONObject retryPage = readPage("({origin:location.origin,path:location.pathname,marker:document.body.innerText.includes('TEST ONLY')})");
         check(BuildConfig.APP_ORIGIN.equals(retryPage.optString("origin")) && "/".equals(retryPage.optString("path"))
                 && retryPage.optBoolean("marker"), "Retry visibly recovered the expected TEST ONLY root page");
@@ -359,7 +366,7 @@ public final class NativeRuntimeChecks extends Instrumentation {
                 "actual share promise reports presented true and shared false");
         JSONObject page = state();
         check(page.optBoolean("foreground") && page.optBoolean("pageReady") && page.optBoolean("port")
-                && "app.miloroute".equals(activePackage()), "returned test app has a committed page and active native channel");
+                && "app.miloroute".equals(waitActivePackage("app.miloroute")), "returned test app has a committed page and active native channel");
         check(positive.optInt("readyCount") >= 2, "returned page received a fresh native-ready event");
         tapFixtureButton("haptic");
         positive = waitPositive(false);

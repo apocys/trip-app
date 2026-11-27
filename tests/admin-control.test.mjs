@@ -80,6 +80,16 @@ test('owner sessions protect reads/writes, retain no-store headers, expire and l
   assert.equal((await(await f.request('/api/admin/session',{session:next})).json()).authenticated,false);
 });
 
+test('owner status distinguishes the active routing engine from the TomTom switch',async t=>{
+  const snapshot=standardSnapshot();
+  snapshot.capabilities.routing={routingProvider:'ign',routing:'configured',geocoding:'enabled',endpoint:'private.example'};
+  snapshot.readiness.gates.routingBudget=true;
+  const f=await fixture(t,{snapshot:()=>snapshot}),session=await f.login();
+  const status=await(await f.request('/api/admin/status',{session})).json();
+  assert.deepEqual(status.routeConfiguration,{provider:'ign',mode:'configured',budgetAvailable:true});
+  assert.equal(status.providers.find(row=>row.id==='routing').enabled,false);
+});
+
 test('exact origin, CSRF, schema and body limits reject before state mutation',async t=>{
   const f=await fixture(t),s=await f.login(),before=await readFile(path.join(f.stateDir,'settings.json'),'utf8');
   // Call the request helper directly so explicit adversarial headers are exercised.
@@ -232,4 +242,17 @@ test('CLI generated owner password stays private and existing bootstrap is never
   const run=()=>spawnSync(process.execPath,['scripts/admin-setup.mjs','--state-dir',stateDir,'--generate','--password-file',passwordFile],{cwd:process.cwd(),encoding:'utf8'});
   const first=run();assert.equal(first.status,0,first.stderr);const password=(await readFile(passwordFile,'utf8')).trim();assert.equal(password.length,43);assert.equal((await lstat(passwordFile)).mode&0o777,0o600);assert.equal((first.stdout+first.stderr).includes(password),false);
   const auth=await readFile(path.join(stateDir,'auth.json'),'utf8'),second=run();assert.equal(second.status,1);assert.equal(await readFile(path.join(stateDir,'auth.json'),'utf8'),auth);assert.equal((second.stdout+second.stderr).includes(password),false);
+});
+
+test('owner can raise the local directory budget without enabling motorway calls; previous settings remain readable after switching sources',async t=>{
+  const f=await fixture(t,{env:{TRIP_RESTAURANT_GEOPACKAGE:'/private/restaurant.gpkg',TRIP_RESTAURANT_FORMAT:'geodatamine-france',
+    TRIP_RESTAURANT_SOURCE_APPROVED:'true',TRIP_ADMIN_ENABLE_ALLOWLIST:'restaurants',TRIP_PROVIDER_BUDGET_FILE:'/private/test-ledger'}});
+  const session=await f.login();
+  assert.equal((await config(f,session,{revision:0,providerId:'restaurants',enabled:true,limits:{daily:500,monthly:2000}})).status,200);
+  const local=f.control.getEnvironment();assert.equal(local.env.TRIP_RESTAURANTS_DAILY_LIMIT,'500');
+  assert.equal(local.env.TRIP_MOTORWAY_AREAS_ENABLED,'false');
+  const active=await createAdminControl({env:{...f.env,TRIP_RESTAURANT_FORMAT:'overpass',TRIP_RESTAURANT_ENDPOINT:'https://approved.example/query'},publicDir:f.publicDir});
+  assert.equal(active.getEnvironment().env.TRIP_RESTAURANTS_DAILY_LIMIT,'38');
+  const network=await fixture(t),other=await network.login();
+  assert.equal((await config(network,other,{revision:0,providerId:'restaurants',limits:{daily:39,monthly:100}})).status,400);
 });

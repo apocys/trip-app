@@ -1,3 +1,5 @@
+import {localMealSource} from './restaurant-geopackage.mjs';
+import {tollAccessCurrent} from './tolls.mjs';
 import {constants} from 'node:fs';
 import {lstat, mkdir, open, realpath, rename, rmdir, unlink} from 'node:fs/promises';
 import path from 'node:path';
@@ -145,7 +147,7 @@ function validateStoredSettings(value) {
 function validIso(value) { return typeof value === 'string' && Number.isFinite(Date.parse(value)) && new Date(Date.parse(value)).toISOString() === value; }
 function validLimit(key, value) {
   if (typeof value !== 'string' || !/^[1-9]\d{0,6}$/.test(value)) return false;
-  const maximum = key.startsWith('TRIP_GOOGLE_') ? 999999 : key === 'TRIP_RESTAURANTS_DAILY_LIMIT' ? 38 : 1000000;
+  const maximum = key.startsWith('TRIP_GOOGLE_') ? 999999 : 1000000;
   return Number(value) <= maximum;
 }
 function mergedEnvironment(base, values, holdUnsupportedKey = false) {
@@ -155,6 +157,7 @@ function mergedEnvironment(base, values, holdUnsupportedKey = false) {
     if(base.TRIP_OVERPASS_CH_KEY===undefined)delete env.TRIP_OVERPASS_CH_KEY;
     else env.TRIP_OVERPASS_CH_KEY=base.TRIP_OVERPASS_CH_KEY;
   }
+  if (!localMealSource(env) && numericLimit(env.TRIP_RESTAURANTS_DAILY_LIMIT) > 38) env.TRIP_RESTAURANTS_DAILY_LIMIT = '38';
   return env;
 }
 function activationList(env) {
@@ -177,7 +180,7 @@ function limitPrefix(row) { return row.id === 'google' ? 'TRIP_GOOGLE_VENUE' : r
 function numericLimit(value) { return typeof value === 'string' && /^\d{1,7}$/.test(value) && Number(value) <= 1000000 ? Number(value) : null; }
 function keyPresent(row, env) { return row.credential ? Boolean(KEY_VALIDATORS[row.credential](env[row.credential])) : true; }
 function managedMeals(env) { return env.TRIP_RESTAURANT_ENDPOINT===OVERPASS_CH_ENDPOINT && [undefined,'','overpass'].includes(env.TRIP_RESTAURANT_FORMAT); }
-function prerequisites(row, env, base, list) {
+function prerequisites(row, env, base, list, at) {
   const checks = [];
   const add = (label, met) => checks.push({label, met:Boolean(met)});
   if (row.readOnly) return checks;
@@ -188,13 +191,14 @@ function prerequisites(row, env, base, list) {
     add('Positive daily and monthly admission limits are configured', numericLimit(env[`${prefix}_DAILY_LIMIT`]) > 0 && numericLimit(env[`${prefix}_MONTHLY_LIMIT`]) > 0);
     add('A private persistent admission ledger is configured', configured(env[row.id === 'google' ? 'TRIP_GOOGLE_VENUE_ADMISSION_FILE' : 'TRIP_PROVIDER_BUDGET_FILE']));
   }
+  if (row.id === 'tolls') add('TollGuru access is within the approved time window', tollAccessCurrent(env,at));
   if (row.id === 'hotels') {
     const mode = env.TRIP_LITEAPI_ENV;
     add('The key matches the selected sandbox or production environment', ['sandbox','production'].includes(mode) && keyPresent(row,env) && (mode === 'production' ? env.TRIP_LITEAPI_KEY.startsWith('prod_') : /^(?:sand_|sandbox_)/.test(env.TRIP_LITEAPI_KEY)));
     if (mode === 'production') add('Read-only hotel usage is approved by the operator', env.TRIP_LITEAPI_READ_ONLY_APPROVED === 'true');
   }
   if (row.id === 'restaurants') {
-    add('The operator configured a permitted discovery source', configured(env.TRIP_RESTAURANT_ENDPOINT));
+    add('The operator configured a permitted discovery source', configured(env.TRIP_RESTAURANT_ENDPOINT) || localMealSource(env));
     if(configured(env.TRIP_OVERPASS_CH_KEY)&&!managedMeals(env))add('The saved Overpass.ch key is held until the operator selects its fixed endpoint',false);
     add('The production restaurant source is approved', env.NODE_ENV !== 'production' || env.TRIP_RESTAURANT_SOURCE_APPROVED === 'true');
   }
@@ -210,7 +214,7 @@ function prerequisites(row, env, base, list) {
   if (['geography','routing'].includes(row.id)) add('IGN address usage is approved for production', env.NODE_ENV !== 'production' || env.TRIP_IGN_USAGE_APPROVED === 'true');
   return checks;
 }
-function recordValues(row, input, settings, base, list) {
+function recordValues(row, input, settings, base, list, at) {
   if (!allowedKeys(input, ['revision','providerId','enabled','values','limits']) || !count(input.revision) || input.providerId !== row.id || row.readOnly) invalidConfig();
   const values = {...settings.values}, fields = [];
   if (input.values !== undefined) {
@@ -234,7 +238,7 @@ function recordValues(row, input, settings, base, list) {
     const prefix = limitPrefix(row);
     for (const [name, value] of Object.entries(input.limits)) {
       const key = `${prefix}_${name.toUpperCase()}_LIMIT`;
-      if (!Number.isSafeInteger(value) || !validLimit(key, String(value))) invalidConfig();
+      if (!Number.isSafeInteger(value) || !validLimit(key, String(value)) || key === 'TRIP_RESTAURANTS_DAILY_LIMIT' && !localMealSource(base) && value > 38) invalidConfig();
       values[key] = String(value);
     }
     fields.push('limits');
@@ -242,13 +246,13 @@ function recordValues(row, input, settings, base, list) {
   if (input.enabled !== undefined) {
     if (typeof input.enabled !== 'boolean' || input.enabled && !allowedActivation(row, base, list)) invalidConfig();
     values[row.flag] = String(input.enabled);
-    if (row.id === 'restaurants') values.TRIP_MOTORWAY_AREAS_ENABLED = String(input.enabled);
+    if (row.id === 'restaurants') values.TRIP_MOTORWAY_AREAS_ENABLED = String(input.enabled && !localMealSource(base));
     fields.push('enabled');
   }
   if (!fields.length) invalidConfig();
   const env = mergedEnvironment(base, values);
   if (row.id === 'hotels' && (fields.includes('credential') || fields.includes('environment') || input.enabled===true) && configured(env.TRIP_LITEAPI_KEY) && (!keyPresent(row,env) || !['sandbox','production'].includes(env.TRIP_LITEAPI_ENV) || (env.TRIP_LITEAPI_ENV === 'production') !== env.TRIP_LITEAPI_KEY.startsWith('prod_'))) invalidConfig();
-  if (input.enabled === true && prerequisites(row,mergedEnvironment(base,values,true),base,list).some(check => !check.met)) invalidConfig();
+  if (input.enabled === true && prerequisites(row,mergedEnvironment(base,values,true),base,list,at).some(check => !check.met)) invalidConfig();
   return {values, fields:[...new Set(fields)]};
 }
 
@@ -359,11 +363,12 @@ export async function createAdminControl({env = process.env, now = Date.now, pub
   }
   function currentStatus(snapshot, applySupported) {
     const saved = mergedEnvironment(base,settings.values), active = appliedEnvironment, budget = snapshot?.budget;
+    const at = safeClock(now);
     const providers = CATALOG.map(row => {
       const prefix = limitPrefix(row), usage = row.id === 'google' ? snapshot?.googleAdmissions : budget?.providers?.[row.budget];
-      const checks = prerequisites(row,saved,base,allowlist);
+      const checks = prerequisites(row,saved,base,allowlist,at);
       if (row.budget) checks.push({label:'The admission ledger is readable',met:count(usage?.dailyUsed)&&count(usage?.monthlyUsed)});
-      const activeChecks = prerequisites(row,active,base,allowlist);
+      const activeChecks = prerequisites(row,active,base,allowlist,at);
       if (row.budget) {
         activeChecks.push({label:'The admission ledger is readable',met:count(usage?.dailyUsed)&&count(usage?.monthlyUsed)});
         activeChecks.push({label:'Daily and monthly admission allowance remains',met:count(usage?.dailyUsed)&&count(usage?.monthlyUsed)&&numericLimit(active[`${prefix}_DAILY_LIMIT`])>usage.dailyUsed&&numericLimit(active[`${prefix}_MONTHLY_LIMIT`])>usage.monthlyUsed});
@@ -373,13 +378,19 @@ export async function createAdminControl({env = process.env, now = Date.now, pub
       activeChecks.push({label:'The active runtime provider is configured',met:runtimeReady});
       const operational=flagEnabled(row,active)&&activeChecks.every(check=>check.met);
       const relevant = [row.flag,row.credential,...(prefix?[`${prefix}_DAILY_LIMIT`,`${prefix}_MONTHLY_LIMIT`]:[]),...(row.id==='hotels'?['TRIP_LITEAPI_ENV']:[]),...(row.id==='restaurants'?['TRIP_MOTORWAY_AREAS_ENABLED']:[])].filter(Boolean);
-      return {id:row.id,name:row.id==='restaurants'&&!managedMeals(active)?'Meals and motorway areas':row.name,description:row.description,portalUrl:row.portalUrl,readOnly:row.readOnly===true,toggleAllowed:!row.readOnly&&(allowedActivation(row,base,allowlist)||flagEnabled(row,active)||flagEnabled(row,saved)),enabled:flagEnabled(row,active),operational,activePrerequisites:activeChecks,activeBlockers:activeChecks.filter(check=>!check.met).map(check=>check.label),requestedEnabled:flagEnabled(row,saved),pending:relevant.some(key=>appliedValues[key]!==settings.values[key]),credentials:row.credential?[{name:row.credential,label:row.id==='restaurants'&&!managedMeals(saved)?'Overpass.ch API key (optional; held until operator selects this service)':row.label,required:row.id!=='restaurants'||managedMeals(saved),present:keyPresent(row,active),savedPresent:keyPresent(row,saved)}]:[],prerequisites:checks,blockers:checks.filter(check=>!check.met).map(check=>check.label),dailyUsed:count(usage?.dailyUsed)?usage.dailyUsed:null,monthlyUsed:count(usage?.monthlyUsed)?usage.monthlyUsed:null,dailyLimit:prefix?numericLimit(saved[`${prefix}_DAILY_LIMIT`]):null,monthlyLimit:prefix?numericLimit(saved[`${prefix}_MONTHLY_LIMIT`]):null,activeDailyLimit:prefix?numericLimit(active[`${prefix}_DAILY_LIMIT`]):null,activeMonthlyLimit:prefix?numericLimit(active[`${prefix}_MONTHLY_LIMIT`]):null,...(row.id==='hotels'?{environment:['sandbox','production'].includes(active.TRIP_LITEAPI_ENV)?active.TRIP_LITEAPI_ENV:null,requestedEnvironment:['sandbox','production'].includes(saved.TRIP_LITEAPI_ENV)?saved.TRIP_LITEAPI_ENV:null}:{}),...(row.id==='restaurants'?{sourceMode:managedMeals(active)?'managed-overpass-ch':configured(active.TRIP_RESTAURANT_ENDPOINT)?'operator-managed':'not-configured'}:{})};
+      return {id:row.id,name:row.id==='restaurants'&&!managedMeals(active)?'Meals and motorway areas':row.name,description:row.description,portalUrl:row.portalUrl,readOnly:row.readOnly===true,toggleAllowed:!row.readOnly&&(allowedActivation(row,base,allowlist)||flagEnabled(row,active)||flagEnabled(row,saved)),enabled:flagEnabled(row,active),operational,activePrerequisites:activeChecks,activeBlockers:activeChecks.filter(check=>!check.met).map(check=>check.label),requestedEnabled:flagEnabled(row,saved),pending:relevant.some(key=>appliedValues[key]!==settings.values[key]),credentials:row.credential?[{name:row.credential,label:row.id==='restaurants'&&!managedMeals(saved)?'Overpass.ch API key (optional; held until operator selects this service)':row.label,required:row.id!=='restaurants'||managedMeals(saved),present:keyPresent(row,active),savedPresent:keyPresent(row,saved)}]:[],prerequisites:checks,blockers:checks.filter(check=>!check.met).map(check=>check.label),dailyUsed:count(usage?.dailyUsed)?usage.dailyUsed:null,monthlyUsed:count(usage?.monthlyUsed)?usage.monthlyUsed:null,dailyLimit:prefix?numericLimit(saved[`${prefix}_DAILY_LIMIT`]):null,monthlyLimit:prefix?numericLimit(saved[`${prefix}_MONTHLY_LIMIT`]):null,activeDailyLimit:prefix?numericLimit(active[`${prefix}_DAILY_LIMIT`]):null,activeMonthlyLimit:prefix?numericLimit(active[`${prefix}_MONTHLY_LIMIT`]):null,...(row.id==='hotels'?{environment:['sandbox','production'].includes(active.TRIP_LITEAPI_ENV)?active.TRIP_LITEAPI_ENV:null,requestedEnvironment:['sandbox','production'].includes(saved.TRIP_LITEAPI_ENV)?saved.TRIP_LITEAPI_ENV:null}:{}),...(row.id==='restaurants'?{localSnapshot:localMealSource(active),sourceMode:managedMeals(active)?'managed-overpass-ch':(configured(active.TRIP_RESTAURANT_ENDPOINT)||localMealSource(active))?'operator-managed':'not-configured'}:{})};
     });
     const usageRows = ['hotels','tolls','ev','routing','restaurants'].map(id=>budget?.providers?.[id]).concat(snapshot?.googleAdmissions);
     const total = field => {const value=usageRows.every(row=>count(row?.[field]))?usageRows.reduce((sum,row)=>sum+row[field],0):null;return count(value)?value:null;};
     const rawReadiness = snapshot?.readiness;
     const readiness = {status:['ready','not-ready','busy'].includes(rawReadiness?.status)?rawReadiness.status:'unknown',productionReady:false,fullProductReady:false,upstreamHealth:'not-probed',gates:Object.fromEntries(['configuredRouting','routingBudget','addressUsage','visualRights','privacyReview'].map(key=>[key,typeof rawReadiness?.gates?.[key]==='boolean'?rawReadiness.gates[key]:null]))};
-    return {savedRevision:settings.revision,appliedRevision,restartRequired:settings.revision!==appliedRevision,applySupported,applying,lastAppliedAt,providers,kpis:{uptimeSeconds:optionalNumber(snapshot?.metrics?.uptimeSeconds),apiRequests:optionalNumber(snapshot?.metrics?.apiRequests),serverErrors:optionalNumber(snapshot?.metrics?.serverErrors),meanResponseMs:optionalNumber(snapshot?.metrics?.meanResponseMs),enabledProviders:providers.filter(row=>row.enabled).length,providerCount:providers.length,dailyAdmissions:total('dailyUsed'),monthlyAdmissions:total('monthlyUsed')},readiness,audit:structuredClone(settings.audit)};
+    const road=snapshot?.capabilities?.routing;
+    const routeConfiguration={
+      provider:['osrm','tomtom','ign'].includes(road?.routingProvider)?road.routingProvider:null,
+      mode:['configured','disabled','reference'].includes(road?.routing)?road.routing:'unknown',
+      budgetAvailable:readiness.gates.routingBudget
+    };
+    return {routeConfiguration,savedRevision:settings.revision,appliedRevision,restartRequired:settings.revision!==appliedRevision,applySupported,applying,lastAppliedAt,providers,kpis:{uptimeSeconds:optionalNumber(snapshot?.metrics?.uptimeSeconds),apiRequests:optionalNumber(snapshot?.metrics?.apiRequests),serverErrors:optionalNumber(snapshot?.metrics?.serverErrors),meanResponseMs:optionalNumber(snapshot?.metrics?.meanResponseMs),enabledProviders:providers.filter(row=>row.enabled).length,providerCount:providers.length,dailyAdmissions:total('dailyUsed'),monthlyAdmissions:total('monthlyUsed')},readiness,audit:structuredClone(settings.audit)};
   }
 
   async function handle(req, res, context) {
@@ -437,7 +448,7 @@ export async function createAdminControl({env = process.env, now = Date.now, pub
             const current=validateStoredSettings(await readPrivate(filename));
             if(!count(input?.revision)||input.revision!==current.revision)throw new AdminRequestError(409,'ADMIN_CONFIG_CONFLICT','Settings changed. Reload before saving.');
             const row=CATALOG.find(row=>row.id===input?.providerId);if(!row)invalidConfig();
-            const next=recordValues(row,input,current,base,allowlist);
+            const next=recordValues(row,input,current,base,allowlist,safeClock(now));
             if(current.revision===Number.MAX_SAFE_INTEGER)throw new AdminSetupError();
             const revision=current.revision+1,entry={at:new Date(safeClock(now)).toISOString(),action:'configuration-saved',providerId:row.id,revision,fields:next.fields};
             const updated={version:1,revision,values:next.values,audit:[...current.audit,entry].slice(-MAX_AUDIT)};

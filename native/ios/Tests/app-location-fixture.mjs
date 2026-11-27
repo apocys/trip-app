@@ -37,7 +37,7 @@ export function createAppLocationFixture({key,cert,runId=randomUUID()}) {
    return {status:'ready',...structuredClone(input),waypoints:structuredClone(input.waypoints??[]),source:{...source},providerMode:'reference',dataMode:'provider-reference',fetchedAt:new Date().toISOString(),routes:[{id:'test-only-gps-lyon-'+createHash('sha256').update(JSON.stringify(input)).digest('hex').slice(0,16),distanceMeters:460000,durationSeconds:18000,geometry:{type:'LineString',coordinates},legs,guidance:{status:'unavailable',steps:[]}}]};
   }
  };
- const noData=name=>async(...args)=>{calls[name].push({args:structuredClone(args),receivedAt:new Date().toISOString()});return {status:'unavailable',stations:[],sourceUrl:source.url,disclosure:'TEST ONLY no supplier data.'};};
+ const noData=name=>async(...args)=>{calls[name].push({args:structuredClone(args.slice(0,-1)),receivedAt:new Date().toISOString()});return {status:'unavailable',stations:[],sourceUrl:source.url,disclosure:'TEST ONLY no supplier data.'};};
  const app=createApp({env,apiLimit:500,geographyProvider,fuelProvider:{query:noData('fuel')},chargingProvider:{query:noData('charging')},placesProvider:async()=>[]});
  const server=https.createServer({key,cert},(request,response)=>{
   const path=new URL(request.url,'https://127.0.0.1').pathname;

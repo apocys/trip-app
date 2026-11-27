@@ -1,3 +1,4 @@
+import {localMealSource} from './restaurant-geopackage.mjs';
 import { constants } from 'node:fs';
 import { access, lstat, mkdir, open, rename, rmdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
@@ -196,7 +197,7 @@ export function createProviderBudget({ env = process.env, now = () => Date.now()
   const limits = Object.fromEntries(PROVIDERS.map(provider => {
     const prefix = `TRIP_${provider.toUpperCase()}`;
     const dailyLimit = parseLimit(env[`${prefix}_DAILY_LIMIT`]);
-    return [provider, { dailyLimit: provider === 'restaurants' && dailyLimit !== null ? Math.min(dailyLimit, RESTAURANT_DAILY_MAXIMUM) : dailyLimit, monthlyLimit: parseLimit(env[`${prefix}_MONTHLY_LIMIT`]) }];
+    return [provider, { dailyLimit: provider === 'restaurants' && !localMealSource(env) && dailyLimit !== null ? Math.min(dailyLimit, RESTAURANT_DAILY_MAXIMUM) : dailyLimit, monthlyLimit: parseLimit(env[`${prefix}_MONTHLY_LIMIT`]) }];
   }));
   const configured = provider => limits[provider].dailyLimit > 0 && limits[provider].monthlyLimit > 0;
   const production=env.NODE_ENV==='production';

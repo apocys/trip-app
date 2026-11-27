@@ -1,3 +1,4 @@
+import {IGN_ROUTE_SOURCE} from '../public/ign-route-source.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createEnergyTripService} from '../server/energy-trip.mjs';
@@ -204,4 +205,13 @@ test('response byte truncation cannot claim an exhaustive budget excess from ret
 test('an active cap with no feasible witness remains unverified instead of vacuously exceeding',()=>{
   const current=fixture();current.input.vehicle.kind='ev';current.input.stops[0].energyOffers[0].fromMilliUnits=1001;current.input.ranking.maxCashCostCents=0;
   const result=current.service.energyTrip(current.input);assert.equal(result.status,'no-feasible');assert.deepEqual(result.plans,[]);assert.equal(result.budget.status,'unverified');assert.equal(result.recommendationBasis,'cash-budget-unverified');assert.equal(result.recommendedPlanId,null);
+});
+
+test('energy estimates retain dated IGN credit from the configured routing service',()=>{
+  const {service,input,entry}=fixture();
+  const source={...IGN_ROUTE_SOURCE,attribution:IGN_ROUTE_SOURCE.attribution+' · 2026-11-26'};
+  Object.assign(entry.result,{source:{...source,privateField:'discard'},providerMode:'configured',routingProvider:'ign'});
+  assert.deepEqual(service.energyTrip(input).routeSource,source);
+  entry.result.source.attribution='Unrecognized';
+  invalid(()=>service.energyTrip(input));
 });

@@ -353,3 +353,118 @@ test('HTTP stop requests preserve ordered labels and reject invalid waypoints be
  assert.equal(calls.length,0);
  const response=await post(stopRequest);assert.equal(response.status,200);assert.deepEqual(calls,[stopRequest]);assert.deepEqual((await response.json()).waypoints,stopRequest.waypoints);
 });
+
+const ignTrip = { origin: { label: 'Annecy', coordinates: [6.12,45.9] }, destination: { label: 'Chessy', coordinates: [2.76,48.88] },
+  waypoints: [{ label: 'First private label', coordinates: [4.84,46.78] }, { label: 'Second private label', coordinates: [3.57,47.79] }] };
+const ignPoints = [ignTrip.origin,...ignTrip.waypoints,ignTrip.destination].map(point=>point.coordinates);
+function ignResponse(points=ignPoints) {
+  const portions = points.slice(1).map((end,i)=>({ start:points[i].join(','), end:end.join(','), distance:2000, duration:300 }));
+  return {resource:'bdtopo-osrm', resourceVersion:'2026-11-25', profile:'car', optimization:'fastest', crs:'EPSG:4326',
+    distanceUnit:'meter', timeUnit:'second', start:points[0].join(','), end:points.at(-1).join(','),
+    distance:2000*portions.length, duration:300*portions.length, portions, geometry:{type:'LineString',coordinates:structuredClone(points)}};
+}
+const ignEnv = {NODE_ENV:'production',TRIP_IGN_USAGE_APPROVED:'true',TRIP_ROUTING_PROVIDER:'ign'};
+
+test('IGN production road uses an explicit France provider, ordered coordinate-only requests and dated attribution',async t=>{
+  const {isIgnRouteSource} = await import('../public/ign-route-source.mjs');
+  let calls=0;
+  const geo=createGeographyProvider({env:ignEnv,lanes:lanes(),fetchImpl:async(url,options)=>{
+    calls++;
+    const upstream=new URL(url);
+    assert.equal(upstream.origin+upstream.pathname,'https://data.geopf.fr/navigation/itineraire');
+    assert.equal(upstream.searchParams.get('start'),'6.12,45.9');
+    assert.equal(upstream.searchParams.get('end'),'2.76,48.88');
+    assert.equal(upstream.searchParams.get('intermediates'),'4.84,46.78|3.57,47.79');
+    assert.equal(upstream.searchParams.get('profile'),'car');
+    assert.equal(upstream.searchParams.get('distanceUnit'),'meter');
+    assert.equal(upstream.searchParams.get('timeUnit'),'second');
+    assert.ok(!url.includes('private')&&!url.includes('Annecy'));
+    assert.equal(options.redirect,'error');
+    return Response.json(ignResponse());
+  }});
+  const base=await fixture(t,geo);
+  const response=await fetch(base+'/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ignTrip)});
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.status,'ready');
+  assert.equal(result.routingProvider,'ign');
+  assert.equal(result.traffic,'unknown');
+  assert.ok(result.quoteToken);
+  assert.ok(isIgnRouteSource(result.source));
+  assert.ok(!isIgnRouteSource({...result.source,attribution:'untrusted'}));
+  assert.match(result.source.attribution,/2026-11-25$/);
+  assert.deepEqual(result.routes[0].legs,Array(3).fill({distanceMeters:2000,durationSeconds:300}));
+  assert.deepEqual(result.routes[0].geometry.coordinates,ignPoints);
+  assert.deepEqual(result.snappedPoints.map(point=>point.distanceMeters),[0,0,0,0]);
+  assert.deepEqual(result.routes[0].guidance,{status:'unavailable',steps:[]});
+  assert.equal(result.routes[0].tolls.costCents,null);
+  const duplicate=await geo.route({...ignTrip,origin:{...ignTrip.origin,label:'Changed private label'}});
+  assert.equal(duplicate.fromCache,true);
+  assert.equal(duplicate.origin.label,'Changed private label');
+  assert.equal(calls,1);
+});
+
+test('IGN keeps geography controls and cannot silently activate a disabled or unselected provider',async()=>{
+  for(const env of [{...ignEnv,TRIP_GEOGRAPHY_ENABLED:'false'},{...ignEnv,TRIP_IGN_USAGE_APPROVED:'false'},{NODE_ENV:'production',TRIP_IGN_USAGE_APPROVED:'true'}]){
+    const geo=createGeographyProvider({env,lanes:lanes(),fetchImpl:async()=>assert.fail('no upstream call')});
+    assert.equal((await geo.route(ignTrip)).status,'disabled');
+    assert.equal(geo.capabilities().routing,'disabled');
+  }
+});
+
+test('IGN rejects inconsistent route data and distant snaps',async()=>{
+  for(const [change,status] of [
+    [r=>{r.distanceUnit='kilometer';},'unavailable'],
+    [r=>{r.timeUnit='minute';},'unavailable'],
+    [r=>{r.resourceVersion='<untrusted>';},'unavailable'],
+    [r=>{r.portions.pop();},'unavailable'],
+    [r=>{r.portions[1].start='0,0';},'unavailable'],
+    [r=>{r.distance=120;},'unavailable'],
+    [r=>{r.geometry.coordinates.splice(1,1);},'unavailable'],
+    [r=>{r.geometry.coordinates.reverse();},'unavailable'],
+    [r=>{r.geometry.coordinates[1]=[1,90];r.portions[0].end='1,90';r.portions[1].start='1,90';},'no-route']
+  ]){
+    const payload=ignResponse();
+    change(payload);
+    const geo=createGeographyProvider({env:ignEnv,lanes:lanes(),fetchImpl:async()=>Response.json(payload)});
+    const result=await geo.route(ignTrip);
+    assert.equal(result.status,status);
+    assert.deepEqual(result.routes,[]);
+  }
+});
+
+test('IGN keeps snapped stops in a long returned road within the existing saved-route size limit',async()=>{
+  const points=[[2,48],[2.1,48],[2.2,48]],response=ignResponse(points);
+  const geometry=Array.from({length:22001},(_,i)=>[2+i/110000,48]);
+  response.geometry.coordinates=geometry;
+  const geo=createGeographyProvider({env:ignEnv,lanes:lanes(),fetchImpl:async()=>Response.json(response)});
+  const point=i=>({label:'Selected point',coordinates:points[i]});
+  const route=await geo.route({origin:point(0),destination:point(2),waypoints:[point(1)]});
+  assert.equal(route.status,'ready');
+  const shape=route.routes[0].geometry.coordinates;
+  assert.ok(shape.length<=20000);
+  assert.ok(shape.some(p=>Math.abs(p[0]-2.1)<0.00003));
+  assert.deepEqual([shape[0],shape.at(-1)],[points[0],points[2]]);
+});
+
+test('IGN reported steps establish a timed meal location and retain absent bearings',async()=>{
+  const {roadPositionAtLegTime}=await import('../shared/road-stops.mjs');
+  const timed=ignResponse();
+  timed.portions.forEach((portion,i)=>{
+    const start=ignPoints[i],end=ignPoints[i+1];
+    portion.steps=[{distance:portion.distance,duration:portion.duration,instruction:{type:'depart',modifier:'straight'},geometry:{type:'LineString',coordinates:[start,end]}},
+      {distance:0,duration:0,instruction:{type:'arrive'},geometry:{type:'LineString',coordinates:[end,end]}}];
+  });
+  const geo=()=>createGeographyProvider({env:ignEnv,lanes:lanes(),fetchImpl:async()=>Response.json(timed)});
+  const result=await geo().route(ignTrip),road=result.routes[0];
+  assert.equal(road.guidance.status,'ready');
+  assert.equal(road.guidance.steps.length,6);
+  assert.equal(road.guidance.steps[0].maneuver.bearingBefore,null);
+  assert.equal(road.guidance.steps[0].maneuver.bearingAfter,null);
+  assert.equal(roadPositionAtLegTime(road,{legIndex:1,elapsedSeconds:150}).planningBasis,'provider-step-time');
+  timed.portions[1].steps[0].geometry.coordinates.splice(1,0,[9,40]);
+  const damaged=await geo().route(ignTrip);
+  assert.equal(damaged.status,'ready');
+  assert.equal(damaged.routes[0].guidance.status,'unavailable');
+  assert.equal(roadPositionAtLegTime(damaged.routes[0],{legIndex:1,elapsedSeconds:150}),null);
+});

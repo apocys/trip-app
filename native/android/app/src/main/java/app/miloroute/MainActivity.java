@@ -50,6 +50,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -68,7 +69,9 @@ public final class MainActivity extends Activity {
     private URI origin;
     private FrameLayout root;
     private TrustedWebView web;
-    private LinearLayout status;
+    private ScrollView status;
+    private int pageFocusable, pageDescendantFocusability, pageAccessibility;
+    private boolean pageFocusableInTouchMode;
     private ImageView mascot;
     private ObjectAnimator animation;
     private WebMessagePort nativePort;
@@ -134,6 +137,10 @@ public final class MainActivity extends Activity {
 
     private void createWebView() {
         web = new TrustedWebView();
+        pageFocusable = web.getFocusable();
+        pageFocusableInTouchMode = web.isFocusableInTouchMode();
+        pageDescendantFocusability = web.getDescendantFocusability();
+        pageAccessibility = web.getImportantForAccessibility();
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web.setBackgroundColor(Color.rgb(250, 251, 246));
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
@@ -227,23 +234,43 @@ public final class MainActivity extends Activity {
     private void showStatus(int titleId, int bodyId, boolean retry, boolean loading) {
         hideStatus();
         statusLoading = loading;
-        status = new LinearLayout(this);
+        ImageView illustration = new ImageView(this);
+        status = new ScrollView(this) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                illustration.setVisibility(View.MeasureSpec.getSize(heightSpec) < dp(380) ? View.GONE : View.VISIBLE);
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
+        status.setFillViewport(true);
         status.setClickable(true);
-        status.setOrientation(LinearLayout.VERTICAL); status.setGravity(Gravity.CENTER);
-        status.setPadding(dp(24), dp(24), dp(24), dp(24));
         status.setBackgroundColor(Color.rgb(250, 251, 246));
-        mascot = new ImageView(this);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setGravity(Gravity.CENTER);
+        content.setPadding(dp(24), dp(24), dp(24), dp(24));
+        status.addView(content);
+        // Keep rendering so WebView can report its first visible commit, while
+        // the blocking native screen owns keyboard and accessibility navigation.
+        if (web != null) {
+            web.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            web.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+            web.setFocusable(false);
+            web.clearFocus();
+        }
+        mascot = illustration;
         mascot.setImageResource(R.drawable.milo); mascot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        status.addView(mascot, new LinearLayout.LayoutParams(dp(156), dp(156)));
+        content.addView(mascot, new LinearLayout.LayoutParams(dp(156), dp(156)));
         TextView title = new TextView(this); title.setText(titleId); title.setTextSize(25); title.setTextColor(Color.rgb(37, 72, 60));
-        title.setGravity(Gravity.CENTER); title.setPadding(0, dp(20), 0, dp(10)); status.addView(title);
+        title.setGravity(Gravity.CENTER); title.setPadding(0, dp(20), 0, dp(10));
+        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        content.addView(title);
         TextView body = new TextView(this); body.setText(bodyId); body.setTextSize(16); body.setGravity(Gravity.CENTER);
-        body.setTextColor(Color.rgb(68, 86, 74)); status.addView(body);
+        body.setTextColor(Color.rgb(68, 86, 74)); content.addView(body);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         if (loading) {
-            ProgressBar progress = new ProgressBar(this); progress.setContentDescription(getString(R.string.loading));
+            ProgressBar progress = new ProgressBar(this); progress.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(32), dp(32)); params.topMargin = dp(24);
-            status.addView(progress, params);
+            content.addView(progress, params);
             if (animationsEnabled()) {
                 animation = ObjectAnimator.ofFloat(mascot, View.TRANSLATION_Y, 0, -dp(6), 0);
                 animation.setDuration(1800); animation.setRepeatCount(ObjectAnimator.INFINITE); animation.start();
@@ -251,8 +278,8 @@ public final class MainActivity extends Activity {
         }
         if (retry) {
             Button button = new Button(this); button.setText(R.string.retry); button.setMinHeight(dp(48));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)); params.topMargin = dp(24);
-            status.addView(button, params); button.setOnClickListener(view -> loadService());
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT); params.topMargin = dp(24);
+            content.addView(button, params); button.setOnClickListener(view -> loadService());
         }
         root.addView(status, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
@@ -264,7 +291,16 @@ public final class MainActivity extends Activity {
     private void hideStatus() {
         statusLoading = false;
         if (animation != null) { animation.cancel(); animation = null; }
-        if (status != null) { root.removeView(status); status = null; }
+        if (status != null) {
+            root.removeView(status);
+            status = null;
+            if (web != null) {
+                web.setFocusableInTouchMode(pageFocusableInTouchMode);
+                web.setFocusable(pageFocusable);
+                web.setDescendantFocusability(pageDescendantFocusability);
+                web.setImportantForAccessibility(pageAccessibility);
+            }
+        }
     }
     private boolean trustedActive() {
         return foreground && pageReady && web != null && NativeURLPolicy.trusts(web.getUrl(), origin);

@@ -21,6 +21,10 @@ const consistent = (a,b) => Math.abs(a-b)<=Math.max(5,b*.01);
 
 /** Keep valid preview routes usable when their provider cannot supply guidance. */
 export function normalizeOsrmGuidance(candidate,expectedLegs) {
+  return normalizeRoadGuidance(candidate, expectedLegs, true);
+}
+
+function normalizeRoadGuidance(candidate, expectedLegs, requireBearings) {
   try {
     if(!Number.isInteger(expectedLegs)||expectedLegs<1||expectedLegs>9||!Array.isArray(candidate?.legs)||candidate.legs.length!==expectedLegs)return unavailable();
     const steps=[]; const uniqueCoordinates=new Set(); let totalCoordinates=0, totalDistance=0,totalDuration=0, previousEnd=null;
@@ -38,7 +42,8 @@ export function normalizeOsrmGuidance(candidate,expectedLegs) {
         const type=TYPES.has(maneuver.type)?maneuver.type:'turn';
         if(!['depart','arrive'].includes(type)&&modifier===null)return unavailable();
         if(stepIndex===0&&type!=='depart'||stepIndex===leg.steps.length-1&&type!=='arrive'||stepIndex>0&&type==='depart'||stepIndex<leg.steps.length-1&&type==='arrive')return unavailable();
-        if(!number(maneuver.bearing_before,359)||!Number.isInteger(maneuver.bearing_before)||!number(maneuver.bearing_after,359)||!Number.isInteger(maneuver.bearing_after))return unavailable();
+        if ([maneuver.bearing_before, maneuver.bearing_after].some(value =>
+          (requireBearings || value != null) && (!number(value, 359) || !Number.isInteger(value)))) return unavailable();
         const exit=maneuver.exit===undefined?null:maneuver.exit;
         if(exit!==null&&(!Number.isInteger(exit)||exit<1||exit>99||!['roundabout','rotary','exit roundabout','exit rotary'].includes(type)))return unavailable();
         if(!near(points[0],maneuver.location)||previousEnd&&!near(previousEnd,points[0]))return unavailable();
@@ -58,7 +63,7 @@ export function normalizeOsrmGuidance(candidate,expectedLegs) {
           }
         }
         steps.push({legIndex,stepIndex,name:text(step.name),ref:text(step.ref),destinations:text(step.destinations),distanceMeters:step.distance,durationSeconds:step.duration,
-          geometry:{type:'LineString',coordinates:points.map(point=>point.slice())},maneuver:{type,modifier,location:maneuver.location.slice(),bearingBefore:maneuver.bearing_before,bearingAfter:maneuver.bearing_after,exit},lanes});
+          geometry:{type:'LineString',coordinates:points.map(point=>point.slice())},maneuver:{type,modifier,location:maneuver.location.slice(),bearingBefore:maneuver.bearing_before??null,bearingAfter:maneuver.bearing_after??null,exit},lanes});
         legDistance+=step.distance; legDuration+=step.duration;
       }
       if(!consistent(legDistance,leg.distance)||!consistent(legDuration,leg.duration))return unavailable();
@@ -67,6 +72,38 @@ export function normalizeOsrmGuidance(candidate,expectedLegs) {
     const overview=candidate.geometry?.coordinates;
     if(!number(candidate.distance,50000000)||!number(candidate.duration,10000000)||!consistent(totalDistance,candidate.distance)||!consistent(totalDuration,candidate.duration)||!Array.isArray(overview)||!near(overview[0],steps[0].geometry.coordinates[0])||!near(overview.at(-1),previousEnd))return unavailable();
     return {status:'ready',steps};
+  } catch { return unavailable(); }
+}
+
+// IGN exposes coded instructions and per-step distance/time but omits bearings.
+export function normalizeIgnGuidance(payload, shape) {
+  const overview = payload.geometry.coordinates;
+  const retained = shape.length < overview.length ? new Set(shape.map(point => point.join(','))) : null;
+  let stepCount = 0, cursor = 0;
+  const samePoint = (a, b) => a?.[0] === b[0] && a?.[1] === b[1];
+  try {
+    const legs = payload.portions.map(portion => {
+      if (!Array.isArray(portion.steps) || portion.steps.length < 2 || (stepCount += portion.steps.length) > 2000) throw new Error('provider-steps');
+      const steps = portion.steps.map(step => {
+        const points = step.geometry?.coordinates;
+        if (step.geometry?.type !== 'LineString' || !Array.isArray(points) || points.length < 2 ||
+            !points.every(coordinate) || !TYPES.has(step.instruction?.type)) throw new Error('provider-step');
+        // Step shapes and the overview must describe the same ordered path.
+        for (const point of points) {
+          if (cursor > 0 && samePoint(overview[cursor - 1], point)) continue;
+          if (!samePoint(overview[cursor], point)) throw new Error('provider-step-shape');
+          cursor++;
+          while (cursor < overview.length && samePoint(overview[cursor], point)) cursor++;
+        }
+        const coordinates = retained ? points.filter((point, i) => i === 0 || i === points.length - 1 || retained.has(point.join(','))) : points;
+        return { distance: step.distance, duration: step.duration, name: step.attributes?.name,
+          geometry: {type:'LineString', coordinates}, maneuver: { ...step.instruction, location: points[0] } };
+      });
+      return {distance:portion.distance, duration:portion.duration, steps};
+    });
+    if (cursor !== overview.length) return unavailable();
+    return normalizeRoadGuidance({distance:payload.distance, duration:payload.duration,
+      geometry:{type:'LineString',coordinates:shape}, legs}, legs.length, false);
   } catch { return unavailable(); }
 }
 

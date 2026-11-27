@@ -39,15 +39,20 @@ async function manifestFor(source,commit,schema=2){
  const files={};for(const filename of await runtimeFiles(source,schema))files[filename]=await hashFile(path.join(source,filename));
  return{schema,commit,runtimeSha256:sha(JSON.stringify(files)),files};
 }
+const releaseId = manifest => `${manifest.commit.slice(0,12)}-${manifest.runtimeSha256.slice(0,16)}`;
 async function directories(root){
  await privateDirectory(root);for(const sub of ['releases','shared','shared/state'])await privateDirectory(path.join(root,sub));
 }
-export async function verifyRelease(release){
+export async function verifyRelease(release,{expectedId=path.basename(path.resolve(release))}={}){
  const stats=await lstat(release);if(!stats.isDirectory()||stats.isSymbolicLink())throw new Error('Release must be a real directory.');
+ const inventory=await filesBelow(release,'');
  const manifest=JSON.parse(await readFile(path.join(release,'release.json'),'utf8'));
  if(![1,2].includes(manifest.schema))throw new Error('Unsupported release schema.');
  const actual=await manifestFor(release,manifest.commit,manifest.schema);
  if(manifest.runtimeSha256!==actual.runtimeSha256||JSON.stringify(manifest.files)!==JSON.stringify(actual.files))throw new Error('Release fingerprint mismatch.');
+ if(expectedId!==releaseId(manifest))throw new Error('Release identity differs from its selected directory.');
+ const expectedFiles=[...Object.keys(actual.files),'release.json'].sort();
+ if(JSON.stringify(inventory.sort())!==JSON.stringify(expectedFiles))throw new Error('Release contains unexpected files.');
  return manifest;
 }
 /** Copy only the runtime allowlist. Shared provider state is never copied or reset. */
@@ -56,14 +61,14 @@ export async function stageRelease(source,root,commit){
  if(root===source)throw new Error('Deployment state must be outside the source root.');
  for(const entry of roots)if(root===path.join(source,entry)||root.startsWith(path.join(source,entry)+path.sep))throw new Error('Deployment state must be outside public runtime inputs.');
  await directories(root);
- const manifest=await manifestFor(source,commit),id=`${commit.slice(0,12)}-${manifest.runtimeSha256.slice(0,16)}`;
+ const manifest=await manifestFor(source,commit),id=releaseId(manifest);
  const destination=path.join(root,'releases',id),staging=path.join(root,'releases',`.stage-${randomUUID()}`);
  if(await statOrNull(destination)){const existing=await verifyRelease(destination);if(existing.runtimeSha256!==manifest.runtimeSha256)throw new Error('An immutable release already exists with different bytes.');return{id,release:destination,...manifest};}
  await mkdir(staging,{mode:0o700});
  try{
   for(const filename of Object.keys(manifest.files)){const target=path.join(staging,filename);await mkdir(path.dirname(target),{recursive:true,mode:0o700});await copyFile(path.join(source,filename),target);}
   await writeFile(path.join(staging,'release.json'),JSON.stringify(manifest,null,2)+'\n',{mode:0o600,flag:'wx'});
-  await verifyRelease(staging);await rename(staging,destination);
+  await verifyRelease(staging,{expectedId:id});await rename(staging,destination);
  }catch(error){await rm(staging,{recursive:true,force:true});throw error;}
  return{id,release:destination,...manifest};
 }
