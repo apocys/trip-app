@@ -152,7 +152,8 @@ final class RecoveryAccessibilityUITests: XCTestCase {
         image.name = "accessible-ios-recovery"; image.lifetime = .keepAlways; add(image)
         retry.tap()
         XCTAssertTrue(link.waitForExistence(timeout: 15), "Retry restores the original trip service")
-        XCTAssertTrue(link.isHittable)
         XCTAssertFalse(retry.exists)
+        link.tap()
+        XCTAssertTrue(retry.waitForExistence(timeout: 10), "The restored document accepts user input")
     }
 }
